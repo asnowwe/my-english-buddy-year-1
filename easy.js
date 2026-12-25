@@ -200,6 +200,8 @@ bye|Wave goodbye.|Lambai dan ucapkan selamat tinggal.
 const firstAid={'_un':'Apakah huruf pertama bagi sun?','_esk':'Pilih huruf pertama bagi desk.','_ar':'Apakah huruf pertama bagi car?','_ed':'Pilih huruf pertama bagi bed.','_ish':'Apakah huruf pertama bagi fish?','_am':'Pilih huruf pertama bagi jam.','__oes':'Pilih huruf awal bagi shoes.','gr__n':'Lengkapkan perkataan green.','t__tle':'Lengkapkan perkataan turtle.','How many?':'Kira gambar. Pilih jawapan.','What colour?':'Lihat gambar dan pilih warna.','Which day?':'Pilih nama hari.','What is this?':'Pilih nama benda dalam gambar.','Which animal?':'Pilih nama haiwan dalam gambar.','How many legs on the ground?':'Berapa kaki yang menyentuh tanah?'};
 function finalTask(row){
  const [id,,word,,,,,,k]=row;
+ if(k==='wave'&&word==='Good morning!')return {type:'act',prompt:'Wave and say “Good morning!”',bm:'Lambai dan ucapkan “Good morning!”'};
+ if(k==='stop'&&word==='Look both ways.')return {type:'act',prompt:'Say “Look both ways.”',bm:'Pandang ke kiri dan ke kanan sambil menyebut “Look both ways.”'};
  let [prompt,bm]=littleTasks[id==='back'?'bye':k];
  const n=id==='3'||id==='49'?2:1;
  prompt=prompt.replace('{w}',word.toLowerCase()).replace('{n}',n).replace('1 dots','1 dot');

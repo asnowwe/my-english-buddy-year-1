@@ -370,7 +370,7 @@ dialog::backdrop{background:#09294f94;backdrop-filter:blur(4px)}
  .smallchoice .tile{font-size:16px;padding:8px}.toastplate{font-size:43px;gap:5px;padding:8px}
  .paint{padding:11px;font-size:18px;min-width:38%}.paints{gap:11px}.paints .colour-dot{font-size:49px}
  .place{flex:1;min-width:0;padding:5px;gap:6px;font-size:18px;overflow:hidden}
- .scene{width:90px;height:78px;position:relative}.tome{position:absolute;transform:scale(.68)}
+ .scene{width:min(90px,100%);height:78px;position:relative}.tome{position:absolute;transform:scale(.68)}
  .bin{min-width:0;flex:1;padding:7px 4px;font-size:16px}.bin div{width:64px;height:66px;font:35px/64px Arial}.bins{gap:8px}
  .readerTools .lite{font-size:14px;gap:5px;padding:7px 10px}.dialogbar h2{font-size:21px}.dialogbar{padding:12px 14px}
  .helptext{padding:12px 19px;font-size:16px}.bookmodal{width:96vw}
@@ -470,7 +470,7 @@ dialog::backdrop{background:#09294f94;backdrop-filter:blur(4px)}
 .screen{background:#122544;position:relative;text-align:center}
 .screen video{display:block;width:100%;max-height:58dvh;aspect-ratio:16/9;background:#122544}
 .screen audio{display:block;margin:auto;width:92%;padding-bottom:14px;height:68px}
-.screen img{max-height:34dvh;width:100%;object-fit:cover}
+.screen img{max-height:34dvh;width:100%;object-fit:contain}
 .mixTools{margin:12px auto 9px;gap:9px;padding:0 10px}
 .mixTools .lite{font-size:16px;min-height:39px;padding:7px 12px;margin-bottom:3px}
 .mixTools .lite[aria-pressed=true]{background:#1667ab;color:white;border-color:#1667ab}

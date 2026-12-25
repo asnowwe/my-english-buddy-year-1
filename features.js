@@ -50,12 +50,14 @@ function closeStudio(){
  if(st.take&&st.take.state!=='inactive')st.take.stop();
  st.mic?.getTracks().forEach(t=>t.stop());
  st.main.pause();st.voice.pause();st.main.removeAttribute('src');st.main.load();
+ if(st.pending)URL.revokeObjectURL(st.pending);
  if(st.url)URL.revokeObjectURL(st.url);manageMusic()
 }
 function openStudio(n,justAudio=false,practice=false){
  const s=tracks[n];if(!s)return;
  if(rec){toast('Stop recording first.');return}
- closeStudio();stopVoice();clearRec();bg.pause();
+ closeStudio();stopVoice();bg.pause();
+ const backTo=current&&songFor(current.id)===s?current.id:s.p;
  const unit=practice?sayTracks[n]:null,base='songs/'+(unit?'say':'')+s.p,src=base+(justAudio?'.mp3':'.mp4'),name=unit?.title||s.name;
  const other=justAudio?(unit?'sayFilm':'film'):(unit?'sayAudio':'audio');
  dialog(esc(name),`<div class="mediaLesson">
@@ -73,7 +75,7 @@ function openStudio(n,justAudio=false,practice=false){
  <button id="singPlay" class="lite" data-do="singPlay" hidden>${icon('play')}My take</button>
  <a class="lite" id="singSave" hidden>${icon('download')}Save voice</a>
  <button class="lite" data-do="openVoice" title="Buka rakaman daripada Save voice">Buka rakaman</button><input id="openTake" type="file" accept="audio/*,.webm,.m4a,.oga" hidden>`:''}
- <a href="#page/${s.p}" class="lite">${icon('book')}Page ${s.p}</a>
+ <a href="#page/${backTo}" class="lite">${icon('book')}Page ${backTo}</a>
  </div>
  ${justAudio||unit?'':`<p id="takeMsg" lang="ms" aria-live="polite">Rakam dengan fon kepala. Tekan Save voice sebelum keluar. Buka rakaman membolehkan suara itu digunakan semula di sini.</p>`}
  </div>`,'filmDialog')
@@ -90,15 +92,26 @@ function openStudio(n,justAudio=false,practice=false){
    const clip=file.files[0];if(!clip||studio!==st||st.take)return;
    if(clip.size>20000000){$('#takeMsg').textContent='Pilih rakaman audio di bawah 20 MB.';file.value='';return}
    st.duet=false;v.pause();voice.pause();v.volume=1;
-   if(st.url)URL.revokeObjectURL(st.url);
-   st.url=URL.createObjectURL(clip);st.offset=s.start-3;
+   // Keep the previous take available until the selected audio can be opened.
+   if(st.pending)URL.revokeObjectURL(st.pending);
+   const candidate=st.pending=URL.createObjectURL(clip);
+   $('#singRecord').disabled=true;
    $('#singPlay').hidden=$('#singSave').hidden=true;
    voice.onloadedmetadata=()=>{
-    if(studio!==st)return;voice.onloadedmetadata=null;
-    $('#singPlay').hidden=false;$('#takeMsg').textContent='Tekan My take untuk mendengar rakaman bersama video ini.';
+    if(studio!==st||st.pending!==candidate)return;
+    voice.onloadedmetadata=voice.onerror=null;
+    if(st.url)URL.revokeObjectURL(st.url);
+    st.url=candidate;st.pending=null;st.offset=s.start-3;
+    restoreTake(st);$('#takeMsg').textContent='Tekan My take untuk mendengar rakaman bersama video ini.';
    };
-   voice.onerror=()=>{if(studio===st){$('#takeMsg').textContent='Pilih rakaman daripada Save voice untuk video ini.';$('#singPlay').hidden=true}};
-   voice.src=st.url;file.value='';
+   voice.onerror=()=>{
+    if(studio!==st||st.pending!==candidate)return;
+    voice.onloadedmetadata=voice.onerror=null;
+    URL.revokeObjectURL(candidate);st.pending=null;
+    if(st.url)voice.src=st.url;
+    restoreTake(st);$('#takeMsg').textContent='Pilih rakaman daripada Save voice untuk video ini.'
+   };
+   voice.src=candidate;file.value='';
   }
  }
  v.ontimeupdate=()=>{
@@ -123,6 +136,11 @@ function align(st,play){
  a.currentTime=v.currentTime-st.offset;a.playbackRate=v.playbackRate;
  if(play)a.play().catch(()=>{if(studio===st)$('#takeMsg').textContent='Tekan My take untuk mendengar semula.'})
 }
+function restoreTake(st){
+ $('#singRecord').disabled=false;
+ $('#singPlay').hidden=!st.url;
+ $('#singSave').hidden=!st.url||$('#singSave').href!==st.url
+}
 function endTake(st){
  if(!st||!st.take)return;
  if(st.take.state==='recording')st.take.stop();
@@ -133,18 +151,23 @@ async function singRecord(){
  const st=studio;if(!st||st.justAudio)return;
  const v=st.main,btn=$('#singRecord'),note=$('#takeMsg');
  if(st.take){endTake(st);v.pause();return}
- st.duet=false;v.pause();btn.disabled=true;note.textContent='Benarkan mikrofon untuk merakam suara sendiri.';
+ st.duet=false;v.pause();st.voice.pause();v.volume=1;
+ $$('.mixTools button',modal).forEach(b=>b.disabled=true);
+ note.textContent='Benarkan mikrofon untuk merakam suara sendiri.';
  let stream;
  try{
   stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true}});
-  if(studio!==st){stream.getTracks().forEach(t=>t.stop());return}
+  if(studio!==st||document.hidden||!modal.open){stream.getTracks().forEach(t=>t.stop());throw new Error('Recording cancelled')}
   let parts=[];st.mic=stream;let take=st.take=new MediaRecorder(stream)
   take.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};
   take.onstop=()=>{
-   stream.getTracks().forEach(t=>t.stop());if(studio!==st)return;
+   stream.getTracks().forEach(t=>t.stop());if(studio!==st||st.take!==take)return;
    st.take=null;btn.classList.remove('recording');btn.innerHTML=icon('mic')+'Record again';btn.disabled=false;
    $$('.mixTools button').forEach(b=>b.disabled=false);
-   if(!parts.length||v.currentTime<=st.s.start){note.textContent='Cuba semula. Mula bercakap selepas kiraan tiga.';return}
+   if(!parts.length||v.currentTime<=st.s.start){
+    restoreTake(st);
+    note.textContent='Cuba semula. Mula bercakap selepas kiraan tiga.';return
+   }
    if(st.url)URL.revokeObjectURL(st.url);
    st.url=URL.createObjectURL(new Blob(parts,{type:take.mimeType}));st.voice.onloadedmetadata=st.voice.onerror=null;st.voice.src=st.url;
    $('#singSave').download='Buddy-voice-'+st.s.p+(take.mimeType.includes('mp4')?'.m4a':take.mimeType.includes('ogg')?'.ogg':'.webm');
@@ -156,11 +179,11 @@ async function singRecord(){
   $('#countIn').hidden=false;$('#countIn').textContent='3';
   $('#singPlay').hidden=$('#singSave').hidden=true;
   $$('.mixTools button').forEach(b=>b.disabled=b!==btn);
-  btn.classList.add('recording');btn.innerHTML=icon('stop')+'Stop';
+  btn.disabled=false;btn.classList.add('recording');btn.innerHTML=icon('stop')+'Stop';
   note.textContent='Sedia. Mula selepas kiraan tiga.';take.start(1000);st.limit=setTimeout(()=>endTake(st),(st.s.end-st.offset+6)*1000);await v.play()
  }catch{
   stream?.getTracks().forEach(t=>t.stop());if(studio!==st)return;
-  endTake(st);st.take=null;btn.disabled=false;btn.classList.remove('recording');btn.innerHTML=icon('mic')+'Record along';$$('.mixTools button').forEach(b=>b.disabled=false);note.textContent='Mikrofon tidak tersedia. Mainkan video dan sebut bersama.'
+  endTake(st);st.take=null;restoreTake(st);btn.classList.remove('recording');btn.innerHTML=icon('mic')+(st.url?'Record again':'Record along');$$('.mixTools button').forEach(b=>b.disabled=false);note.textContent='Mikrofon tidak tersedia. Mainkan video dan sebut bersama.'
  }
 }
 function studioAct(action,b){

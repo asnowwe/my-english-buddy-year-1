@@ -57,6 +57,7 @@ let saved=emptyProgress(),device=true;
 function emptyProgress(){return {done:[],last:null,steps:{}}}
 const progressKey='my-buddy-1';
 const levelKey=()=>easyMode?'easy':'more';
+const pageIsEasy=id=>(saved.steps[id]?.level??levelKey())==='easy';
 // Keep the original key and stars. Numeric ids from older versions become strings.
 function readProgress(raw){
  const state=emptyProgress();
@@ -148,7 +149,27 @@ function updateMeters(){
 }
 
 let statusTimer;
-function toast(msg){let box=$('#status');clearTimeout(statusTimer);box.textContent=msg;box.className='shown';statusTimer=setTimeout(()=>box.className='',3500)}
+function toast(msg){
+ const box=$('#status');clearTimeout(statusTimer);
+ // A modal hides messages outside the dialog from sight and assistive technology.
+ if(modal.open){
+  let note=$('#dialogHint');
+  if(!note){
+   note=document.createElement('p');note.id='dialogHint';note.className='guide';
+   note.setAttribute('role','status');$('.dialogbar',modal).after(note)
+  }
+  box.className='';note.textContent=msg;statusTimer=setTimeout(()=>note.remove(),3500);return
+ }
+ box.textContent=msg;box.className='shown';statusTimer=setTimeout(()=>box.className='',3500)
+}
+function readHint(word){
+ const feedback=$('#feedback');
+ if(!feedback||modal.open){toast('Read aloud — '+word);return}
+ const hint=document.createElement('p');hint.id='readHint';hint.className='guide';
+ hint.setAttribute('role','status');hint.textContent='Read aloud — '+word;
+ feedback.before(hint);
+ if(!active&&feedback.getBoundingClientRect().bottom>innerHeight)feedback.scrollIntoView({block:'nearest'})
+}
 let musicOn=false,rec=null,url=null,micRequest=0,micTimer,speaking=false,voiceGen=0;
 bg.volume=.17;
 function musicUI(){
@@ -157,12 +178,20 @@ function musicUI(){
  b.title=b.ariaLabel=musicOn?'Turn music off':'Turn music on';
 }
 function manageMusic(){
- if(musicOn&&!rec&&!studio&&!document.hidden){bg.volume=speaking?.022:.17;if(bg.paused)bg.play().catch(()=>{musicOn=false;musicUI()})}
+ if(musicOn&&!rec&&!studio&&!document.hidden){
+  bg.volume=speaking?.022:.17;
+  if(bg.paused)bg.play().catch(err=>{
+   // Pausing to play a lesson can interrupt a pending play request.
+   if(err.name==='AbortError'||!bg.paused||studio||rec||document.hidden)return;
+   musicOn=false;musicUI()
+  })
+ }
  else bg.pause();
 }
 function stopVoice(){
+ $('#readHint')?.remove();
  ++voiceGen;player.onended=player.onerror=null;player.pause();
- if('speechSynthesis'in window)window.speechSynthesis.cancel();
+ window.speechSynthesis?.cancel();
  speaking=false;$$('.talking').forEach(e=>e.classList.remove('talking'));manageMusic()
 }
 function speak(word,rate=1,button=null,blob=false){
@@ -171,26 +200,36 @@ function speak(word,rate=1,button=null,blob=false){
  function end(){if(gen!==voiceGen)return;speaking=false;button?.classList.remove('talking');manageMusic()}
  function fallback(){
   if(gen!==voiceGen)return;
-  if(!blob&&'speechSynthesis'in window){
+  if(!blob&&window.speechSynthesis&&window.SpeechSynthesisUtterance){
    const u=new SpeechSynthesisUtterance(word);
-   u.lang='en-GB';u.rate=.86*rate;u.onend=end;u.onerror=()=>{if(voiceGen===gen){end();toast('Read aloud — '+word)}};
+   u.lang='en-GB';u.rate=.86*rate;u.onend=end;u.onerror=()=>{if(voiceGen===gen){end();readHint(word)}};
    window.speechSynthesis.speak(u)
-  }else{end();toast(blob?'Try recording again.':'Read aloud — '+word)}
+  }else{end();if(blob)toast('Try recording again.');else readHint(word)}
  }
  const clip=clips[clean(word)];
  if(clip===undefined&&!blob){fallback();return}
  player.src=blob?word:'sound/'+clip+'.mp3';player.playbackRate=rate;
  player.onended=end;
- player.play().catch(fallback)
+ const failed=()=>{if(gen===voiceGen&&player.onerror===failed){player.onerror=null;fallback()}};
+ player.onerror=failed;
+ player.play().catch(failed)
 }
-function clearRec(){
+function clearRec(keepPlayback=false){
  micRequest++;clearTimeout(micTimer);
  if(rec){if(rec.state==='recording')rec.stop();rec.stream.getTracks().forEach(t=>t.stop());rec=null}
- if(url){URL.revokeObjectURL(url);url=null}manageMusic()
+ if(url&&!keepPlayback){URL.revokeObjectURL(url);url=null}manageMusic()
+}
+function interruptMic(){
+ if(rec?.state==='recording'){rec.stop();return}
+ const b=$('[data-do=record]');
+ if(!rec&&active&&b?.disabled){
+  ++micRequest;b.disabled=false;
+  $('#recHint').textContent='Tap Record me when you are ready.'
+ }
 }
 async function record(button){
- if(rec){rec.stop();return}
- stopVoice();clearRec();const token=micRequest;
+ if(rec){if(rec.state==='recording')rec.stop();return}
+ stopVoice();clearRec(true);const token=micRequest;
  const note=$('#recHint');button.disabled=true;note.textContent='Allow microphone access, or practise out loud.';
  let stream;
  try{
@@ -202,11 +241,17 @@ async function record(button){
    stream.getTracks().forEach(t=>t.stop());
    if(token!==micRequest)return;
    rec=null;clearTimeout(micTimer);manageMusic();button.innerHTML=icon('mic')+'Record again';button.classList.remove('recording');
-   if(!chunks.length){note.textContent='Try again or practise out loud.';return}
+   if(!chunks.length){$('#playback').hidden=!url;note.textContent='Try again or practise out loud.';return}
+   if(url)URL.revokeObjectURL(url);
    url=URL.createObjectURL(new Blob(chunks,{type:recorder.mimeType}));$('#playback').hidden=false;note.textContent='Listen to yourself. Try again if you like.';
   };
   $('#playback').hidden=true;note.textContent='Listening… up to 10 seconds.';button.classList.add('recording');button.innerHTML=icon('stop')+'Stop';button.disabled=false;recorder.start();micTimer=setTimeout(()=>{if(recorder.state==='recording')recorder.stop()},10000)
- }catch{stream?.getTracks().forEach(t=>t.stop());if(token!==micRequest)return;rec=null;manageMusic();button.disabled=false;note.textContent='Microphone unavailable. Say it aloud, then tap “I said it!”';}
+ }catch{
+  stream?.getTracks().forEach(t=>t.stop());if(token!==micRequest)return;
+  rec=null;manageMusic();button.disabled=false;button.classList.remove('recording');
+  button.innerHTML=icon('mic')+(url?'Record again':'Record me');$('#playback').hidden=!url;
+  note.textContent='Microphone unavailable. Say it aloud, then tap “I said it!”'
+ }
 }
 function nav(active){
  header.innerHTML=`<div class="wrap top">
@@ -242,7 +287,7 @@ function unitScreen(u){
  <section class="unit-banner"><div class="about"><div class="eyebrow">${u.id===11?'Bonus':'Unit '+u.id} &nbsp; • &nbsp; ${span(u)}</div>
  <h1>${u.name}</h1><p>${u.goal}</p><div class="meter">${icon('star')} ${total(u)} / ${u.pages.length} ${unitRow(u)}</div></div><img src="art/u${u.id}.webp" alt=""></section>
  <div class="section-head"><h2>${rays}Choose a page</h2><a class="lite film" href="#songs">${icon("music")}Songs</a></div>
- <div class="pagegrid">${u.pages.map(id=>{const p=pages[id];return `<a class="pagecard" href="#page/${p.id}"><span class="pagetop">${pgLabel(id)}${songFor(id)?'<span class="pageSong">'+icon("music")+'</span>':""}${done(id)?icon('star'):''}</span><h3>${easyMode?p.simpleName:p.name}</h3><div class="tags">${tags(easyMode?Array.from(new Set(p.easy.map(task=>easySkills(task,p)).join(""))).join(""):p.skills)}</div>${pageRow(p)}</a>`}).join('')}</div></div>`
+ <div class="pagegrid">${u.pages.map(id=>{const p=pages[id],easy=pageIsEasy(id);return `<a class="pagecard" href="#page/${p.id}"><span class="pagetop">${pgLabel(id)}${songFor(id)?'<span class="pageSong">'+icon("music")+'</span>':""}${done(id)?icon('star'):''}</span><h3>${easy?p.simpleName:p.name}</h3><div class="tags">${tags(easy?Array.from(new Set(p.easy.map(task=>easySkills(task,p)).join(""))).join(""):p.skills)}</div>${pageRow(p)}</a>`}).join('')}</div></div>`
 }
 function rewards(){
  nav('stars');app.innerHTML=`<div class="wrap pagewrap narrow"><div class="toolbar"><a class="lite" href="#units">${icon('grid')}All units</a></div><section class="unit-banner"><div class="about"><h1>My Stars</h1><p>Earn a star for every page you finish.</p><div class="meter">${icon('star')} ${saved.done.length} / 124 ${progressRow(saved.done.length/124,"Stars collected")}</div></div><img src="art/u12.webp" alt=""></section>
@@ -263,6 +308,7 @@ function bookImg(id,full=false){
  return `<div class="sheet ${full?'spread':side(id)}"><img src="pages/${n}.jpg" alt="English Year 1 textbook, ${pgLabel(id)}"></div>`
 }
 function dialog(title,body,bc=''){
+ interruptMic();
  modal.className=bc;modal.innerHTML=`<div class="dialogbar"><h2 id="dialogTitle">${title}</h2><button class="round" aria-label="Close" data-do="close">${icon('close')}</button></div>${body}`;
  if(!modal.open)modal.showModal();
 }
@@ -319,14 +365,14 @@ function widget(t){
  case 'quiz':
   choices.options=shuffle(t.options);
   if(easyMode)return lessonPicture()+choiceGrid(choices.options);
-  return (t.picture?`<div class="stimulus">${picture(t.picture)}</div>`:'')+(t.story?`<div class="story">${esc(t.story)} <button class="round" aria-label="Read the text" data-do="readStory">${icon('sound')}</button></div>`:'')+(t.audio?'<div class="hearart">'+art('🎧')+'</div>'+readControls():'')+ choiceGrid(choices.options,'answer',current.id==='27'||current.id==='5');
+  return (t.picture?`<div class="stimulus">${picture(t.picture)||esc(t.picture)}</div>`:'')+(t.story?`<div class="story">${esc(t.story)} <button class="round" aria-label="Read the text" data-do="readStory">${icon('sound')}</button></div>`:'')+(t.audio?'<div class="hearart">'+art('🎧')+'</div>'+readControls():'')+ choiceGrid(choices.options,'answer',current.id==='27'||current.id==='5');
  case 'act':return lessonPicture()+readControls()+confirmBtn('I did it!');
  case 'echo':return (easyMode?`<div class="wordcard">${lessonPicture()}<strong>${esc(t.word)}</strong></div>`:wordcard(t.word))+readControls()+`<div class="recbox"><div class="row"><button class="lite record" data-do="record">${icon('mic')}Record me</button><button class="lite" data-do="playback" id="playback" hidden>${icon('play')}My voice</button></div><p id="recHint">Optional • Only on this device</p></div>${confirmBtn('I said it!')}`;
  case 'pair':choices.count=0;return pairCols();
  case 'order':{
   let pool=shuffle(t.items.map((s,i)=>i));if(pool.every((i,j)=>t.items[i]===t.items[j]))pool.push(pool.shift());
   choices={pool,chosen:[]};
-  return (t.picture?`<div class="stimulus">${picture(t.picture)}</div>`:'')+'<div id="orderbox">'+orderMarkup()+'</div>'
+  return (t.picture?`<div class="stimulus">${picture(t.picture)||esc(t.picture)}</div>`:'')+'<div id="orderbox">'+orderMarkup()+'</div>'
  }
  case 'pick':return choiceGrid(t.options,'choose',t.frame.includes('robot')||t.prompt.includes('colour'))+`<div id="response" class="sentence">${esc(t.frame.replace('_','…'))}</div>${confirmBtn('I said it!',true)}`;
  case 'name':return `<div class="badge"><strong>Hello! My name is</strong><input maxlength="20" autocomplete="off" aria-label="Nickname" placeholder="Your nickname" id="nickname">${t.full?`<label>I am <input type="text" inputmode="numeric" maxlength="2" placeholder="7" aria-label="Age" id="years"> years old.</label><div class="row">${['blue','yellow','red','green'].map(c=>`<button class="swatch" data-do="cardColour" data-col="${c}" style="--colour:${shades[c]}" aria-label="${c}"></button>`).join('')}</div><div id="fav">Pick a colour.</div>`:''}</div><p class="hint">Use a nickname. Your card is not saved.</p>${confirmBtn('Read my card',true)}`;
@@ -363,7 +409,10 @@ function exercise(){
  if(['draw','trace'].includes(t.type))drawPad(t);
  if(t.type==='name')$$('.badge input').forEach(el=>el.addEventListener('input',nameReady));
 }
-function nameReady(){let ok=$('#nickname').value.trim()&&(!stage.full||(+$('#years').value>0&&+$('#years').value<100&&choices.colour));$('#confirm').disabled=!ok}
+function nameReady(){
+ const ageOK=!stage.full||(/^[1-9]\d?$/.test($('#years').value)&&choices.colour);
+ $('#confirm').disabled=!$('#nickname').value.trim()||!ageOK
+}
 function bad(message='Try again!',el){
  const feedback=$('#feedback');feedback.className='error';feedback.innerHTML=`<span>${esc(message)}</span>`;
  if(el){el.classList.remove('wrong');void el.offsetWidth;el.classList.add('wrong');setTimeout(()=>el.classList.remove('wrong'),580)}
@@ -380,7 +429,7 @@ function good(message='Well done!',voice=''){
 }
 function celebrate(){
  stopVoice();clearRec();pageToken++;let u=current.unit;
- const next=u.id===11?u.pages[u.pages.indexOf(current.id)+1]:(+current.id<111?String(+current.id+1):null);
+ const next=u.id===11?u.pages[u.pages.indexOf(current.id)+1]:String(+current.id+1);
  app.innerHTML=`<div class="wrap victory"><div class="party"><img src="art/u12.webp" alt="A smiling star trophy"><div class="winbody"><div class="eyebrow">${pgLabel(current.id)} &nbsp; • &nbsp; ${easyMode?current.simpleName:current.name}</div><h1>Great work!</h1><div class="meter">${icon('star')} ${total(u)} / ${u.pages.length} ${unitRow(u)}</div>
  <div class="row">${next?`<a class="bigbtn green" href="#page/${next}">${icon('play')}${pgLabel(next)}</a>`:'<a href="#stars" class="bigbtn green">My Stars</a>'}<a class="lite" href="#unit/${u.id}">${icon('grid')}Pages</a>${sheetLink(current.id)}<button class="lite" data-do="redo">${icon('undo')}Play again</button></div></div></div></div>`;
  speak('Well done!');window.scrollTo(0,0)
@@ -432,13 +481,31 @@ function drawPad(t){
  const point=e=>{let b=canvas.getBoundingClientRect();return [(e.clientX-b.left)*w/b.width,(e.clientY-b.top)*h/b.height]};
  canvas.onpointerdown=e=>{if(!active||drawing||e.button>0)return;e.preventDefault();canvas.setPointerCapture(e.pointerId);drawing={p:[point(e)],col:colour,id:e.pointerId};strokes.push(drawing);stroke(c,drawing);$('#confirm').disabled=false;resetMessage()};
  canvas.onpointermove=e=>{if(!drawing||drawing.id!==e.pointerId||!active)return;drawing.p.push(point(e));stroke(c,drawing,false,true)};
- canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=()=>drawing=null;
+ canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{if(drawing?.id===e.pointerId)drawing=null};
  choices.pad={clear(){strokes.length=0;refresh()},undo(){strokes.pop();refresh()},pen(v){colour=v},check(){
   if(!trace)return true;
   m.clearRect(0,0,w,h);template(m,true);let a=m.getImageData(0,0,w,h).data;
   m.clearRect(0,0,w,h);strokes.forEach(s=>stroke(m,s,true));let b=m.getImageData(0,0,w,h).data;
-  let all=0,hit=0,area=0;
-  for(let i=3;i<a.length;i+=4){if(a[i]){all++;if(b[i])hit++}if(b[i])area++}
+  // Keep the generous pen tolerance but require a trace on every character.
+  let all=0,hit=0,area=0,end=shift;
+  const letters=[...word].map(ch=>{
+   end+=width(ch)*scale;
+   return {ch,end,all:0,hit:0}
+  });
+  for(let y=0;y<h;y++){
+   let j=0;
+   for(let x=0,i=4*y*w+3;x<w;x++,i+=4){
+    if(b[i])area++;
+    if(!a[i])continue;
+    while(j+1<letters.length&&x>=letters[j].end)j++;
+    all++;letters[j].all++;
+    if(b[i]){hit++;letters[j].hit++}
+   }
+  }
+  const missed=letters.find(l=>!l.all||l.hit/l.all<(easyMode ? .28 : .4));
+  if(letters.length>1&&missed){
+   bad(easyMode?'Sambung surihan “'+missed.ch+'”.':'Trace “'+missed.ch+'” a little more.');return false
+  }
   if(hit/all<(easyMode?.52:.69)){bad(easyMode?'Surih lagi sedikit mengikut titik.':'Follow a little more of the dotted line.');return false}
   if(area>all*(easyMode?27:19)){bad(easyMode?'Cuba lagi dekat dengan titik.':'Stay close to the dots. Clear and try again.');return false}
   return true
@@ -519,7 +586,7 @@ function help(){
  <p><b>Record along</b> membolehkan guru atau murid merakam suara selepas kiraan tiga. Gunakan fon kepala. Tekan <b>My take</b> untuk mendengar bersama video atau <b>Save voice</b> untuk menyimpan suara pada peranti. Guna <b>Buka rakaman</b> pada video yang sama untuk memainkan semula fail suara yang disimpan. Rakaman sementara dipadam apabila pemain ditutup.</p>
  <h3>Buka buku bersama murid</h3>
  <p>Pilih <b>My Units</b> atau masukkan nombor halaman bercetak dalam <b>Go to page</b>. Halaman pembuka bergambar dikumpulkan bersama unit yang bermula di sebelah kanannya. Bahagian awal buku dan halaman 112 ada di <b>Book extras</b>.</p>
- <h3>Semasa belajar</h3><p>Kemahiran untuk setiap aktiviti tertera di atas. Pada halaman 3, 6 dan 7, tekan <b>Listen</b> di bawah tajuk untuk mendengar sebutan nombor atau huruf. Tekan <b>BM</b> untuk panduan ringkas dan <b>Book</b> untuk melihat halaman asal. Pilih <b>Both pages</b> bagi ilustrasi yang merentasi dua halaman.</p>
+ <h3>Semasa belajar</h3><p>Kemahiran untuk setiap aktiviti tertera di atas. Tekan <b>1 to 10</b> pada halaman 3 atau <b>A to Z</b> pada halaman 6 dan 7. Pilih nombor atau huruf untuk mendengar sebutannya. Tekan <b>BM</b> untuk panduan ringkas dan <b>Book</b> untuk melihat halaman asal. Pilih <b>Both pages</b> bagi ilustrasi yang merentasi dua halaman.</p>
  <p>Gunakan <b>Listen</b> atau <b>Slow</b> untuk mendengar contoh sebutan. Ikon pembesar suara pada soalan menggunakan suara bahasa Inggeris peranti jika tersedia. Tekan nota muzik untuk menghidupkan atau mematikan muzik latar.</p>
  <p>Surih huruf dari titik hijau. Bagi tugasan bertutur, melukis atau bergerak, murid mengesahkan sendiri selepas mencuba. Guru boleh menyemak hasilnya secara lisan. Aplikasi ini tidak memberi markah sebutan.</p>
  <h3>Privasi dan bintang</h3><p>Rakaman sebutan pendek adalah pilihan dan terhad kepada 10 saat. Rakaman suara dalam pemain video berakhir selewat-lewatnya pada penghujung lagu. Rakaman dimainkan semula pada peranti ini dan dibuang apabila langkah ditukar. Cuba sebut terus jika mikrofon tidak tersedia. Gunakan nama panggilan sahaja.</p>
@@ -551,7 +618,7 @@ function act(b){
  case 'again':exercise();return;
  case 'prev':if(step>0){step--;exercise();scrollTo(0,0)}return;
  case 'next':if(active||!stage)return;if(step+1===current.tasks.length)celebrate();else{step++;exercise();scrollTo(0,0)}return;
- case 'question':speak(easyMode&&t.prompt.includes('_')?current.easy[0].word:t.prompt.replaceAll('…','blank'),1,b);return;
+ case 'question':speak(easyMode&&t.prompt.includes('_')?t.prompt.replace(/_+/,t.ans):t.prompt.replaceAll('…','blank'),1,b);return;
  }
  if(!active)return;
  resetMessage();
@@ -588,16 +655,32 @@ function act(b){
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('button[data-do]');if(b&&!b.disabled)act(b);
- const a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash){e.preventDefault();route()}
+ const a=e.target.closest('a[href^="#"]');
+ if(a&&a.hash===location.hash){
+  e.preventDefault();
+  if(modal.open&&a.closest('.mediaLesson'))modal.close();
+  else route()
+ }
 });
 document.addEventListener('submit',e=>{
  if(e.target.id!=='jump')return;e.preventDefault();let input=$('#pagenum'),id=input.value.trim().toLowerCase();if(/^\d+$/.test(id))id=String(+id);
  if(idFor(id))location.hash='page/'+id;else{toast('Choose a page from 1 to 112.');input.focus();input.select()}
 });
-modal.addEventListener('close',()=>{if(!modal.open)closeStudio();if(modal.classList.contains('wordbank'))stopVoice()});
+modal.addEventListener('close',()=>{
+ if(modal.open)return;
+ closeStudio();
+ // A queued close event must not cancel audio started in the next lesson.
+ if(modal.classList.contains('wordbank')&&modal.querySelector('.talking'))stopVoice();
+ if(pendingProgress)syncProgress()
+});
 modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){studio?.main.pause();stopVoice();if(rec?.state==='recording')rec.stop()}manageMusic()});
-window.addEventListener('pagehide',()=>{closeStudio();stopVoice();clearRec();bg.pause()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){studio?.main.pause();stopVoice();interruptMic()}manageMusic()});
+window.addEventListener('pagehide',e=>{
+ if(studio&&modal.open)modal.close();
+ closeStudio();stopVoice();
+ if(e.persisted)interruptMic();else clearRec();
+ bg.pause()
+});
 function route(){
  refreshSaved();
  if(modal.open)modal.close();closeStudio();stopVoice();clearRec();pageToken++;active=false;session={};step=0;stage=null;current=null;
@@ -606,23 +689,25 @@ function route(){
  if(key==='unit'&&units[+id-1])unitScreen(units[+id-1]);
  else if(key==='page'&&idFor(id)){
   current=pages[id];
-  const level=saved.steps[id]?.level;
-  if(level){easyMode=level==='easy';shownBM=easyMode}
+  if(saved.steps[id]?.level){easyMode=pageIsEasy(id);shownBM=easyMode}
   rememberStep();step=resumeStep();document.title=pgLabel(id)+' · '+selection(current)+' | My English Buddy Year 1';nav('units');exercise()
  }else if(key==='songs')songLibrary();else if(key==='stars')rewards();else{home();if(key==='units')nav('units')}
  if(key==='units')$('#unitmenu').scrollIntoView({block:'start'});else scrollTo(0,0);
 }
 $('#footer').innerHTML=`<div class="wrap foot"><span>My English Buddy Year 1 by Mr.Asnawi Romly</span><div class="row"><a href="${allPdf}" target="_blank" rel="noopener" class="textbtn">All handouts (PDF)</a><button class="textbtn" data-do="help">Teacher guide</button></div></div>`;
 // Keep open menus in sync without interrupting an active exercise or video.
+let pendingProgress=false;
 function syncProgress(){
  if(!device)return;
+ if(modal.open){pendingProgress=true;return}
+ pendingProgress=false;
  const before=JSON.stringify(saved);refreshSaved();
  if(before===JSON.stringify(saved))return;
  if(current&&$('.steptrack')){
   if(!saved.last&&!saved.done.length&&!Object.keys(saved.steps).length){route();return}
   updateMeters();return
  }
- if(modal.open||location.hash==='#songs')return;
+ if(location.hash==='#songs')return;
  const y=scrollY;
  if(current&&$('.victory')){const m=$('.winbody .meter');if(m)m.innerHTML=`${icon('star')} ${total(current.unit)} / ${current.unit.pages.length} ${unitRow(current.unit)}`}
  else route();
