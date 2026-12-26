@@ -100,7 +100,7 @@ function u3Select(i,voice=true){
 }
 function u3Build(){
  const c=choices,b=cb(),q=b.build[c.round];c.rounds=b.build.length;c.parts=[];c.question=q.voice;
- const phon=cp()===25||cp()===34;
+ const phon=cp()===25||cp()===34||cp()===47;
  const options=q.parts.concat(q.extra||[]),order=shuffle(options.map((_,i)=>i));if(order.every((k,i)=>k===i))order.reverse();
  const tiles=order.map(k=>u3Btn('part',esc(options[k]),k,'cAns')).join('');
  cZone().innerHTML='<div class="cQuiz toyBuild '+(phon?'toySpell':'')+'">'+cNr(c.round,c.rounds)+cTitle(b.play)+cPhoto(q.pic,'Picture clue','','toyClue')+

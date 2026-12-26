@@ -9,7 +9,7 @@ Aplikasi latihan Bahasa Inggeris untuk murid Tahun 1, dengan panduan ringkas dal
 ## Untuk murid
 
 1. Pilih **Start learning** atau cari nombor halaman dalam **Go to page**.
-2. Untuk Unit 1 hingga 4, cuba **Class**. Pilih **Explore** untuk latihan bergambar. Gunakan **Easy** untuk latihan ringkas atau **More** untuk aktiviti lanjutan.
+2. Untuk Unit 1 hingga 5, cuba **Class**. Pilih **Explore** untuk latihan bergambar. Gunakan **Easy** untuk latihan ringkas atau **More** untuk aktiviti lanjutan.
 3. Selepas selesai satu halaman, semak bintang di **My Stars**. Tekan **Keep learning** untuk menyambung latihan.
 
 ## Unit 1 · Hello, Friends!
@@ -83,6 +83,25 @@ Pilih **Class** untuk lima langkah bagi setiap halaman. Buka **Teacher guide** u
 | 42–43 | Ulang kaji mainan, congkak, kata sifat dan warna. Bergilir-gilir bertanya dan menjawab soalan mengikut turutan aktiviti Isnin hingga Ahad. |
 
 Latihan mendengar pada halaman 32, 33 dan 39 menggunakan skrip latihan aplikasi. Ikut urutan dalam panduan guru untuk menyemak jawapan. Jika rakaman tiada, aplikasi menggunakan suara bahasa Inggeris peranti jika tersedia. Guru juga boleh membacakan teks dan menilai sebutan murid.
+
+## Unit 5 · Animals Everywhere!
+
+[Buka Unit 5](https://asnowwe.github.io/my-english-buddy-year-1/#unit/5) · [Demo kelas](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/44/class) · [Teacher’s Guide · Unit 5 (PDF)](handouts/Teacher_Guide_Unit_5.pdf)
+
+Setiap halaman mempunyai lima langkah dalam **Class**. Buka **Teacher guide** untuk rancangan 20 minit, contoh soalan, aktiviti berpasangan, sokongan, pengayaan dan jawapan dalam bahasa Inggeris. Pilih **Print** untuk satu lembaran atau kesemua 10 lembaran A4. Kod QR pada panduan membuka demo tanpa mengubah bintang murid.
+
+| Halaman | Cadangan untuk kelas |
+| --- | --- |
+| 44–45 | Tekan haiwan di zoo, ikut sebut dan cari haiwan berdasarkan ayat yang didengar. Sembunyikan titik untuk memberi peluang kepada murid menunjuk sendiri. |
+| 46 | Padankan tiga pasang kepingan gambar. Seorang murid membuat aksi dan rakannya meneka haiwan. |
+| 47 | Ikut rentak *Animal Sounds*, cari huruf awal serta **ff**, **ll** dan **ss**. Bina ejaan enam nama haiwan. |
+| 48 | Bandingkan ekspresi Jon, Rani, Ming dan Ana. Gunakan **but** untuk menyambung perkara yang disukai dengan yang tidak disukai. |
+| 49 | [Dengar dan pilih gambar](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/49/class/2). Bina enam ayat dengan **There is** atau **There are**. |
+| 50 | Teka haiwan melalui empat petunjuk, kemudian tunjuk dan baca lima papan tanda sebagai pemandu pelawat zoo. |
+| 51–52 | [Suluh enam sangkar](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/51/class/3) dan jawab soalan. [Balikkan helaian](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/52/class/3) untuk melihat bagaimana kedudukan kiri dan kanan bertukar. |
+| 53 | Cari lima maklumat pada poster *Animal Show*. [Lengkapkan nota Ana kepada Jon](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/53/class/3), semak bayaran dan baca nota itu kepada rakan. |
+
+Halaman 49 menggunakan skrip latihan aplikasi sendiri. Jika perlu, baca tiga ayat dalam panduan mengikut urutan. Jawapan **1b, 2b, 3a** merujuk kepada skrip ini. Guru menilai sebutan semasa murid membaca dan berbual.
 
 ## Latihan bergambar mengikut halaman
 

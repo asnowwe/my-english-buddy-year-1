@@ -1,0 +1,39 @@
+@media print{
+ .u5Paper .u5Cards{align-items:end;gap:2mm;font-size:14pt}
+ .u5Paper .u5Cards>div{flex:1 1 0;min-width:0;text-align:center}
+ .u5Paper .bookCrop{border-radius:2mm}
+ .u5Paper .u5Cards .bookCrop{margin:0 auto 1mm}
+ .u5Paper .u5List{display:grid;gap:2mm;font-size:15pt;padding-left:6mm}
+ .u5Paper .u5List b{display:inline-block;width:9mm;font-size:12pt;color:#555}
+ .u5Paper .u5Line{display:block;text-align:center;margin:2mm 0}
+ .u5Paper .u5Puzzle{padding:0 9mm;margin:1mm 0}
+ .u5Paper .u5Puzzle>span .bookCrop{margin:0}
+ .u5Paper .u5Puzzle>span{font-size:13pt;width:34%}
+ .u5Paper .u5Gaps{font-size:19pt}
+ .u5Paper .u5Gaps small{display:block;font-size:14pt}
+ .u5Paper .u5Faves{font-size:13pt}
+ .u5Paper .u5Pair{gap:2mm;justify-content:center}
+ .u5Paper .u5Pair .bookCrop{margin:1mm 0}
+ .u5Paper .u5Grid>div{border:.8pt solid #888;border-radius:3mm}
+ .u5Paper .u5List>div:has(.u5Riddle){display:flex;align-items:center;padding-right:8mm}
+ .u5Paper .u5Riddle{flex:1}
+ .u5Paper .u5Rules{text-align:center;line-height:1.5;font-size:14pt;margin-bottom:2mm}
+ .u5Paper .u5Signs .numberBox,.u5Paper .u5Counts .numberBox{width:9mm;height:9mm}
+ .u5Paper .u5Reverse{display:grid;grid-template-columns:repeat(3,1fr);row-gap:1.5mm}
+ .u5Paper .u5Reverse .bookCrop{margin-bottom:0}
+ .u5Paper .u5Reverse .handLine{height:8mm}
+ .u5Paper .u5Poster .u5List{font-size:14pt;gap:4mm}
+ .u5Paper .u5Letter{font-size:15pt;line-height:1.25;border:.8pt dashed #666;border-radius:3mm;padding:1mm 5mm}
+ .u5Paper[data-page="46"] .paperTalk{min-width:110mm}
+ .u5Paper:is([data-page="46"],[data-page="49"],[data-page="51"],[data-page="50"],[data-page="53"]) .u1Body{gap:1mm}
+ .u5Paper[data-page="50"] .u5List{grid-template-columns:1fr 1fr;gap:1mm}
+ .u5Paper[data-page="50"] .u5Riddle{flex-direction:column;align-items:flex-start;font-size:14pt}
+ .u5Paper[data-page="50"] .u5List>div:has(.u5Riddle){align-items:flex-start}
+ .u5Paper[data-page="50"] .handLine,.u5Paper[data-page="51"] .handLine{height:7.5mm}
+ .u5Paper[data-page="50"] .u5Rules{line-height:1.2;margin-bottom:1mm}
+ .u5Paper[data-page="50"] .paperBank,.u5Paper[data-page="51"] .paperBank,.u5Paper[data-page="52"] .paperBank{margin:0 0 1.5mm}
+ .u5Paper[data-page="51"] .u5Riddle{font-size:14pt}
+ .u5Paper:is([data-page="46"],[data-page="50"],[data-page="51"],[data-page="53"]) .handTrace{min-height:11.5mm}
+ .u5Paper[data-page="44"] section:nth-child(2) .u5Cards>div:nth-child(2) .bookCrop:after{content:"";position:absolute;background:white;inset:58% 0 0 94%}
+ .u5Paper[data-page="45"] section:first-child .u5Cards>div:nth-child(2) .bookCrop:after{content:"";position:absolute;background:white;inset:62% 61% 22% 0;border-radius:0 2mm 2mm 0}
+}

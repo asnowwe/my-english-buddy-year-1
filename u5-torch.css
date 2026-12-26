@@ -1,0 +1,100 @@
+/* A torch over page 51, then a reversible pair of pages. */
+.ztLesson{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(16px,3.4vw,55px);align-items:center;max-width:1060px;margin:auto;text-align:center;scroll-margin-top:12px}
+.ztStage,.ztWork{min-width:0}
+.ztStage{position:relative}
+.ztFind .ztStage{width:min(100%,408px);margin:0 auto}
+.ztHead,.ztTools,.ztPicks,.ztTurn,.ztNumber,.ztLabel,.ztTap,.ztSay,.ztNote.ztGood strong,.ztBox span{display:flex;align-items:center;justify-content:center;gap:8px}
+.ztNumber{position:relative;background:#ffd254;color:#542800;box-shadow:0 3px #cb7208;border-radius:22px;width:max-content;margin:0 auto -17px;padding:5px 18px;z-index:1;font:600 22px var(--display);pointer-events:none}
+.ztLamp{display:block;position:relative;background:#1b2651;width:100%;border:5px solid #263d66;border-radius:23px;box-shadow:0 4px #182848;overflow:hidden;isolation:isolate}
+.ztCage,.ztPet{box-shadow:none;border-radius:0}
+.ztCage{background:#373754}
+.ztPet{background:#211e21}
+.ztCage:has(.ztGhost):before{content:'';position:absolute;inset:0;background:linear-gradient(#060a2655,#080d26bf);z-index:1}
+.ztShade{position:absolute;inset:0;background:#0b173299;z-index:2;pointer-events:none}
+.ztGhost{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center;mix-blend-mode:screen;z-index:2;padding:0 4% 4%}
+.ztGhost .ztPet{height:auto;width:min(100%,calc(63% * var(--shape)));margin:0;filter:brightness(.74) contrast(1.7);transform:scaleX(-1)}
+.ztLamp .ztGhost{opacity:0}
+.ztLamp.ztBeam .ztGhost{opacity:1;mask-image:radial-gradient(circle at var(--zx) var(--zy),#000 22%,transparent 42%);-webkit-mask-image:radial-gradient(circle at var(--zx) var(--zy),#000 22%,transparent 42%)}
+.ztLamp.ztBeam:enabled .ztShade{background:radial-gradient(circle at var(--zx) var(--zy),#fff39b18 23%,#fff59873 31%,#fadc6433 36%,#0b173299 44%)}
+.ztOpen .ztLamp,.ztClue.ztLamp{border-color:#ffbf38;box-shadow:0 4px #cc7c11}
+.ztOpen .ztLamp .ztGhost{opacity:1;mask-image:none;-webkit-mask-image:none}
+.ztOpen .ztShade{background:radial-gradient(ellipse at 50% 55%,transparent 30%,#fff39b52 63%,#6e431b33 83%)}
+.ztLamp:enabled{cursor:crosshair}
+.ztLabel{margin-top:12px;min-height:47px;color:#155493;font:550 21px var(--display)}
+.ztLabel .ztIcon{width:42px;margin:0;box-shadow:none}
+.ztSay{min-height:40px;font:550 clamp(19px,1.8vw,23px) var(--display);border-radius:12px;padding:4px 9px;margin:auto}
+.ztLabel .ztSay,.ztTurn .ztSay{background:#e5f4ff}
+.ztTap{border-radius:9px;min-height:42px;padding:0 8px}
+.ztSay .icon{width:19px;height:19px}
+.ztHead{font:560 clamp(19px,1.8vw,23px) var(--display);color:#875115}
+.ztHead .cPart{font-size:17px;padding:7px 12px;flex:none}
+.ztWork h2{margin:15px auto 8px;font-size:clamp(26px,2.25vw,33px)}
+.ztWork h2 span{display:block;color:#00664b}
+.ztWork .translation{max-width:425px}
+.ztTools,.ztPicks,.ztTurn{flex-wrap:wrap;gap:12px;margin:16px auto 0}
+.ztPicks{display:grid;grid-template-columns:1fr 1fr}
+.ztAnswer,.ztBox{border:2px solid #bdddf9;border-radius:16px;box-shadow:0 4px #c9e0f6;background:#f4faff;color:#114b84;font:550 clamp(20px,1.86vw,25px)/1.12 var(--display);padding:14px 8px;min-height:62px}
+.ztAnswer:disabled:not(.ztPast){opacity:.62}
+.ztNext .bigbtn,.ztTurn .bigbtn{padding:9px 24px;font-size:19px}
+.ztNext:not(:empty),.ztNote:not(:empty){margin:12px auto 0}
+.ztNote:not(:empty){background:#fff1ca;border-radius:14px;padding:10px 12px;color:#81380d;font:520 21px/1.18 var(--display)}
+.ztNote strong{display:block;font-weight:540}
+.ztNote .translation{margin:3px auto 0;color:#804312}
+.ztNote.ztGood{color:#006b50;background:#e2fff4;padding:9px 8px 2px}
+.ztNote.ztGood .icon{width:21px;height:21px}
+.ztBook{perspective:1100px}
+.ztSheet{display:grid;position:relative;transition:transform .5s;transform-style:preserve-3d}
+.ztOpen .ztSheet{transform:rotateY(180deg)}
+.ztPage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:13px;border-radius:19px;grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.ztPage[aria-hidden=true]{pointer-events:none}
+.ztBlack{background:#24395a;box-shadow:0 4px #132743}
+.ztWhite{transform:rotateY(180deg);background:#fff2d0;box-shadow:0 4px #ebca89}
+.ztBox{min-width:0;display:grid;grid-template-rows:1fr auto;align-items:center;padding:0;border-radius:13px;background:#fff;overflow:hidden;font-size:clamp(16px,1.55vw,21px);border-color:transparent;box-shadow:0 3px #deb971}
+.ztBox .ztCage{width:100%}
+.ztBlack .ztBox{background:#211e21;color:#fff;box-shadow:none}
+.ztBlack .ztBox .ztPet{height:auto;width:min(100%,calc(var(--ztFrame) * var(--shape)))}
+.ztBlack .ztBox{--ztFrame:clamp(69px,9vw,116px);grid-template-rows:var(--ztFrame) auto}
+.ztBlack .ztBox span{background:#405778}
+.ztBox span{padding:6px 1px;gap:4px;min-height:32px}
+.ztBox .icon{width:15px;height:15px}
+.ztBlack .ztTarget{border:3px solid #ffcd38;box-shadow:0 0 0 2px #ffcd3880}
+.ztBlack .ztTarget span{background:#ffcd38;color:#552b08}
+.ztSide{font:550 20px var(--display);color:#304e78}
+.ztLesson .ztPage .ztMiss,.ztLesson .ztMiss{background:#ffebdb;border-color:#f29864;color:#983513;box-shadow:0 3px #fbd5b4}
+.ztLesson .ztClue.ztBox{border-color:#e69218;box-shadow:0 0 0 3px #faba38}
+.ztLesson .ztPast{border-color:#49bc8f;box-shadow:0 3px #92dcb8;background:#e3fff1;color:#00614b}
+.ztBlack .ztBox.ztPast{background:#211e21;box-shadow:none}
+.ztBlack .ztBox.ztPast span{background:#c0ffe2;color:#00614b}
+@media(hover:hover){
+ .ztBox:enabled:hover,.ztAnswer:enabled:hover,.ztSay:hover{outline:3px solid #55bbf8;outline-offset:-3px}
+}
+@media(prefers-reduced-motion:reduce){.ztSheet{transition:none}}
+@media(max-width:850px){
+ .ztLesson{grid-template-columns:minmax(0,1fr);gap:15px;max-width:475px}
+ .ztFind .ztStage{max-width:290px}
+ .ztHead{font-size:19px}
+ .ztHead .cPart{padding:5px 9px;font-size:15px}
+ .ztLabel{font-size:18px;margin-top:9px;min-height:35px}
+ .ztLabel .ztIcon{width:29px;margin:0}
+ .ztSay{min-height:35px}
+ .ztWork h2{font-size:23px;margin:7px auto 4px}
+ .ztWork .translation{font-size:15px;margin:4px auto 0}
+ .ztLesson .ztTools,.ztPicks,.ztTurn{gap:9px;margin-top:11px}
+ .ztNumber{font-size:18px;padding:4px 14px;margin-bottom:-12px}
+ .ztAnswer{font-size:20px;min-height:50px;padding:9px}
+ .ztNote:not(:empty){font-size:19px;margin-top:10px}
+ .ztSheet .ztPage{gap:7px;padding:9px}
+ .ztBlack .ztBox{--ztFrame:clamp(64px,20vw,108px)}
+}
+@media(max-width:450px){
+ .ztLesson .ztTools .sayBtn,.ztLesson .ztTools .lite{padding:5px 9px;min-height:40px;font-size:16px;gap:5px}
+ .ztLesson .ztTools .icon{width:18px;height:18px}
+ .ztPage .ztBox{font-size:16px}
+ .ztBox span{min-height:27px;padding:4px 1px}
+ .ztBox .icon{display:none}
+ .ztAnswer{font-size:18px;padding:7px}
+ .ztSide{font-size:18px}
+ .ztBlack .ztTarget{border-width:2px}
+ .ztLesson .ztBox.ztPast span{padding:4px 0}
+ .ztLesson .ztTurn .bigbtn{font-size:17px;padding:8px 13px}
+}
