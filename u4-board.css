@@ -1,0 +1,79 @@
+/* Page 41 · Word board */
+.fdBoard{grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:1030px;margin:auto;text-align:center}
+.fdBoard .fdMap{width:min(100%,422px);border-radius:15px;box-shadow:0 3px 0 #e7c89f}
+.fdCell,.fdPin{position:absolute;width:23.7%;height:19.12%;border-radius:7%;touch-action:manipulation}
+.fdCell.fdHere{box-shadow:inset 0 0 0 3px #0a407e,inset 0 0 0 5px #fff}
+.fdMap button.fdCell:hover,.fdCell.fdPoint{background:#fffd8238;box-shadow:inset 0 0 0 3px #f9bf29,inset 0 0 0 5px #fff}
+.fdMap button.fdCell:focus-visible{outline-offset:-5px}
+.fdMap button.fdCell:active{transform:none}
+.fdBlue{--fd-ink:#075bad;--fd-tint:#e1f3ff}
+.fdPink{--fd-ink:#ad265c;--fd-tint:#fff0f5}
+.fdPin{display:grid;place-items:center;pointer-events:none;background:var(--fd-ink);color:white;width:7.5%;height:auto;aspect-ratio:1;border:2px solid white;border-radius:50%;box-shadow:0 0 0 2px var(--fd-ink),0 3px 6px #06234b66;transform:translate(var(--fd-x,108%),var(--fd-y,177%));font:600 clamp(13px,1.95vw,20px) var(--display);z-index:2;transition:top .36s,left .36s,transform .36s}
+.fdPin .icon{width:80%;height:80%}
+.fdPin.fdHigh{--fd-y:85%}
+.fdPin.fdSame.fdBlue{--fd-x:40%}
+.fdPin.fdSame.fdPink{--fd-x:176%}
+.fdPin.fdOff{opacity:.82;z-index:1}
+.fdWork{background:#fff8e8;padding:clamp(15px,1.9vw,24px);border-radius:24px;border:2px solid #ffe3b1;scroll-margin-top:11px}
+.fdWork h2{font-size:clamp(24px,2.5vw,32px);margin:10px auto}
+.fdWork p{max-width:355px;margin:8px auto}
+.fdWork .translation{margin:7px auto 10px}
+.fdBoard .fdPreview{min-height:34px;margin:10px auto 0;font:540 clamp(18px,1.7vw,23px) var(--display);color:#245384}
+.fdScores,.fdMode,.fdLine,.fdMove,.fdRules,.fdChunks,.fdLast,.fdWhole{display:flex;align-items:center;justify-content:center;gap:10px}
+.fdScores{margin-bottom:12px}
+.fdScore{flex:1;display:flex;align-items:center;justify-content:center;gap:3px 12px;flex-wrap:wrap;background:white;border:2px solid #ece5d2;color:var(--fd-ink);padding:7px 6px;font:550 clamp(17px,1.65vw,21px)/1.15 var(--display);border-radius:15px}
+.fdScore.fdNow{background:var(--fd-tint);border-color:var(--fd-ink)}
+.fdScore small{font:800 15px/1.1 var(--body)}
+.fdMode{gap:8px;margin:14px auto 16px}
+.fdMode .lite{min-height:43px;font:530 18px var(--display);padding:6px 12px}
+.fdWork .fdMode .lite[aria-pressed=true]{background:#0d6ab6;border-color:#0d6ab6;color:white;box-shadow:0 3px #124a8d}
+.fdBoard .fdRoll{background:#0b70be;--dark:#084f9a;gap:16px;padding:12px 22px;margin-top:10px}
+.fdRules{flex-wrap:wrap;gap:3px 9px;font-size:15px;color:#74511e;margin:15px auto 2px}
+.fdMove{margin:7px auto;color:#885118;font:530 20px/1.15 var(--display)}
+.fdDie{display:grid;flex-shrink:0;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:3px;padding:5px;background:white;border-radius:22%;width:34px;aspect-ratio:1;box-shadow:0 2px 2px #102f6650;transform:rotate(-7deg)}
+.fdRoll .fdDie{width:40px;padding:6px}
+.fdPip{background:#0f4b87;border-radius:50%}
+.fdLine{flex-wrap:wrap;margin:12px auto 4px}
+.fdChunks{gap:7px;margin:15px auto 13px}
+.fdChunks b{background:white;color:#123e6e;min-width:45px;padding:6px 9px 9px;box-shadow:0 3px #ecdbb9;border-radius:13px;font:530 35px/1 var(--display)}
+.fdChunks .fdGap{background:#ffebbf;color:#96550b;outline:2px dashed #c67213;outline-offset:-2px}
+.fdWhole,.fdChunks .fdSolved,.fdLast{color:#066349;background:#dcffed;box-shadow:0 3px #a8ebc9}
+.fdWhole,.fdLast{width:max-content;border-radius:16px;margin:15px auto;padding:5px 16px;font:540 33px/1.13 var(--display)}
+.fdWhole .icon,.fdLast .icon{width:24px}
+.fdLine .green{background:#047852;--dark:#005b3f}
+.fdChoice{border:2px solid #96cbfa;box-shadow:0 4px #b9dbfa;background:#f6fbff;color:#07498c;border-radius:16px;padding:4px 18px 9px;font:560 31px/1.15 var(--display);min-width:85px;min-height:52px}
+.fdChoice.fdHelp{background:#fff4b6;box-shadow:0 4px #ffdd85;border-color:#efad27;color:#95570f}
+.fdHint{min-height:37px;display:grid;place-items:center;color:#834b0d;margin-top:10px}
+.fdHint .textbtn{padding:0 12px}
+@media(max-width:860px){
+ .fdBoard{grid-template-columns:minmax(0,1fr);gap:10px}
+ .fdBoard .fdMap{max-width:320px}
+ .fdWork{width:min(100%,490px);margin:auto}
+ .fdBoard .fdPreview{margin:8px auto 0;min-height:25px}
+ .fdWork .fdScore{font-size:17px}
+}
+@media(max-width:480px){
+ .fdBoard .fdMap{max-width:270px;border-radius:9px}
+ .fdCell.fdHere{box-shadow:inset 0 0 0 2px #0a407e,inset 0 0 0 4px #fff}
+ .fdBoard .fdWork{padding:12px 10px}
+ .fdWork h2{font-size:22px;margin:7px auto}
+ .fdScores{margin-bottom:8px;gap:6px}
+ .fdMode{margin:10px 0}
+ .fdScore small{font-size:14px}
+ .fdWork p,.fdWork .translation{font-size:15px;line-height:1.3}
+ .fdMove{font-size:17px}
+ .fdRules{font-size:14px;gap:3px 5px}
+ .fdLine{gap:7px}
+ .fdChunks{gap:5px;margin:13px auto}
+ .fdChunks b{min-width:32px;padding:5px 7px 7px;font-size:27px;border-radius:10px}
+ .fdWhole{font-size:29px}
+ .fdBoard .bigbtn.green{font-size:17px;padding:9px 13px}
+ .fdBoard .fdChoice{font-size:27px;min-width:73px;min-height:46px;border-radius:13px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .fdMove .fdDie{animation:fdRoll .35s ease-out}
+ @keyframes fdRoll{0%{transform:rotate(-160deg) scale(.6)}75%{transform:rotate(13deg)}}
+ .fdSolved{animation:fdPop .3s ease-out}
+ @keyframes fdPop{0%{transform:translateY(-8px)}65%{transform:translateY(3px)}}
+}
+@media(prefers-reduced-motion:reduce){.fdPin{transition:none}}

@@ -33,7 +33,7 @@ function art(s){
  return code?`<img class="sticker" draggable="false" alt="" src="stickers/${code}.svg">`:esc(s);
 }
 const imageText=s=>esc(s).replace(emojiRx,e=>art(e));
-const clean=s=>s.toLowerCase().replace(/[^a-z ]/g,'').trim();
+const clean=s=>s.toLowerCase().replace(/\ba4 paper\b/g,'a four paper').replace(/[^a-z ]/g,'').trim();
 const shades={red:'#ff494c',blue:'#218bff',yellow:'#ffda27',white:'#fff',green:'#29c772',black:'#28334b',pink:'#ff85be',purple:'#9b5add',orange:'#ff9328',brown:'#9f5932'};
 function picture(s,colour=false){
  if(!s)return '';
@@ -355,7 +355,7 @@ function soundBank(){
  const numbers=current.id==='3',items=numbers?'one two three four five six seven eight nine ten'.split(' '):[...('abcdefghijklmnopqrstuvwxyz')];
  dialog(numbers?'Count to ten':'A to Z',`<div class="soundbank"><p>Tap a card and say it back.</p><div class="soundgrid ${numbers?'numgrid':''}">${items.map((word,i)=>`<button class="tile" data-do="phon" data-key="${word}">${numbers?`<b>${i+1}</b><span>${word}</span>`:`<b>${word.toUpperCase()} ${word}</b>`}</button>`).join('')}</div></div>`,'wordbank')
 }
-function openBook(full=classOn&&[1,10,11,20,21,22,23,28,29].includes(+current?.id),zoom=false){
+function openBook(full=classOn&&[1,10,11,20,21,22,23,28,29,32,33].includes(+current?.id),zoom=false){
  const id=current.id;
  dialog(`${icon('book')} ${pgLabel(id)}`,`<div class="readerTools">${side(id)!=='single'?`<button class="lite" data-do="spread" data-i="${full?0:1}">${icon('book')}${full?'One page':'Both pages'}</button>`:''}<button class="lite" data-do="zoom" data-i="${full?1:0}" data-zoom="${zoom?0:1}">${icon('zoom')}${zoom?'Fit page':'Zoom in'}</button></div>
  <div class="reader ${zoom?'zoomed':''}">${bookImg(id,full)}</div>`,'bookmodal')
@@ -655,6 +655,9 @@ function help(){
  <h3>Unit 3 · Playtime</h3>
  <p>On pages 22–31, choose <b>Class</b> to explore toys, read picture words, compare sizes and colours and act out a story. Use <b>Karaoke</b> on pages 22 and 23 for the chant. On pages 30 and 31, pupils complete a pretend class chat. The messages stay on the screen and are never sent. Choose <b>Print</b> for one worksheet or all ten.</p>
  <div class="row">${guidePDF(22)}${demoMode?'':'<a class="lite" href="?demo=1#page/22/class" target="_blank" rel="noopener">Class demo</a>'}</div>
+ <h3>Unit 4 · My Fun Day</h3>
+ <p>Select <b>Class</b> on pages 32–43. Point to park activities, make a diary, read two timetables and play Word Swatter or Snakes and Ladders. The listening tasks on pages 32, 33 and 39 use the app’s own practice scripts. Open <b>Teacher guide</b> for the cues and answer keys. Jon’s holiday plan on page 35 differs from his timetable on page 37. Page 42 reviews toys.</p>
+ <div class="row">${guidePDF(32)}${demoMode?'':'<a class="lite" href="?demo=1#page/32/class" target="_blank" rel="noopener">Class demo</a>'}</div>
  <h3>Teaching with the textbook</h3>
  <p>Choose <b>My Units</b> or enter the printed page number in <b>Go to page</b>. The opening picture belongs to the unit that starts on the right. Look in <b>Book extras</b> for the opening pages and page 112.</p>
  <p>The skills for each activity appear at the top. Tap <b>Book</b> to open the textbook and <b>Both pages</b> to view a full spread. Select <b>BM</b> to show or hide Malay support for pupils. Use <b>Class demo</b> to practise in a separate tab without changing pupils’ progress.</p>

@@ -9,7 +9,7 @@ Aplikasi latihan Bahasa Inggeris untuk murid Tahun 1, dengan panduan ringkas dal
 ## Untuk murid
 
 1. Pilih **Start learning** atau cari nombor halaman dalam **Go to page**.
-2. Untuk Unit 1 hingga 3, cuba **Class**. Pilih **Explore** untuk latihan bergambar. Gunakan **Easy** untuk latihan ringkas atau **More** untuk aktiviti lanjutan.
+2. Untuk Unit 1 hingga 4, cuba **Class**. Pilih **Explore** untuk latihan bergambar. Gunakan **Easy** untuk latihan ringkas atau **More** untuk aktiviti lanjutan.
 3. Selepas selesai satu halaman, semak bintang di **My Stars**. Tekan **Keep learning** untuk menyambung latihan.
 
 ## Unit 1 · Hello, Friends!
@@ -66,6 +66,23 @@ Buka **Teacher guide** untuk rancangan 20 minit dalam bahasa Inggeris bagi setia
 | 30–31 | Lengkapkan simulasi mesej kelas dan [pilih hadiah Ming](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/31/class/3) berdasarkan tiga petunjuk. Tiada mesej dihantar kepada orang lain. |
 
 Murid boleh menunjukkan jawapan dahulu dan mengikut sebutan guru. Gunakan **Slow** untuk sebutan perlahan dan **BM** untuk bantuan bahasa Melayu. Murid boleh merakam serta mendengar semula suara sendiri. Guru menilai sebutan semasa aktiviti lisan.
+
+## Unit 4 · My Fun Day
+
+[Buka Unit 4](https://asnowwe.github.io/my-english-buddy-year-1/#unit/4) · [Demo kelas](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/32/class) · [Teacher’s Guide · Unit 4 (PDF)](handouts/Teacher_Guide_Unit_4.pdf)
+
+Pilih **Class** untuk lima langkah bagi setiap halaman. Buka **Teacher guide** untuk rancangan 20 minit dalam bahasa Inggeris, skrip, bantuan, pengayaan dan jawapan. Imbas kod QR pada panduan bagi membuka demo tanpa mengubah bintang murid. Gunakan **Print** untuk mencetak satu halaman A4 atau semua 12 lembaran.
+
+| Halaman | Cadangan untuk kelas |
+| --- | --- |
+| 32–33 | Tunjuk tujuh aktiviti di taman, dengar dan nomborkan gambar. Minta murid melakonkan satu aksi untuk diteka oleh pasangan. |
+| 34–35 | Ikut lagu *My Busy Week* dan bina ejaan enam hari. Semak enam ayat tentang cuti Jon dan betulkan tiga ayat yang salah. |
+| 36 | [Bina diari](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/36/class/3). Pilih hari dan aktiviti, lukis, warna dan baca ayat kepada rakan. Gunakan lembaran kertas untuk menyimpan hasil lukisan. |
+| 37–39 | Bandingkan jadual Jon dan Ming, lengkapkan jadual empat rakan dan [tandakan rutin yang didengar](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/39/class/3). Jadual Jon pada halaman 37 berbeza daripada jadual cutinya pada halaman 35. |
+| 40–41 | Ikut rentak *My Day*, kenal pasti huruf yang hilang dan main *Word Swatter*. [Main ular dan tangga](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/41/class/3) secara berpasangan atau dalam dua pasukan. |
+| 42–43 | Ulang kaji mainan, congkak, kata sifat dan warna. Bergilir-gilir bertanya dan menjawab soalan mengikut turutan aktiviti Isnin hingga Ahad. |
+
+Latihan mendengar pada halaman 32, 33 dan 39 menggunakan skrip latihan aplikasi. Ikut urutan dalam panduan guru untuk menyemak jawapan. Jika rakaman tiada, aplikasi menggunakan suara bahasa Inggeris peranti jika tersedia. Guru juga boleh membacakan teks dan menilai sebutan murid.
 
 ## Latihan bergambar mengikut halaman
 

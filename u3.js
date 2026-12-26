@@ -27,7 +27,7 @@ function u3Practice(){
 }
 function u3Question(q){
  const b=cb(),c=choices,n=cp();
- c.opts=shuffle([q.answer,q.other]);c.key=q.answer;c.hint=q.hint;c.question=q.voice;
+ c.opts=q.ab?['A','B']:shuffle([q.answer,q.other]);c.key=q.answer;c.hint=q.hint;c.question=q.voice;
  c.model=q.model||q.answer;c.autoListen=!!q.hidden;
  const label=q.display||q.voice,art=q.pic?cPhoto(q.pic,q.tag||'Picture clue','','toyClue'):'';
  const show=q.hidden?cButton('reveal','Show words',0,'lite','aria-expanded="false"'):'';
@@ -100,7 +100,7 @@ function u3Select(i,voice=true){
 }
 function u3Build(){
  const c=choices,b=cb(),q=b.build[c.round];c.rounds=b.build.length;c.parts=[];c.question=q.voice;
- const phon=cp()===25;
+ const phon=cp()===25||cp()===34;
  const options=q.parts.concat(q.extra||[]),order=shuffle(options.map((_,i)=>i));if(order.every((k,i)=>k===i))order.reverse();
  const tiles=order.map(k=>u3Btn('part',esc(options[k]),k,'cAns')).join('');
  cZone().innerHTML='<div class="cQuiz toyBuild '+(phon?'toySpell':'')+'">'+cNr(c.round,c.rounds)+cTitle(b.play)+cPhoto(q.pic,'Picture clue','','toyClue')+

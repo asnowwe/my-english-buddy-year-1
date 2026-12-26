@@ -1,0 +1,39 @@
+@media print{
+ .u4Paper .u4Cards{align-items:end;gap:2mm}
+ .u4Paper .u4Cards>div{flex:1 1 0;min-width:0;text-align:center}
+ .u4Paper .bookCrop{border-radius:2mm}
+ .u4Paper .u4Cards .bookCrop{margin:0 auto 1.5mm}
+ .u4Paper .u4List{display:grid;gap:2mm;font-size:15pt;padding-left:6mm}
+ .u4Paper .u4List b{display:inline-block;width:9mm;font-size:12pt;color:#555}
+ .u4Paper .u4Park{align-items:start;font-size:15pt}
+ .u4Paper .u4Park>div>div{margin-bottom:1.5mm;font-weight:600}
+ .u4Paper .u4Check{font-size:14pt;line-height:1.47;margin:0 8mm}
+ .u4Paper .u4Supplies>div{flex:auto;white-space:nowrap;font-size:14pt}
+ .u4Paper .u4Draw{height:40mm;width:54mm;padding:2mm;border:1pt dashed #666;border-radius:3mm;text-align:center;font-size:11pt;color:#666}
+ .u4Paper .u4Entry{line-height:2}
+ .u4Paper .u4Table{width:99%;margin:0 auto;border-collapse:collapse;font-size:14pt;text-align:center;table-layout:fixed}
+ .u4Paper .u4Table :is(th,td){border:.7pt solid #777;height:10mm;font-weight:500}
+ .u4Paper .u4Table th{background:#f1f1f1}
+ .u4Paper .u4Table th:first-child{width:22%}
+ .u4Paper[data-page="39"] .u4Table th:first-child{width:36%;text-align:left;padding-left:3mm}
+ .u4Paper[data-page="39"] .u4Table :is(th,td){height:8.5mm}
+ .u4Paper .u4Board{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm}
+ .u4Paper .u4Board>div{border:.7pt dashed #777;border-radius:3mm;display:flex;align-items:center;padding:2mm;gap:3mm;font-size:16pt}
+ .u4Paper .u4Board .numberBox{height:10mm;width:10mm}
+ .u4Paper .u4Blend>div{font-size:15pt;line-height:1.45}
+ .u4Paper .u4Gaps{font-size:18pt}
+ .u4Paper .u4Pairs{font-size:13pt;line-height:1.3}
+ .u4Paper .u4Pairs>div{padding:0 4mm;text-wrap:balance}
+ .u4Paper[data-page="33"] .u4Park{font-size:13pt}
+ .u4Paper[data-page="33"] .u4Park>div:nth-child(3){flex:1.2}
+ .u4Paper[data-page="33"] .u4List{gap:0}
+ .u4Paper[data-page="43"] .u4List{gap:1mm}
+ .u4Paper .u4Steps{font-size:13.5pt}
+ .u4Paper .u4Steps .numberBox{margin-top:1mm}
+ .u4Paper[data-page="32"] .u4Park>div:nth-child(2) .bookCrop{border-top-right-radius:5mm}
+ .u4Paper[data-page="42"] .u1Body{gap:1mm}
+ .u4Paper .u4Gaps>div:first-child .bookCrop:after{content:"";position:absolute;inset:0 90% 68% 0;background:white}
+ .u4Paper .u4Blend>div:nth-child(2) .bookCrop:after{content:"";position:absolute;inset:0 0 94% 82%;background:white}
+ .u4Paper[data-page="39"] .u4List{gap:1mm}
+ .u4Paper[data-page="39"] .paperTalk{min-width:126mm}
+}

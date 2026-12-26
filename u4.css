@@ -1,0 +1,102 @@
+/* Unit 4 · My Fun Day */
+.unit4 .cStep[aria-pressed=true]{background:#b84c0e;border-color:#a7400a;box-shadow:0 3px #8d3703}
+.unit4 .cStep[aria-pressed=true] b{color:#993700}
+.unit4 .cHero{max-width:414px}
+.unit4 .cDot{background:#b9460d}
+.unit4 .cDot.cSeen{background:#008562}
+.unit4 .cDot.isPicked{background:#134e97}
+.unit4 .cModel{font-size:clamp(18px,1.66vw,24px);padding:8px 10px;gap:7px;min-height:47px}
+.unit4 .cModel span{min-width:0}
+.unit4 .cModel em,.unit4 #cRead em{color:#c12142;font-style:normal}
+.unit4 :is(.funPicture,.toyOption,.cMini,.toyClue,.funHead,.funOption,.funSign){
+ width:min(100%,calc(var(--th) * var(--shape)),var(--tw));max-height:none;flex-shrink:1
+}
+.unit4 .toyClue,.unit4 .cMini{--th:207px;--tw:330px}
+.unit4 .toyWithTag .toyClue{--th:145px;--tw:216px}
+.unit4 .toyOption{--th:168px;--tw:244px}
+.funPicture{--th:272px;--tw:430px}
+.funLearn37 .funPicture,.funLearn43 .funPicture{--th:137px;--tw:195px}
+.funHead{--th:58px;--tw:58px;margin:0}
+.funCaption,.funWeek,.funAB,.funPhonics{display:flex;gap:7px;align-items:center;justify-content:center;flex-wrap:wrap}
+.funCaption{margin-bottom:9px}
+.funCaption .cRound{margin:0}
+.funWeek,.funPhonics{margin-top:13px}
+.funWeek span,.funPhonics strong,.funAB span{border-radius:12px;padding:7px;background:#edf6fe;font:600 16px var(--display);color:#285178}
+.funWeek .funHere,.funAB .hit{color:#913f06;background:#fff2bc;box-shadow:inset 0 0 0 2px #f8c45f}
+.funPhonics strong{font-size:30px;min-width:43px}
+.funBoth,.funTwin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-width:635px;margin:12px auto}
+.funBoth strong{background:#ffefce;border-radius:13px;padding:7px;color:#95401a;font:550 22px var(--display)}
+.funBoth strong+strong{background:#dff7f2;color:#05645e}
+.funBoth .cModel{min-height:42px}
+.funBoth .cModel b{display:none}
+.funLearn42 .cModel{font-size:clamp(18px,1.5vw,21px);min-height:41px}
+.funLearn42 .cModels{grid-template-columns:repeat(2,minmax(0,1fr))}
+.funLearn42 .cModel:nth-child(-n+4){grid-column:1/-1}
+.unit4 .toyPrompt .funAB{--th:207px;--tw:330px}
+.funLearn42 .funAB{--th:272px;--tw:430px}
+.funAB{width:min(100%,calc(var(--th)*var(--pair)),var(--tw));margin:9px auto 0;justify-content:space-around}
+.unit4 .toyPrompt:has(.funAB){display:block}
+.funPlanHint,.funLevel{font:520 18px var(--display);color:#396288;margin-bottom:13px}
+.funGap{letter-spacing:2px}
+.funCards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:910px;margin:19px auto 6px}
+.funCards[data-cards="2"]{grid-template-columns:repeat(2,minmax(0,1fr));max-width:450px}
+.funCard.cAns{width:100%;max-width:none;min-width:0;overflow-wrap:anywhere;font-size:clamp(22px,2.5vw,33px);position:relative;min-height:92px}
+.funSwat .funCard{background:#fff8e7;border-color:#f6ce83;box-shadow:0 4px #fde1a9;color:#833e14}
+.funPaint .funCard{padding:10px}
+.funPaint .funCard span{display:block;width:93%;height:65px;border-radius:54% 46% 55% 45%/69% 61% 39% 31%;box-shadow:inset -5px -5px #0001}
+.funPaint .cCorrect{box-shadow:0 0 0 4px #0b997b}
+.funCard.cCorrect{background:#e0fcef;border-color:#19aa7c}
+.funNumber .funCards{display:flex;flex-wrap:wrap;justify-content:center}
+.funNumber .funCard{flex-direction:column;width:22%;padding:12px 9px;background:white;font-size:clamp(17px,1.8vw,24px)}
+.funOption{--th:134px;--tw:183px;box-shadow:none}
+.funFill,.funLetter{display:grid;place-items:center;width:33px;height:33px;border-radius:50%;font:600 22px var(--display);background:#ffedb3;color:#803404}
+.funFill{border-radius:10px;border:2px dashed #b9ceef;background:#f4faff;color:#28608d}
+.funLetter{position:absolute;left:5px;top:5px;border:2px solid white}
+.funNumber .cCorrect .funFill{color:white;background:#008365;border:0}
+.funNumber .cCorrect{border-color:#169c77}
+.funCue{text-transform:capitalize;display:inline-block;background:#fff3d9;color:#a64712;font:600 24px var(--display);border-radius:14px;padding:5px 16px}
+.funClue{outline:4px solid #ffbc26;outline-offset:2px}
+.funGame .cListen{margin:0}
+.unit4 #cSum,.funQuestion{font:550 clamp(23px,2.45vw,34px)/1.2 var(--display);max-width:810px;margin:12px auto}
+.funPath{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:18px auto;max-width:610px}
+.funPathItem{position:relative;border:2px solid #c7e2fd;border-radius:18px;background:white;display:grid;grid-template-columns:minmax(0,1fr);gap:4px;place-items:center;padding:8px 2px;font:550 18px var(--display)}
+.funPathItem:nth-child(5){grid-column:2}
+.funPathItem:nth-child(-n+3)::after,.funPathItem:nth-child(4)::after,.funPathItem:nth-child(n+6)::after{content:'→';position:absolute;right:-19px;font:bold 18px sans-serif;color:#46729c}
+.funPathItem:nth-child(4)::after{content:'↓';bottom:-18px;right:44%}
+.funPathItem:nth-child(n+6)::after{content:'←';left:-19px;right:auto}
+.funSign{--th:55px;--tw:57px;box-shadow:none;border-radius:8px}
+.funPathItem b:not(:empty){position:absolute;right:-3px;top:-9px;background:#b64903;color:white;width:24px;height:24px;border-radius:50%;display:grid;place-items:center}
+.funPathItem.here{border-color:#ffa823;background:#fff6c9;box-shadow:0 0 0 3px #ffedac}
+.funPathItem.past{background:#edfff7;border-color:#62c598}
+.funPathItem.past b{background:#0a855d}
+@media(max-width:790px){
+ .unit4 .cHero{max-width:305px}
+ .funPicture,.funLearn42 .funAB{--th:179px;--tw:285px}
+ .unit4 .cMini,.unit4 .toyClue,.unit4 .toyPrompt .funAB{--th:174px;--tw:292px}
+ .unit4 .toyOption{--th:111px;--tw:161px}
+ .funWeek{gap:3px}.funWeek span{font-size:14px;padding:6px 4px}
+ .funCards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .funCard.cAns{min-height:62px;padding:9px 5px}
+ .funNumber .funCard{width:46%;font-size:18px;gap:6px}
+ .funOption{--th:94px;--tw:130px}
+ .funPaint .funCard span{height:51px}
+ .funNumber .funLetter{font-size:18px;width:27px;height:27px}
+ .funPathItem{font-size:15px}
+ .funSign{--th:43px;--tw:43px}
+ .funPathItem b:not(:empty){width:18px;height:18px;font-size:15px}
+ .unit4 .cSplit{gap:14px}
+ .unit4 .toyPrompt{flex-wrap:wrap}
+ .unit4 .cChoices{gap:10px}
+ .unit4 .cChoices .cAns{padding:10px;min-width:0;max-width:100%;font-size:20px}
+ .unit4 .toyPhotos .cAns{padding:6px}
+}
+@media(max-width:510px){
+ .unit4 .cModel{font-size:17px;min-height:42px}
+ .unit4 :is(.funTwin,.funBoth,.funLearn42) .cModel{gap:4px;padding:8px 5px;font-size:16px}
+ .unit4 :is(.funTwin,.funBoth,.funLearn42) .cModel b{width:17px;height:17px;font-size:12px}
+ .unit4 :is(.funTwin,.funBoth,.funLearn42) .cModel .icon{width:15px}
+ .unit4 .toyTiles .cAns{padding:7px 9px;min-width:36px}
+ .unit4 .toySlots{gap:4px}
+ .unit4 .toySlots span{font-size:21px}
+ .funGame .cControl{gap:8px}
+}

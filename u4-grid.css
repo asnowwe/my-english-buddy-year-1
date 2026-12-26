@@ -1,0 +1,144 @@
+/* Timetables, information gap and listening grid on pages 37–39. */
+.wgLesson{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:center;text-align:center;gap:clamp(15px,2.9vw,42px);max-width:1100px;margin:auto;scroll-margin-top:12px}
+.wgWork,.wgTable{min-width:0}
+.wgLesson table{border-spacing:4px;width:100%;table-layout:fixed;font:520 clamp(16px,1.52vw,21px)/1.15 var(--display);color:#123b66}
+.wgLesson th,.wgLesson td{text-align:center;font-weight:500;padding:0;border-radius:11px}
+.wgLesson th{background:#edf6ff;color:#13548f;padding:6px 2px}
+.wgLesson tr>*:first-child{width:36%}
+.wgLesson tbody th{text-align:left;padding-left:12px}
+.wgLesson thead th{font-size:1.1em}
+.wgLesson .wgDay{display:block;width:100%;min-height:28px;text-align:inherit;border-radius:6px}
+.wgLesson thead th:has(.wgDay){padding-block:2px}
+.wgLesson .wgDay:hover,.wgLesson .wgDay:focus-visible{text-decoration:underline}
+.wgLesson .wgFace{width:42px;flex:none;border-radius:50%;box-shadow:0 2px #133d6420;background:white;margin:0}
+.wgName,.wgTools,.wgAnswer,.wgHead,.wgPicks,.wgTeacher,.wgBubble,.wgNote.wgGood,.wgRow,.wgSound,.wgBox{display:flex;align-items:center;justify-content:center;gap:9px}
+.wgName{margin:-6px -2px;padding:4px 6px;border-radius:11px}
+.wgName.wgRole{color:white;background:#804516}
+.wg37 th:nth-child(2),.wg37 td:nth-child(2){background:#fff1ce;color:#803800;--paper:#fceac8}
+.wg37 th:nth-child(3),.wg37 td:nth-child(3){background:#dcf5fa;color:#045d69;--paper:#d8eef3}
+.wgShort{display:none}
+.wgLook{position:relative;display:block;width:100%;height:46px;border-radius:10px;background:var(--paper)}
+.wgLook .wgSymbol{width:65px;box-shadow:none;border-radius:4px}
+.wgCaption{margin:9px auto;color:#426385;font:750 16px/1.2 var(--body)}
+.wgWork h2{margin:10px 0;line-height:1.17}
+.wgWork h2:focus{outline:none}
+.wgWork p{margin:10px 0}
+.wgWork .translation,.wgNote .translation{margin:5px auto 8px}
+.wgHead{font:550 22px var(--display);color:#78421a}
+.wgHead .cPart{font-size:17px;padding:6px 12px}
+.wgTools,.wgPicks{gap:11px;margin:16px auto;flex-wrap:wrap}
+.wgTools .lite{padding:7px 12px}
+.wgPicks:empty{display:none}
+.wgAnswer{min-height:62px;border:2px solid #bfdaf8;box-shadow:0 4px #cadef3;background:#f5faff;border-radius:15px;color:#134d83;font:560 clamp(21px,2vw,29px)/1.1 var(--display);padding:12px 16px}
+.wgAnswer:disabled:not(.wgTick){opacity:.54}
+.wgNote:not(:empty){border-radius:13px;margin:15px auto 0;padding:10px;background:#fff1cc;color:#773a12;font:520 clamp(18px,1.8vw,23px)/1.18 var(--display)}
+.wgNote .translation{color:#814518;margin:4px auto 0}
+.wgNote.wgGood{background:#e4fff4;color:#00664b;padding:5px}
+.wgNote .wgSound{font-size:inherit}
+.wgStep:not(:empty){margin:12px auto 0}
+.wgStep .bigbtn{font-size:19px;padding:9px 24px}
+.wg37 .wgLook.wgTick:after{content:"✓";position:absolute;right:6px;top:4px;background:#067459;color:white;font-size:17px;border-radius:50%;width:22px;height:22px}
+.wg38 table{border-spacing:5px}
+.wg38 tr>*:first-child{width:25%}
+.wg38 td{background:#f2ecff;border:2px solid transparent;height:45px}
+.wg38 tbody tr:nth-child(2) td{background:#dff5fb}
+.wg38 td.wgEmpty,.wg38 td.wgNow{border:2px dashed #bcaedf;color:#6340a5}
+.wg38 td.wgNow{background:#fff0b5!important;border:2px solid #e6a122;color:#853c00;font-size:22px}
+.wg38 .wgScene{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 5px 2px}
+.wgTeacher,.wgBubble{border-radius:16px;min-width:0;padding:8px;background:#e9f5ff}
+.wgTeacher{grid-column:span 2;background:#fff2db}
+.wgTeacher .wgFace{width:51px}
+.wgBubble{flex-direction:column;justify-content:flex-start;gap:3px;background:#f6faff;border:2px solid #d3e9f7}
+.wgBubble .wgFace{width:69px}
+.wgSound,.wgRow{font:510 clamp(17px,1.6vw,21px)/1.2 var(--display);min-height:41px}
+.wgSound .icon,.wgRow .icon{color:#116cb4;width:19px;height:19px}
+.wgBubble .wgSound{width:100%;font-size:clamp(16px,1.55vw,20px);gap:3px}
+.wgTeacher .wgSound{color:#763808}
+.wg38 .wgAnswer .wgFace{width:62px}
+.wg38 .wgAnswer{flex-direction:column;min-width:115px}
+.wg39{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr)}
+.wg39 .wgFriends{max-width:155px;box-shadow:none;margin:14px auto 2px}
+.wg39 .wgRow{font-size:clamp(16px,1.52vw,20px);text-align:left;width:100%;justify-content:space-between;gap:2px}
+.wg39 tbody th{padding:0 8px}
+.wg39 thead th{color:white;font-size:18px}
+.wg39 thead th:first-child{color:#205482}
+.wg39 thead th:nth-child(2){background:#bd3031}
+.wg39 thead th:nth-child(3){background:#427725}
+.wg39 thead th:nth-child(4){background:#156bac}
+.wg39 thead th:nth-child(5){background:#ad3664}
+.wg39 thead th:nth-child(6){background:#994508}
+.wgBox{border-radius:11px;border:2px solid #cce1ac;background:#f4fbdc;box-shadow:0 2px #dfeec9;width:100%;min-height:54px;color:#1c7942}
+.wgBox span{display:block;width:17px;height:17px;border:2px solid #85a25f;background:#fff;border-radius:5px}
+.wgBox:disabled:not(.wgTick){opacity:.58;box-shadow:none}
+.wgReview{display:grid;gap:6px;margin:14px 0}
+.wgReview .wgSound{border-radius:13px;background:#eaf5ff;padding:6px 11px;justify-content:space-between;text-align:left}
+.wgLesson .wgTick{background:#d9f9e7;border-color:#3db689;color:#006043;box-shadow:0 2px #8ad9b9}
+.wgLesson .wgMark,.wgLesson .wgGuide th{box-shadow:0 0 0 3px #eca21a}
+.wgLesson .wgMiss{background:#fff0e3;color:#8c380f;border-color:#e58549;box-shadow:0 2px #ffd3a9}
+@media(hover:hover){.wgLook:hover,.wgBox:enabled:hover,.wgAnswer:enabled:hover{outline:2px solid #348de6;outline-offset:-1px}}
+@media(max-width:960px){
+ .wg38 table{border-spacing:3px}
+ .wg39 table{border-spacing:3px}
+ .wgAnswer{padding:10px}
+}
+@media(max-width:800px){
+ .wgLesson{grid-template-columns:minmax(0,1fr);gap:11px;max-width:550px}
+ .wgHead{font-size:19px}
+ .wgLesson h2{font-size:24px;margin:6px auto}
+ .wgLook{height:39px}
+ .wgLook .wgSymbol{width:55px}
+ .wg39 .wgWork{grid-row:1}
+ .wg39 .wgFriends{display:none}
+ .wg39 .wgHead>span:last-child{display:none}
+ .wg39 .wgHead{display:inline-flex}
+ .wg39 h2{display:inline}
+ .wg39 .wgHead .cPart{margin-right:8px}
+ .wg39 .wgTools{margin-bottom:4px}
+ .wg39 .wgNote:not(:empty),.wg39 .wgStep:not(:empty){margin:8px auto}
+ .wgTools,.wgPicks{margin:10px auto;gap:8px}
+ .wg37 table{font-size:17px}
+ .wgLesson .translation{font-size:14px}
+ .wgAnswer{font-size:21px;min-height:50px}
+ .wg38 .wgAnswer{min-width:95px}
+}
+@media(max-width:530px){
+ .wgLesson table{border-spacing:3px}
+ .wgLesson h2{font-size:22px}
+ .wgLesson tbody th{padding:3px 4px}
+ .wgLesson .wgName{font-size:17px;gap:6px;padding-inline:1px}
+ .wgName .wgFace{width:32px}
+ .wgLook{height:37px}
+ .wgLook .wgSymbol{width:52px}
+ .wg37 .wgCaption{font-size:14px;margin:3px auto}
+ .wg38 .wgScene{gap:7px;margin:7px 3px}
+ .wg38 td{height:35px}
+ .wg38 table{font-size:15px}
+ .wg38 .wgAnswer{flex-direction:row;min-width:auto;padding:7px 10px;gap:6px}
+ .wgTeacher,.wgBubble{padding:5px}
+ .wg38 .wgAnswer .wgFace,.wgTeacher .wgFace{width:42px}
+ .wgBubble .wgFace{width:46px}
+ .wgTeacher .wgSound,.wg39 .wgRow{font-size:16px}
+ .wgBubble .wgSound{min-height:33px}
+ .wgTools .sayBtn,.wgTools .lite{padding:6px 10px;font-size:17px;gap:4px;min-height:40px}
+ .wgTools .icon{width:19px;height:19px}
+ .wg39 .wgRow{overflow-wrap:normal}
+ .wg39 .wgRow .icon{display:none}
+ .wg39 thead th{font-size:15px}
+ .wg39 .wgBox{min-height:46px}
+ .wg39 tr>*:first-child{width:30%}
+}
+@media(max-width:395px){
+ .wg37 tr>*:first-child{width:24%}
+ .wgLong{display:none}
+ .wgShort{display:inline}
+ .wg37 .wgName{font-size:15px;gap:4px}
+ .wg37 .wgName .wgFace{width:28px}
+ .wg38 table{font-size:13px}
+ .wg38 .wgAnswer .wgFace{width:34px}
+ .wg38 .wgAnswer{padding:6px 9px;font-size:19px}
+ .wg39 .wgRow{font-size:14px}
+ .wg39 thead th{font-size:13px}
+ .wg39 .wgBox{min-height:44px}
+ .wgLesson .wgTools{gap:6px}
+ .wgLesson .wgTools button{font-size:16px;padding:5px 7px}
+}
