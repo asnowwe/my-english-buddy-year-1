@@ -9,7 +9,7 @@ Aplikasi latihan Bahasa Inggeris untuk murid Tahun 1, dengan panduan ringkas dal
 ## Untuk murid
 
 1. Pilih **Start learning** atau cari nombor halaman dalam **Go to page**.
-2. Untuk Unit 1 hingga 5, cuba **Class**. Pilih **Explore** untuk latihan bergambar. Gunakan **Easy** untuk latihan ringkas atau **More** untuk aktiviti lanjutan.
+2. Untuk Unit 1 hingga 6, cuba **Class**. Pilih **Explore** untuk latihan bergambar. Gunakan **Easy** untuk latihan ringkas atau **More** untuk aktiviti lanjutan.
 3. Selepas selesai satu halaman, semak bintang di **My Stars**. Tekan **Keep learning** untuk menyambung latihan.
 
 ## Unit 1 · Hello, Friends!
@@ -102,6 +102,29 @@ Setiap halaman mempunyai lima langkah dalam **Class**. Buka **Teacher guide** un
 | 53 | Cari lima maklumat pada poster *Animal Show*. [Lengkapkan nota Ana kepada Jon](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/53/class/3), semak bayaran dan baca nota itu kepada rakan. |
 
 Halaman 49 menggunakan skrip latihan aplikasi sendiri. Jika perlu, baca tiga ayat dalam panduan mengikut urutan. Jawapan **1b, 2b, 3a** merujuk kepada skrip ini. Guru menilai sebutan semasa murid membaca dan berbual.
+
+## Unit 6 · Yummy Food Time!
+
+[Buka Unit 6](https://asnowwe.github.io/my-english-buddy-year-1/#unit/6) · [Demo kelas](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/54/class) · [Teacher’s Guide · Unit 6 (PDF)](handouts/Teacher_Guide_Unit_6.pdf)
+
+Pilih **Class** untuk lima langkah setiap halaman. **Teacher guide** menyediakan rancangan 20 minit dalam bahasa Inggeris lengkap dengan objektif, bahan, aktiviti berpasangan, skrip, pemulihan, pengayaan dan jawapan. Pilih **Print** untuk satu lembaran A4 atau kesemua 12 lembaran. Pautan demo dan kod QR pada panduan membolehkan guru mencuba aktiviti tanpa mengubah rekod murid.
+
+| Halaman | Cadangan untuk kelas |
+| --- | --- |
+| 54 | Baca hari dan waktu pada sepanduk. [Dengar dan nomborkan empat gerai](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/54/class/3). Gunakan kedua-dua lembaran 54 dan 55. |
+| 55 | Tekan gambar hidangan. Pilih makanan untuk menjawab *What can you see?* dan *What food do you like?* |
+| 56 | Jawab mengikut ekspresi empat watak. Kemudian [tanya rakan](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/56/class/3) dan catat empat jawapan sebenar. |
+| 57 | Ikut rentak *Healthy and Yummy*. Pilih tiga makanan yang disebut daripada empat gambar dan padankan sifat makanan. |
+| 58 | Kenal pasti huruf **x**, **j**, **v** dan **w**. [Susun lima gambar pertama](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/58/class/3) dan ceritakan semula. |
+| 59 | Baca tiga gambar terakhir. Lengkapkan empat ayat dan berikan pendapat tentang cerita Alex. |
+| 60 | [Dengar lima ayat](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/60/class/3), cari makanan di dalam peti sejuk dan kenal pasti gambar yang tidak disebut. |
+| 61 | Rujuk peti sejuk keluarga kedua. [Bina soalan](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/61/class/3) dengan *Have we got any …?* dan lakonkan dialog. |
+| 62 | Baca dua petunjuk bagi setiap bekal. [Padankan empat bekal](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/62/class/3) dengan pemiliknya. |
+| 63 | [Pilih dua inti, lukis sandwic dan tulis nota](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/63/class/3). Buka **Note** untuk membaca nota sebelum beralih halaman. Nota tidak dimuat naik. |
+| 64 | [Baling dadu aksi](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/64/class/3). Sebut dan buat enam aksi haiwan secara bergilir. |
+| 65 | [Baling dadu makanan](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/65/class/3). Berlatih menyebut nama makanan dan menjawab soalan dengan **Do** dan **Have**. |
+
+Latihan mendengar halaman 54 dan 60 menggunakan skrip khas aplikasi. Jawapan halaman 54–55 ialah **a = 3, b = 1, c = 4, d = 2**. Halaman 60 menggunakan **a, b, d, e, f**. Sebahagian ayat menggunakan suara bahasa Inggeris peranti. Jika suara tidak tersedia, pilih **Show words** apabila dipaparkan atau baca skrip dalam panduan. Pada halaman 60, gunakan **Food word** untuk mendengar nama makanan sahaja. Guru menilai sebutan semasa aktiviti lisan.
 
 ## Latihan bergambar mengikut halaman
 

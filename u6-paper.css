@@ -1,0 +1,43 @@
+@media print{
+ .u6Paper .u1Body{gap:1mm}
+ .u6Paper .u6Cards{align-items:end;gap:2mm;font-size:14pt}
+ .u6Paper .u6Cards>div{flex:1 1 0;min-width:0;text-align:center}
+ .u6Paper .bookCrop{border-radius:2mm}
+ .u6Paper .u6Cards .bookCrop{margin:0 auto 1mm}
+ .u6Paper .u6Stall{gap:3mm;justify-content:center}
+ .u6Paper .u6Stall .bookCrop{margin:0}
+ .u6Paper .u6List{display:grid;gap:2mm;font-size:15pt;padding-left:6mm}
+ .u6Paper .u6List>div{display:flex;align-items:center}
+ .u6Paper .u6List b{display:inline-block;width:8mm;font-size:12pt;color:#555}
+ .u6Paper .u6List strong{font-weight:550}
+ .u6Paper .u6List .u6Choose{flex:1;gap:4mm;align-items:baseline}
+ .u6Paper .u6List .u6Choose>span:last-child{white-space:nowrap}
+ .u6Paper .u6Centre{display:block;text-align:center;margin:1mm 0;font-size:15pt}
+ .u6Paper .paperBank{margin:0 0 1.5mm}
+ .u6Paper .numberBox{width:9mm;height:9mm}
+ .u6Paper .u6Banner .u6List{font-size:13pt;padding-left:0}
+ .u6Paper .u6Big{font-size:19pt}
+ .u6Paper .u6Talk{font-size:14pt}
+ .u6Paper .u6Shelves{position:relative}
+ .u6Paper .u6Shelves b{position:absolute;top:43%;left:-19%;width:8mm;height:8mm;border:1pt solid;border-radius:50%;text-align:center;line-height:7mm;font-size:13pt}
+ .u6Paper .u6Shelves b:last-child{top:80%;left:auto;right:-19%}
+ .u6Paper .u6Shelves b:nth-child(3){top:43%;left:auto;right:-19%}
+ .u6Paper .u6Lunch{grid-template-columns:1fr 1fr;gap:1mm 3mm;padding-left:0;margin-top:2mm;font-size:14pt}
+ .u6Paper .u6Lunch .u6Choose{gap:1mm}
+ .u6Paper .u6Fillings{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5mm;font-size:14pt}
+ .u6Paper .u6Draw{height:40mm;border:.8pt solid #888;border-radius:3mm}
+ .u6Paper .u6Note{font-size:14pt;line-height:1.3;border:.8pt dashed #666;border-radius:3mm;padding:1mm 4mm 2mm}
+ .u6Paper .u6Roll{margin:2mm 0 3mm;font-size:14pt}
+ .u6Paper .u6Roll>div b{font-size:12pt;color:#555}
+ .u6Paper:is([data-page="59"],[data-page="62"],[data-page="63"],[data-page="64"]) .handLine{height:7.5mm}
+ .u6Paper[data-page="62"] .u6List>div{align-items:baseline}
+ .u6Paper .u6Who{width:21mm;margin-left:7mm}
+ .u6Paper[data-page="62"] section:nth-child(2) .u6List{gap:1.5mm}
+ .u6Paper[data-page="62"] .u6Cards .bookCrop{margin:0 auto}
+ .u6Paper .u6Talk .paperRow{align-items:baseline}
+ .u6Paper[data-page="57"] section:first-child .u6Cards>div:nth-child(3) .bookCrop:after{content:"";position:absolute;background:white;inset:0 68% 72% 0;border-radius:0 0 5mm 0}
+ .u6Paper[data-page="55"] section:last-child .u6Talk{font-size:15pt}
+ .u6Paper[data-page="59"] .u6List>div,.u6Paper[data-page="64"] .u6List>div{align-items:baseline}
+ .u6Paper[data-page="59"] .u6List .handLine,.u6Paper[data-page="64"] .u6List .handLine{margin:0 2mm}
+ .u6Paper[data-page="63"] .handTrace{min-height:11.5mm}
+}

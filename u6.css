@@ -1,0 +1,113 @@
+/* Yummy Food Time! */
+.unit6 .cStep[aria-pressed=true]{background:#b62753;border-color:#a31d46;box-shadow:0 3px #8a193a}
+.unit6 .cStep[aria-pressed=true] b{background:white;color:#a91d48}
+.unit6 .cHero{max-width:395px}
+.unit6 .cPhoto .cDot{background:#b02355}
+.unit6 .cPhoto .cDot.isPicked{background:#134c85}
+.unit6 .cPhoto .cDot.cSeen{background:#007856}
+.unit6 .cModel{min-height:44px;font-size:clamp(17px,1.65vw,22px);padding:8px 10px;gap:7px}
+.unit6 .cModel span{min-width:0}
+.unit6 .cModel em{font-style:normal;color:#b22150}
+.unit6 :is(.mfImage,.mfFace,.mfFridgePic,.mfSample,.mfCard,.mfTiny,.mfOwner,.cMini,.toyOption,.toyClue,.mfCold){
+ width:min(100%,calc(var(--th) * var(--shape)),var(--tw));flex-shrink:1;max-height:none
+}
+.unit6 .cMini,.unit6 .toyClue{--th:224px;--tw:376px}
+.unit6 .toyOption{--th:162px;--tw:220px}
+.unit6 .toyWithTag .toyClue{--th:194px;--tw:267px}
+.unit6 .toyWithTag .mfWide{flex-direction:column;gap:6px}
+.unit6 .toyWithTag .mfWide .toyClue{--th:314px;--tw:396px}
+.unit6 .mfWide .toyTag{padding:4px 14px;font-size:18px}
+.mfTalk{scroll-margin-top:72px}
+.unit6 .toyHint{outline:4px solid #ffaf00;outline-offset:3px}
+.unit6 .toySpell .toySlots{background:#fff3f8}
+.unit6 #cSum{font:550 clamp(22px,2.32vw,34px)/1.2 var(--display);margin:12px auto}
+.unit6 .cAns{font-size:clamp(20px,2.35vw,32px);padding:10px 13px}
+.unit6 .toyTiles .cAns{min-width:62px;min-height:53px}
+.mfImage{--th:260px;--tw:380px}
+.mfOnion{--shape:1;display:block;aspect-ratio:1;margin:auto;background:url(stickers/1f9c5.svg) center / 83% no-repeat}
+.unit6 .mfOnion.toyOption{width:min(138px,29vw)}
+.mfBook .mfImage{--th:305px;--tw:428px}
+.mfTwin,.mfFaces,.mfFridge,.mfGrid,.mfReply,.mfEndPics,.mfScenes{display:grid;align-items:stretch;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.mfFaces,.mfFridge{align-items:center;max-width:405px;margin:auto;font:550 20px var(--display)}
+.mfFaces>div{border:3px solid transparent;border-radius:21px;padding:9px}
+.mfFaces b,.mfFridge b{display:block;margin-top:8px;color:#096641}
+.mfFaces>div+div b{color:#b31a49}
+.mfFaces .mfOn{border-color:#ffb22d;background:#fff6d9}
+.mfFace{--th:190px;--tw:158px}
+.mfFridgePic{--th:323px;--tw:171px}
+.mfFrame{position:absolute;border-radius:15px;border:3px solid #fff923;box-shadow:0 0 0 2px #075957,0 0 0 440px #13355970}
+.mfSample{--th:153px;--tw:152px}
+.mfGrid{max-width:685px;margin:15px auto;grid-template-columns:repeat(4,minmax(0,1fr))}
+.mfCard{--th:105px;--tw:169px;box-shadow:none;border-radius:13px}
+.unit6 .mfOption,.unit6 .mfFood,.mfPiece{
+ display:flex;flex-direction:column;position:relative;align-items:center;justify-content:center;min-width:0;max-width:none;gap:5px;border:2px solid #c7e3fb;border-radius:18px;box-shadow:0 3px #d5eafa;background:#f6fbff;color:#153d61;font:550 clamp(18px,1.95vw,25px) var(--display);padding:7px
+}
+.unit6 .mfOption{padding:12px 7px;min-height:122px}
+.mfOption b,.mfPiece b,.mfOption strong{border-radius:50%;background:#1967a3;display:grid;place-items:center;width:34px;height:34px;position:absolute;left:-4px;top:-7px;color:white;font:600 20px var(--display);z-index:1;box-shadow:0 0 0 2px white}
+.mfOption strong{left:auto;top:auto;right:-3px;bottom:-5px;background:#08754c}
+.mfOption strong:empty{display:none}
+.mfOption[aria-pressed=true],.mfPiece.mfFound,.unit6 .mfOption.cCorrect,.unit6 .mfFood.cCorrect{border-color:#42b980;background:#e5fff0;opacity:1;box-shadow:0 3px #c0eccc}
+.mfSigns{max-width:808px}
+.mfBoard .mfGrid{max-width:820px;gap:17px}
+.mfStalls .mfOption{min-height:103px}
+.mfKitchen .mfPanel{display:grid;align-items:center;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:16px}
+.mfKitchen .mfGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mfCold{--th:419px;--tw:389px}
+.mfCue{margin-bottom:20px}
+.mfPair .mfGrid{max-width:700px}
+.mfTalk .cChoices{margin-bottom:20px}
+.unit6 .mfAsk{margin:4px auto 15px}
+.mfLog{max-width:673px;margin:12px auto;display:grid;gap:10px}
+.mfReply{grid-template-columns:112px 1fr;gap:10px;align-items:center;padding:10px;background:#eaf6ff;border-radius:22px}
+.mfReply>div{min-width:0}
+.mfReply .cLine{width:100%;font-size:clamp(17px,1.7vw,22px)}
+.mfReply .cLine+.cLine{background:#fff2da;border-color:#ffcd71;box-shadow:0 3px #ffecc6;margin-top:8px}
+.mfTiny{--th:87px;--tw:112px}
+.mfScenes{max-width:999px;grid-template-columns:repeat(5,minmax(0,1fr));margin:22px auto 14px}
+.mfPiece{padding:3px}
+.mfPiece .mfScene{border-radius:14px}
+.mfFound b{background:#03754f;width:48px;border-radius:18px}
+.mfEndPics{max-width:672px;margin:10px auto;grid-template-columns:repeat(3,minmax(0,1fr))}
+.mfClass{max-width:482px}
+.mfSteps{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:10px auto}
+.mfSteps span{border-radius:14px;padding:5px 10px;background:#e2fff0;color:#02624a}
+.mfBox .cLines{max-width:490px;margin:9px auto}
+.mfOwner{--th:118px;--tw:84px;box-shadow:none;border-radius:8px}
+.mfBox .mfGrid{max-width:560px}
+@media(max-width:860px){
+ .unit6 .cHero{max-width:310px}
+ .mfKitchen .mfPanel{grid-template-columns:1fr;gap:7px}
+ .mfCold{--th:260px}
+ .unit6 .mfLearn{gap:13px}
+ .mfFridgePic{--th:237px}
+ .mfFace{--th:148px}
+ .mfImage,.mfBook .mfImage{--th:214px}
+ .mfScenes{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ .unit6 .cModel{padding:7px;gap:6px;font-size:17px}
+ .unit6 .mfTwin{gap:7px}
+ .unit6 .mfTwin .cModel{font-size:16px;padding:7px 4px;gap:4px}
+ .unit6 .mfTwin .cModel b{width:21px;height:21px;font-size:14px}
+ .unit6 .mfTwin .cModel .icon{width:14px}
+ .mfGrid,.mfBoard .mfGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+ .mfCard{--th:78px}
+ .mfKitchen .mfGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .mfKitchen .mfCard{--th:65px}
+ .mfKitchen .mfOption{min-height:92px;padding:10px 3px}
+ .mfOption b,.mfPiece b,.mfOption strong{width:26px;height:26px;font-size:16px}
+ .mfPiece.mfFound b{width:41px}
+ .mfReply{grid-template-columns:62px minmax(0,1fr);padding:8px;gap:7px}
+ .mfReply .cLine{font-size:16px;padding:8px;gap:6px}
+ .mfScenes{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mfBox .mfGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ .unit6 .mfBox .mfFood{padding:4px;font-size:16px;border-radius:12px}
+ .unit6 .toyOption{--th:119px}
+ .unit6 .toyPhotos .cAns{padding:5px}
+ .mfFridge b{font-size:16px}
+}
+@media(max-width:385px){
+ .unit6 .mfTwin .cModel .icon{display:none}
+ .unit6 .mfTwin .cModel{font-size:15px}
+ .unit6 .cStep{font-size:13px}
+}

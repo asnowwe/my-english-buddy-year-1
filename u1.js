@@ -71,7 +71,7 @@ function renderClass(){
  ${cButton('redo',icon('undo')+'Restart',0,'textbtn')}
  ${cp()<u.last?cGo(cp()+1,'Page '+(cp()+1)+' →','textbtn'):'<a class="textbtn" href="#unit/'+u.id+'">Unit '+u.id+' →</a>'}</div></div>`;
  classMeter();
- if(step===0){if(u.id===5&&b.gallery)zooGallery();else if(u.id===4&&b.gallery)u4Gallery();else if(u.id===3&&b.gallery)u3Gallery();else if(b.gallery)u2Gallery();else cLearn()}
+ if(step===0){if(u.id===6&&b.gallery)mealGallery();else if(u.id===5&&b.gallery)zooGallery();else if(u.id===4&&b.gallery)u4Gallery();else if(u.id===3&&b.gallery)u3Gallery();else if(b.gallery)u2Gallery();else cLearn()}
  if(step===1)cPractice();
  if(step===2)cPlay();
  if(step===3){c.words=cb().trace;cDraw(c.words[0])}
@@ -133,6 +133,11 @@ function cLearn(){
   panel.addEventListener('click',e=>{
    if(e.target.closest('button'))return;
    const r=panel.getBoundingClientRect(),tx=(e.clientX-r.x)*w/r.width+x,ty=(e.clientY-r.y)*h/r.height+y;
+   if(b.hitBoxes){
+    const i=b.hitBoxes.findIndex(([a,b,w,h])=>tx>=a&&tx<=a+w&&ty>=b&&ty<=b+h);
+    if(i>=0)$$('button',panel)[i].click();
+    return
+   }
    const people={1:[[274,300],[748,491],[956,498],[854,594]],2:[[93,227],[194,253],[296,253],[394,249],[495,252]],4:[[145,282],[235,282]],5:[[833,200],[975,199],[801,298],[1019,293]]};
    const coords=b.points||people[n]||lines.map(row=>row.slice(2,4));
    const [dist,k]=coords.map(([a,b],j)=>[Math.hypot(tx-a,(ty-b)*.63),j]).sort((u,v)=>u[0]-v[0])[0];
@@ -158,7 +163,7 @@ function cModel(i,play=true,rate=1,auto=false){
   if(k===i&&play&&!auto)e.classList.add('cSeen')
  });
  $$('.cChecklist span').forEach((e,k)=>e.classList.toggle('cSeen',c.seen.has(k)));
- if(b.gallery){if(current.unit.id===5)zooFocus(i);else if(current.unit.id===4)u4Focus(i);else if(current.unit.id===3)u3Focus(i);else u2Focus(i)}
+ if(b.gallery){if(current.unit.id===6)mealFocus(i);else if(current.unit.id===5)zooFocus(i);else if(current.unit.id===4)u4Focus(i);else if(current.unit.id===3)u3Focus(i);else u2Focus(i)}
  const big=b.gallery?(current.unit.id>=3?u3Mark(b.gallery[i]):u2Mark(b.gallery[i])):n===9?'<em>'+esc(s[0])+'</em>'+esc(s.slice(1)):esc(s);
  $('#cRead').innerHTML=`<div><strong>${big}</strong>${m?cm(m):''}</div>${cButton('repeat',icon('slow')+'Slow',i,'cSlow')}`;
  cUpdateMeter(c.seen.size,b.groups?b.groups.length:c.list.length)
@@ -182,6 +187,7 @@ const cpSafe=c=>c.list.length===10?3:0;
 const cOptions=(q,opts,view=w=>esc(w))=>'<div class="cChoices">'+opts.map((w,i)=>cButton('answer',view(w),i,'cAns')).join('')+'</div>';
 const cNr=(i,k)=>'<div class="cRound">'+(i+1)+' / '+k+'</div>';
 function cPractice(){
+ if(current.unit.id===6)return mealPractice();
  if(current.unit.id===5)return zooPractice();
  if(current.unit.id===4)return u4Practice();
  if(current.unit.id===3)return u3Practice();
@@ -237,6 +243,7 @@ function cChoose(i,el){
  if(current.unit.id===3)u3Solved(el);
  if(current.unit.id===4)u4Done(el);
  if(current.unit.id===5)zooDone(el);
+ if(current.unit.id===6)mealDone(el);
  if(n===10&&step===2)$$('.u2Spot').forEach(e=>e.disabled=true);
  const after=n>=10&&step===1&&cb().sets[c.round].after;
  if(after)$('#cDecision span').insertAdjacentHTML('afterend',sayTile(after,esc(after),'lite'))
@@ -253,6 +260,7 @@ function cRoundDone(reply){
 }
 
 function cPlay(){
+ if(current.unit.id===6)return mealPlay();
  if(current.unit.id===5)return zooGame();
  if(current.unit.id===4)return u4Game();
  if(current.unit.id===3)return u3Game();
@@ -406,7 +414,7 @@ function cTalk(){
  }
  if(n===9){const [q,a]=u1Read[c.group];visual=cPhoto(u1Scenes[a],'Picture '+(c.group+1),'','cScene');lines=[q,a];select=cTalkPick(['Jon','Ana','Rani','Ming'])}
  if(b.roles){
-  const roles=n===36&&session.diary4?[u4DiaryRole(),...b.roles]:b.roles;
+  const roles=n===63&&session.sandwich6?[foodRole(),...b.roles]:n===36&&session.diary4?[u4DiaryRole(),...b.roles]:b.roles;
   const row=roles[c.group];
   select=roles.length>1?cTalkPick(roles.map(r=>r[0])):'';
   visual=cPhoto(row[1],row[0],'','cMini');
@@ -453,7 +461,7 @@ async function u1PrintNow(all,unitId=current?.unit.id||1){
  if($('#u1Print'))return;
  stopVoice();if(modal.open)modal.close();
  const ids=all?units[unitId-1].pages:[current.id],el=document.createElement('div'),original=document.title;
- el.id='u1Print';const sheet=[u1Sheet,u2Sheet,u3Sheet,u4Sheet,u5Sheet][unitId-1];el.innerHTML=ids.map(id=>sheet(id)).join('');document.body.append(el);
+ el.id='u1Print';const sheet=[u1Sheet,u2Sheet,u3Sheet,u4Sheet,u5Sheet,u6Sheet][unitId-1];el.innerHTML=ids.map(id=>sheet(id)).join('');document.body.append(el);
  const tidy=()=>{el.remove();if(document.title.startsWith('Unit_'+unitId+'_'))document.title=original;window.removeEventListener('afterprint',tidy)};
  try{
   await Promise.all($$('img',el).map(e=>e.decode()));await document.fonts.ready;
@@ -479,6 +487,7 @@ document.addEventListener('click',e=>{
  case 'u3':u3Act(b,i);break;
  case 'u4':u4Hint();break;
  case 'zoo':zooAct(b,i);break;
+ case 'meal':mealAct(b,i);break;
  case 'step':case 'next':cStage(i);break;
  case 'redo':exercise();$('.cSteps').scrollIntoView({block:'start'});break;
  case 'paper':cPaperDialog();break;
