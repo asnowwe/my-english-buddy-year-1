@@ -53,10 +53,18 @@ const span=u=>u.first?'Pages '+u.first+'–'+u.last:'Covers, i–viii & 112';
 const idFor=(id)=>Object.hasOwn(pages,id)?pages[id]:null;
 const skillIcons={L:'listen',S:'mic',R:'book',W:'write',P:'sound',A:'heart'};
 const tags=(s)=>[...s].map(k=>`<span class="skill sk-${k}">${icon(skillIcons[k])}${skills[k]}</span>`).join('');
-let saved=emptyProgress(),device=true;
+const demoMode=new URLSearchParams(location.search).get('demo')==='1';
+let saved=emptyProgress(),device=!demoMode;
+if(demoMode){
+ const note=document.createElement('div');note.className='demoBar';note.lang='ms';
+ note.innerHTML='Demo kelas · Kemajuan tidak disimpan. <a href="./">Keluar dari demo</a>';
+ document.body.prepend(note)
+}
 function emptyProgress(){return {done:[],last:null,steps:{}}}
 const progressKey='my-buddy-1';
-const levelKey=()=>easyMode?'easy':'more';
+const levelKey=()=>exploring?'explore':easyMode?'easy':'more';
+const exploreCount=id=>((saved.steps[id]?.mask||0).toString(2).match(/1/g)||[]).length;
+const exploreOn=id=>(saved.steps[id]?.level||'explore')==='explore';
 const pageIsEasy=id=>(saved.steps[id]?.level??levelKey())==='easy';
 // Keep the original key and stars. Numeric ids from older versions become strings.
 function readProgress(raw){
@@ -71,7 +79,9 @@ function readProgress(raw){
   const p=idFor(id);
   if(!p||!s)continue;
   const valid=k=>Number.isInteger(s[k])?Math.max(0,Math.min(s[k],p[k].length)):0;
-  state.steps[id]={easy:valid('easy'),more:valid('more'),level:s.level==='more'?'more':'easy'};
+  const mask=Number.isInteger(s.mask)?s.mask&63:0;
+  state.steps[id]={easy:valid('easy'),more:valid('more'),mask,at:Math.min(5,Math.max(0,Number.isInteger(s.at)?s.at:0)),
+    level:s.level==='explore'?'explore':s.level==='more'?'more':'easy'};
  }
  return state
 }
@@ -87,11 +97,16 @@ function save(){
  catch{device=false;toast('Progress is available during this visit only.')}
 }
 const done=id=>saved.done.includes(String(id)),total=u=>u.pages.filter(done).length;
-const stepsDone=(id,k=levelKey())=>saved.steps[id]?.[k]||0;
+const stepsDone=(id,k=levelKey())=>k==='explore'?exploreCount(id):saved.steps[id]?.[k]||0;
 function rememberStep(success=false){
  refreshSaved();
  const id=current.id,k=levelKey(),s=saved.steps[id]??={easy:0,more:0};
  saved.last=id;s.level=k;
+ if(exploring){
+  if(success)s.mask=(s.mask||0)|(1<<step);
+  if(s.mask===63&&!done(id))saved.done.push(id)
+  s.at=success?nextMission(step,s.mask):step;save();return
+ }
  if(success){
   // Advancing is sequential. A replay or a level change cannot mint extra stars.
   s[k]=Math.max(s[k],step+1);
@@ -100,6 +115,7 @@ function rememberStep(success=false){
  save()
 }
 function resumeStep(){
+ if(exploring)return saved.steps[current.id]?.mask===63?0:saved.steps[current.id]?.at||0;
  const n=stepsDone(current.id);
  return n<current[levelKey()].length?n:0
 }
@@ -113,10 +129,10 @@ function resumePage(){
  return order.find(id=>!done(id)&&saved.steps[id]&&pageShare(id)>0)
   ||order.find(id=>!done(id))||'1'
 }
-// Each page is worth one star. Easy and More are two paths to that same star.
+// Each page is worth one star. All three levels lead to that same star.
 function pageShare(id){
  if(done(id))return 1;
- const p=pages[id];return Math.max(stepsDone(id,'easy')/p.easy.length,stepsDone(id,'more')/p.more.length)
+ const p=pages[id];return Math.max(exploreCount(id)/6,stepsDone(id,'easy')/p.easy.length,stepsDone(id,'more')/p.more.length)
 }
 const unitShare=u=>u.pages.reduce((sum,id)=>sum+pageShare(id),0)/u.pages.length;
 const pct=f=>f>=1?100:f<=0?0:Math.min(99,Math.max(1,Math.round(f*100)));
@@ -142,7 +158,7 @@ function updateMeters(){
  if(!current)return;
  const meter=$('.steptrack .bar');
  if(!meter)return;
- const n=Math.max(step+(active?0:1),stepsDone(current.id)<current.tasks.length?stepsDone(current.id):0);
+ const n=exploring?exploreCount(current.id):Math.max(step+(active?0:1),stepsDone(current.id)<current.tasks.length?stepsDone(current.id):0);
  const f=n/current.tasks.length;
  meter.setAttribute('aria-valuenow',pct(f));$('i',meter).style.width=f*100+'%';
  const badge=$('.steptrack .liveUnit b');if(badge)badge.textContent=pct(unitShare(current.unit))+'%'
@@ -163,6 +179,7 @@ function toast(msg){
  box.textContent=msg;box.className='shown';statusTimer=setTimeout(()=>box.className='',3500)
 }
 function readHint(word){
+ if(exploring&&$('#speechNote')&&!modal.open){$('#speechNote').textContent='Read aloud — '+word;return}
  const feedback=$('#feedback');
  if(!feedback||modal.open){toast('Read aloud — '+word);return}
  const hint=document.createElement('p');hint.id='readHint';hint.className='guide';
@@ -189,7 +206,7 @@ function manageMusic(){
  else bg.pause();
 }
 function stopVoice(){
- $('#readHint')?.remove();
+ $('#readHint')?.remove();if($('#speechNote'))$('#speechNote').textContent='';
  ++voiceGen;player.onended=player.onerror=null;player.pause();
  window.speechSynthesis?.cancel();
  speaking=false;$$('.talking').forEach(e=>e.classList.remove('talking'));manageMusic()
@@ -207,7 +224,19 @@ function speak(word,rate=1,button=null,blob=false){
   }else{end();if(blob)toast('Try recording again.');else readHint(word)}
  }
  const clip=clips[clean(word)];
- if(clip===undefined&&!blob){fallback();return}
+ if(clip===undefined&&!blob){
+  const entry=wordAudio[clean(word)];
+  if(!entry){fallback();return}
+  const playPart=src=>{
+   if(gen!==voiceGen)return;
+   const failed=()=>{if(gen===voiceGen&&player.onerror===failed){player.onerror=null;fallback()}};
+   player.onended=end;player.onerror=failed;player.src=src;player.playbackRate=rate;
+   player.play().catch(failed)
+  };
+  const ready=voiceURLs.get(entry);
+  if(ready)playPart(ready);else loadVoice(entry).then(playPart,fallback);
+  return
+ }
  player.src=blob?word:'sound/'+clip+'.mp3';player.playbackRate=rate;
  player.onended=end;
  const failed=()=>{if(gen===voiceGen&&player.onerror===failed){player.onerror=null;fallback()}};
@@ -287,7 +316,7 @@ function unitScreen(u){
  <section class="unit-banner"><div class="about"><div class="eyebrow">${u.id===11?'Bonus':'Unit '+u.id} &nbsp; • &nbsp; ${span(u)}</div>
  <h1>${u.name}</h1><p>${u.goal}</p><div class="meter">${icon('star')} ${total(u)} / ${u.pages.length} ${unitRow(u)}</div></div><img src="art/u${u.id}.webp" alt=""></section>
  <div class="section-head"><h2>${rays}Choose a page</h2><a class="lite film" href="#songs">${icon("music")}Songs</a></div>
- <div class="pagegrid">${u.pages.map(id=>{const p=pages[id],easy=pageIsEasy(id);return `<a class="pagecard" href="#page/${p.id}"><span class="pagetop">${pgLabel(id)}${songFor(id)?'<span class="pageSong">'+icon("music")+'</span>':""}${done(id)?icon('star'):''}</span><h3>${easy?p.simpleName:p.name}</h3><div class="tags">${tags(easy?Array.from(new Set(p.easy.map(task=>easySkills(task,p)).join(""))).join(""):p.skills)}</div>${pageRow(p)}</a>`}).join('')}</div></div>`
+ <div class="pagegrid">${u.pages.map(id=>{const p=pages[id],easy=pageIsEasy(id);return `<a class="pagecard" href="#page/${p.id}"><span class="pagetop">${pgLabel(id)}${songFor(id)?'<span class="pageSong">'+icon("music")+'</span>':""}${done(id)?icon('star'):''}</span><h3>${exploreOn(id)?esc(pictureLessons[id].title):easy?p.simpleName:p.name}</h3><div class="tags">${tags(exploreOn(id)?'LSRW':easy?Array.from(new Set(p.easy.map(task=>easySkills(task,p)).join(""))).join(""):p.skills)}</div><span class="mapCount">${icon('sound')} ${pictureLessons[id].items.length} words &amp; phrases · Explore ${exploreCount(id)}/6</span>${pageRow(p)}</a>`}).join('')}</div></div>`
 }
 function rewards(){
  nav('stars');app.innerHTML=`<div class="wrap pagewrap narrow"><div class="toolbar"><a class="lite" href="#units">${icon('grid')}All units</a></div><section class="unit-banner"><div class="about"><h1>My Stars</h1><p>Earn a star for every page you finish.</p><div class="meter">${icon('star')} ${saved.done.length} / 124 ${progressRow(saved.done.length/124,"Stars collected")}</div></div><img src="art/u12.webp" alt=""></section>
@@ -388,13 +417,15 @@ function widget(t){
  }
 }
 function exercise(){
+ clearTimeout(missionTimer);
  stopVoice();clearRec();pageToken++;active=true;stage=current.tasks[step];
+ if(exploring){renderMission();return}
  const u=current.unit,t=stage;
  let bm=t.bm|| (t.audio?'Tekan “Listen” untuk mendengar. Pilih perkataan atau gambar yang betul.':(t.book?'Lihat halaman buku. Tekan gambar untuk membesarkannya. ':'')+guide[t.type]);
  app.innerHTML=`<div class="wrap lesson ${easyMode?'simple':''}" style="--unit:${u.colour}"><div class="toolbar">
  <a class="lite" href="#unit/${u.id}">${icon('grid')}${u.id===11?'Book extras':'Unit '+u.id} <span class="wideonly">· ${u.name}</span></a>
  <div class="row"><button data-do="bm" class="lite bm ${shownBM?'selected':''}" aria-label="Panduan Bahasa Melayu" aria-pressed="${shownBM}">BM</button><button data-do="book" class="lite">${icon('book')}Book</button></div></div>
- <div class="lesson-head"><div><span class="pageid">${pgLabel(current.id)}</span><h1>${easyMode?current.simpleName:current.name}</h1></div><div class="tags">${tags(easyMode?easySkills(t):current.skills)}</div></div>
+ <div class="lesson-head"><div><span class="pageid">${pgLabel(current.id)}</span><h1>${exploring?esc(pictureLessons[current.id].title):easyMode?current.simpleName:current.name}</h1></div><div class="tags">${tags(easyMode?easySkills(t):current.skills)}</div></div>
  ${resourceRow(current.id)}
  <div class="steptrack"><span>${step+1} / ${current.tasks.length}</span>${bar(step,current.tasks.length)}${icon('star')}${liveUnit(u)}</div>
  <section class="practice ${t.book?'withbook':''}">
@@ -419,7 +450,7 @@ function bad(message='Try again!',el){
  if(navigator.vibrate)navigator.vibrate(40);
 }
 function good(message='Well done!',voice=''){
- if(!active)return;active=false;clearRec();
+ if(!active)return;if(exploring){finishMission();return}active=false;clearRec();
  rememberStep(true);updateMeters();
  $$('#game button, #game input').forEach(el=>el.disabled=true);
  $('#game').classList.add('solved');const f=$('#feedback');f.className='success';
@@ -430,13 +461,15 @@ function good(message='Well done!',voice=''){
 function celebrate(){
  stopVoice();clearRec();pageToken++;let u=current.unit;
  const next=u.id===11?u.pages[u.pages.indexOf(current.id)+1]:String(+current.id+1);
- app.innerHTML=`<div class="wrap victory"><div class="party"><img src="art/u12.webp" alt="A smiling star trophy"><div class="winbody"><div class="eyebrow">${pgLabel(current.id)} &nbsp; • &nbsp; ${easyMode?current.simpleName:current.name}</div><h1>Great work!</h1><div class="meter">${icon('star')} ${total(u)} / ${u.pages.length} ${unitRow(u)}</div>
+ app.innerHTML=`<div class="wrap victory"><div class="party"><img src="art/u12.webp" alt="A smiling star trophy"><div class="winbody"><div class="eyebrow">${pgLabel(current.id)} &nbsp; • &nbsp; ${exploring?esc(pictureLessons[current.id].title):easyMode?current.simpleName:current.name}</div><h1>Great work!</h1><div class="meter">${icon('star')} ${total(u)} / ${u.pages.length} ${unitRow(u)}</div>
  <div class="row">${next?`<a class="bigbtn green" href="#page/${next}">${icon('play')}${pgLabel(next)}</a>`:'<a href="#stars" class="bigbtn green">My Stars</a>'}<a class="lite" href="#unit/${u.id}">${icon('grid')}Pages</a>${sheetLink(current.id)}<button class="lite" data-do="redo">${icon('undo')}Play again</button></div></div></div></div>`;
  speak('Well done!');window.scrollTo(0,0)
 }
 
 
 const lines={
+ F:'M13 103 V7 H69 M13 53 H56',
+ q:'M65 35 V137 M65 50 C49 21 11 29 11 69 C11 106 51 116 65 89',
  J:"M23 7 H69 M56 7 V79 Q56 105 32 104 Q8 103 8 80", M:"M8 103 V7 L40 62 L72 7 V103", T:"M5 7 H75 M40 7 V103",S:"M67 20 C48 -8 6 6 12 34 C15 52 69 51 69 79 C69 107 22 117 8 90", y:"M8 34 L39 102 M69 34 L30 122 Q23 138 8 133", "1":"M16 26 L40 7 V103 M16 103 H63", "2":"M10 32 C10 2 64 -6 68 28 Q70 44 45 66 L10 103 H70",
  A:'M5 103 L40 6 L75 103 M21 65 H59',B:'M13 8 V103 M13 8 H42 C78 8 79 53 42 53 H13 M42 53 C83 53 82 103 42 103 H13',C:'M69 23 C52 -5 9 2 9 55 C9 107 50 118 71 87',
  a:'M65 49 C54 21 11 30 11 68 C11 106 51 116 65 89 M65 34 V103',b:'M12 6 V103 M12 51 C23 23 66 31 66 68 C66 104 25 116 12 87',
@@ -577,8 +610,11 @@ function selectFood(b,i){
 }
 function help(){
  dialog('Panduan Cikgu',`<div class="helptext" lang="ms">
+ <h3>Explore · Latihan bergambar</h3>
+ <p>Buka halaman dan pilih <b>Explore</b>. Dalam <b>Words</b>, tekan tanda bernombor untuk mendengar sebutan. Pilih <b>Hide dots</b> untuk melihat gambar tanpa nombor. Pilih <b>Find</b> untuk mencari, <b>Match</b> untuk memadankan maksud, <b>Quiz</b> untuk tiga soalan, <b>Trace</b> untuk menyurih dan <b>Talk</b> untuk dialog. Butang <b>PdP</b> memaparkan panduan dan menyediakan latihan tambahan yang boleh dicetak. Pilih <b>Demo kelas</b> untuk mencuba aktiviti dalam tab baharu tanpa mengubah bintang murid.</p>
+ <p>Enam aktiviti boleh dibuat mengikut urutan pilihan guru. Tanda hijau menunjukkan aktiviti lengkap. Setiap aktiviti dikira sekali. Lengkapkan keenam-enamnya untuk satu bintang, atau lengkapkan Easy atau More. Bintang lama kekal. Sebutan bagi perkataan yang tiada klip dan bacaan soalan menggunakan suara bahasa Inggeris peranti jika tersedia.</p>
  <h3>Latihan asas</h3>
- <p>Mulakan dengan <b>Easy</b>. Dengar dan ikut sebut, pilih antara dua jawapan, kemudian cuba satu aktiviti pendek. <b>More</b> membuka latihan tambahan pada halaman yang sama. Setiap halaman memberi satu bintang.</p>
+ <p>Untuk sesi ringkas, pilih <b>Easy</b>. Dengar dan ikut sebut, pilih antara dua jawapan, kemudian cuba satu aktiviti pendek. <b>More</b> membuka latihan tambahan pada halaman yang sama. Setiap halaman memberi satu bintang.</p>
  <h3>Cetak lembaran A4</h3><p>Tekan <b>Print Handout (PDF)</b> untuk dua muka latihan bagi halaman semasa. Cetak depan belakang pada satu helai A4, selak pada sisi panjang. Mulakan dengan muka A. Baca contoh sebutan dan nyatakan warna jika dicetak hitam putih. Di muka B, murid menyurih perkataan dan ayat sebelum menyalin sendiri. Set lengkap bermula dengan halaman 1. Bahan bonus terletak di hujung.</p>
  <div class="row">${sheetLink(null,'Semua handout (PDF)')}<a href="#songs" class="lite film">${icon('music')}Semua video</a></div>
  <h3>Lagu dan sebutan</h3><p>Dalam <b>Songs</b>, 13 video <b>Listen &amp; repeat</b> menyediakan latihan kosa kata berirama. Dengar semasa tanda fon kepala muncul dan ikut sebut semasa tanda mikrofon muncul. Pilih satu perkataan dan tekan <b>Loop</b> untuk mengulang contoh tersebut. Tekan <b>Slow</b> untuk memperlahankan rentak.</p>
@@ -590,16 +626,20 @@ function help(){
  <p>Gunakan <b>Listen</b> atau <b>Slow</b> untuk mendengar contoh sebutan. Ikon pembesar suara pada soalan menggunakan suara bahasa Inggeris peranti jika tersedia. Tekan nota muzik untuk menghidupkan atau mematikan muzik latar.</p>
  <p>Surih huruf dari titik hijau. Bagi tugasan bertutur, melukis atau bergerak, murid mengesahkan sendiri selepas mencuba. Guru boleh menyemak hasilnya secara lisan. Aplikasi ini tidak memberi markah sebutan.</p>
  <h3>Privasi dan bintang</h3><p>Rakaman sebutan pendek adalah pilihan dan terhad kepada 10 saat. Rakaman suara dalam pemain video berakhir selewat-lewatnya pada penghujung lagu. Rakaman dimainkan semula pada peranti ini dan dibuang apabila langkah ditukar. Cuba sebut terus jika mikrofon tidak tersedia. Gunakan nama panggilan sahaja.</p>
- <p>Setiap aktiviti yang berjaya menggerakkan bar unit. Setiap halaman mempunyai nilai yang sama. Kemajuan tertinggi antara <b>Easy</b> dengan <b>More</b> diambil kira. Selesaikan satu aras untuk memperoleh satu bintang bagi halaman itu. Mengulang latihan tidak menambah bintang.</p><p>Tekan <b>Keep learning</b> untuk menyambung latihan. Kemajuan disimpan dalam pelayar ini dan dikongsi oleh pengguna profil pelayar yang sama. <b>Reset stars</b> dalam <b>My Stars</b> memadam bintang dan kemajuan separa.</p>
+ <p>Setiap aktiviti yang berjaya menggerakkan bar unit. Setiap halaman mempunyai nilai yang sama. Kemajuan tertinggi antara <b>Explore</b>, <b>Easy</b> dan <b>More</b> diambil kira. Selesaikan satu aras untuk memperoleh satu bintang bagi halaman itu. Mengulang latihan tidak menambah bintang.</p><p>Tekan <b>Keep learning</b> untuk menyambung latihan. Kemajuan disimpan dalam pelayar ini dan dikongsi oleh pengguna profil pelayar yang sama. <b>Reset stars</b> dalam <b>My Stars</b> memadam bintang dan kemajuan separa.</p>
  <h3>Sumber</h3><p>Aktiviti adaptasi berdasarkan <i>English Year 1 Bright Minds</i>, KP2027, Dewan Bahasa dan Pustaka, 2026. Paparan halaman daripada naskhah yang dibekalkan oleh guru. Teks lagu bersumberkan naskhah guru. Muzik baharu dan rakaman latihan dihasilkan khas untuk aplikasi ini.</p>
  <p>Ilustrasi kecil oleh Twemoji, © Twitter dan penyumbang lain, dengan beberapa warna disesuaikan di bawah <a href="stickers/LICENSE.txt" target="_blank">CC BY 4.0</a>. Fon Fredoka dan Nunito.</p></div>`,'guidebox')
 }
 function act(b){
  const {do:action,col}=b.dataset,i=+b.dataset.i,t=stage;
  switch(action){
+ case 'playback':if(url)speak(url,1,b,true);return;
  case 'level':{
-  const nextEasy=b.dataset.level==='easy';if(nextEasy===easyMode)return;
-  easyMode=nextEasy;rememberStep();step=resumeStep();session={};shownBM=easyMode;document.title=pgLabel(current.id)+' · '+selection(current)+' | My English Buddy Year 1';exercise();return}
+  if(b.dataset.level===levelKey())return;
+  const nextEasy=b.dataset.level!=='more';exploring=b.dataset.level==='explore';
+  easyMode=nextEasy;step=resumeStep();rememberStep();session={};
+  if(location.hash.endsWith('/explore')&&!exploring)history.replaceState(null,'','#page/'+current.id);
+  shownBM=easyMode;document.title=pgLabel(current.id)+' · '+selection(current)+' | My English Buddy Year 1';exercise();return}
  case 'sayFilm':case 'sayAudio':openStudio(i,action==='sayAudio',true);return;
  case 'film':case 'audio':openStudio(i,action==='audio');return;
  case 'sayItem':case 'loopSay':case 'singRecord':case 'singPlay':case 'openVoice':case 'tempo':case 'jumpLyrics':case 'repeat-line':studioAct(action,b);return;
@@ -611,13 +651,13 @@ function act(b){
  case 'phon':speak(b.dataset.key,1,b);return;
  case 'spread':openBook(!!i);return;
  case 'zoom':openBook(!!i,b.dataset.zoom==='1');return;
- case 'bm':shownBM=!shownBM;$('.guide').hidden=!shownBM;b.classList.toggle('selected',shownBM);b.ariaPressed=String(shownBM);return;
+ case 'bm':shownBM=!shownBM;if(exploring){$('.pdpLesson').classList.toggle('noBM',!shownBM)}else $('.work .guide').hidden=!shownBM;b.classList.toggle('selected',shownBM);b.ariaPressed=String(shownBM);return;
  case 'reset':dialog('Reset stars?',`<div class="helptext centre"><p>This clears all ${saved.done.length} stars and unfinished steps in this browser.</p><div class="row"><button class="lite" data-do="close">Keep my stars</button><button class="bigbtn blue" data-do="yesreset">Reset stars</button></div></div>`);return;
- case 'yesreset':saved=emptyProgress();easyMode=true;shownBM=true;save();modal.close();rewards();return;
+ case 'yesreset':saved=emptyProgress();exploring=true;easyMode=true;shownBM=true;save();modal.close();rewards();return;
  case 'redo':step=0;exercise();return;
  case 'again':exercise();return;
  case 'prev':if(step>0){step--;exercise();scrollTo(0,0)}return;
- case 'next':if(active||!stage)return;if(step+1===current.tasks.length)celebrate();else{step++;exercise();scrollTo(0,0)}return;
+ case 'next':if(exploring)return; if(active||!stage)return;if(step+1===current.tasks.length)celebrate();else{step++;exercise();scrollTo(0,0)}return;
  case 'question':speak(easyMode&&t.prompt.includes('_')?t.prompt.replace(/_+/,t.ans):t.prompt.replaceAll('…','blank'),1,b);return;
  }
  if(!active)return;
@@ -628,7 +668,7 @@ function act(b){
  case 'readReply':speak(choices.reply,1,b);break;
  case 'slow':case 'hear':speak(t.audio||t.word||current.easy[0].word,action==='slow'?.75:1,b);break;
  case 'record':record(b);break;
- case 'playback':if(url)speak(url,1,b,true);break;
+
  case 'answer':{
   const value=choices.options[i];if(value===t.ans){b.classList.add('correct');good('That’s right!',t.audio||'')}else{bad(easyMode?'Cuba lagi. Dengar dan lihat gambar.':'Try again!',b);if(easyMode)speak(current.easy[0].word,.85);else if(t.audio)speak(t.audio,.82);else speak('Try again!')}break
  }
@@ -689,8 +729,9 @@ function route(){
  if(key==='unit'&&units[+id-1])unitScreen(units[+id-1]);
  else if(key==='page'&&idFor(id)){
   current=pages[id];
-  if(saved.steps[id]?.level){easyMode=pageIsEasy(id);shownBM=easyMode}
-  rememberStep();step=resumeStep();document.title=pgLabel(id)+' · '+selection(current)+' | My English Buddy Year 1';nav('units');exercise()
+  exploring=exploreOn(id)||location.hash.split('/')[2]==='explore';
+  easyMode=exploring||pageIsEasy(id);shownBM=easyMode;
+  step=resumeStep();rememberStep();document.title=pgLabel(id)+' · '+selection(current)+' | My English Buddy Year 1';nav('units');exercise()
  }else if(key==='songs')songLibrary();else if(key==='stars')rewards();else{home();if(key==='units')nav('units')}
  if(key==='units')$('#unitmenu').scrollIntoView({block:'start'});else scrollTo(0,0);
 }
@@ -705,7 +746,7 @@ function syncProgress(){
  if(before===JSON.stringify(saved))return;
  if(current&&$('.steptrack')){
   if(!saved.last&&!saved.done.length&&!Object.keys(saved.steps).length){route();return}
-  updateMeters();return
+  if(exploring)refreshMissionProgress();updateMeters();return
  }
  if(location.hash==='#songs')return;
  const y=scrollY;

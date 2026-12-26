@@ -9,10 +9,31 @@ Aplikasi latihan Bahasa Inggeris untuk murid Tahun 1, dengan panduan ringkas dal
 ## Untuk murid
 
 1. Pilih **Start learning** atau cari nombor halaman dalam **Go to page**.
-2. Mulakan dengan **Easy**. Dengar, ikut sebut dan cuba aktiviti pendek. Pilih **More** apabila sudah bersedia.
+2. Pilih **Explore** untuk latihan bergambar. Gunakan **Easy** untuk latihan ringkas atau **More** untuk aktiviti lanjutan.
 3. Selepas selesai satu halaman, semak bintang di **My Stars**. Tekan **Keep learning** untuk menyambung latihan.
 
+## Latihan bergambar mengikut halaman
+
+[Cuba demo halaman 10](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/10/explore) · [Cuba demo halaman 11](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/11/explore)
+
+**Explore** merangkumi halaman 1–112 serta 12 halaman tambahan. Guru boleh memilih aktiviti mengikut keperluan kelas.
+
+| Aktiviti | Panduan ringkas |
+| --- | --- |
+| Words | Tekan nombor atau perkataan untuk mendengar sebutan. Pilih **Slow** untuk memperlahankan audio dan **BM** untuk menunjukkan atau menyembunyikan maksud. |
+| Find | Dengar dan cari tiga sasaran pada gambar. **Show word** memaparkan teks. |
+| Match | Padankan empat perkataan atau frasa dengan maksudnya. |
+| Quiz | Jawab tiga soalan. Jika murid perlukan bimbingan, hidupkan BM dan pilih **Hint**. |
+| Trace | Pilih antara tiga contoh dan surih satu untuk melengkapkan aktiviti. Pilih contoh lain untuk berlatih lagi. |
+| Talk | Dengar atau baca dialog. Tukar peranan dengan rakan dan tekan **We said it!** selepas mencuba. Rakaman suara ialah pilihan. |
+
+Contohnya, untuk **My Happy Classroom**, buka [halaman 10](https://asnowwe.github.io/my-english-buddy-year-1/#page/10/explore) dan [halaman 11](https://asnowwe.github.io/my-english-buddy-year-1/#page/11/explore). Gambar yang sama mempunyai 15 sasaran. Tekan nombor kuning pada halaman yang dipilih. Gunakan **Hide dots** untuk melihat gambar tanpa tanda dan **Zoom** untuk membesarkan gambar. Lengkapkan enam aktiviti pada setiap halaman untuk satu bintang bagi halaman itu.
+
 ## Untuk guru
+
+- **PdP** dalam Explore menyediakan cadangan pengajaran 20 minit, kosa kata, contoh dialog, petunjuk dan jawapan kuiz. Tekan **Cetak latihan tambahan** untuk satu halaman A4. Pilih pencetak atau **Save as PDF**.
+- Buka **PdP → Demo kelas** untuk mengajar tanpa menukar bintang murid. Kemajuan demo hanya kekal sehingga tab dimuat semula atau ditutup.
+- Antara 840 sasaran pada gambar, 780 menggunakan rakaman. Baki 60 serta soalan dan dialog yang tiada klip menggunakan suara bahasa Inggeris pelayar jika tersedia. Jika suara tiada, guru boleh membacakan teks. Kesemua 15 sasaran dalam gambar kelas mempunyai rakaman.
 
 - Pilih **Book** untuk merujuk halaman buku dan **BM** untuk panduan Bahasa Melayu.
 - Dalam **Songs**, mainkan **Listen & repeat**. Beri masa untuk murid menjawab apabila mikrofon muncul. Gunakan **Loop** untuk mengulang satu contoh dan **Slow** untuk memperlahankan sebutan.
@@ -33,4 +54,4 @@ Ikon kecil diadaptasi daripada [Twemoji](https://github.com/twitter/twemoji), ©
 
 ## Struktur laman
 
-Laman statik menggunakan `index.html` di akar repositori. Semua laluan media adalah relatif kepada laman. Gunakan pelayan HTTP tempatan untuk pratonton dan HTTPS bagi akses mikrofon pada laman awam.
+Data setiap halaman disimpan dalam tiga fail `lesson-set-*.js`. Fail `word-audio.js` memadankan klip sebutan dengan fail audio di dalam `voices/`. Rakaman tambahan dijana dengan bantuan AI. Laman statik menggunakan `index.html` di akar repositori. Semua laluan media adalah relatif kepada laman. Gunakan pelayan HTTP tempatan untuk pratonton dan HTTPS bagi akses mikrofon pada laman awam.

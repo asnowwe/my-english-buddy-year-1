@@ -1,10 +1,11 @@
 'use strict';
-let easyMode=true;
+let easyMode=true,exploring=true;
 const songFor=id=>tracks[({23:22,67:66,89:88})[id]||id];
 const songPages=n=>[22,66,88].includes(+n)?'Pages '+n+'–'+(+n+1):'Page '+n;
 const allPdf='handouts/My_English_Buddy_Year_1.pdf?v=4';
 const sheetLink=(id,title='Print Handout (PDF)')=>`<a class="lite print" href="${id?'handouts/'+id+'.pdf?v=4':allPdf}" target="_blank" rel="noopener" title="Buka dua muka latihan A4 untuk dicetak">${icon('printer')}${title}</a>`;
 function selection(page){
+ if(exploring){page.tasks=page.explore;return pictureLessons[page.id].title}
  page.tasks=easyMode?page.easy:page.more;
  return easyMode?page.simpleName:page.name
 }
@@ -20,7 +21,7 @@ function easySkills(task,page=current){
 function resourceRow(id){
  const media=songFor(id);
  return `<div class="resourceRow"><div class="modegroup" role="group" aria-label="Practice level">
- <button data-do="level" data-level="easy" aria-pressed="${easyMode}">Easy</button><button data-do="level" data-level="more" aria-pressed="${!easyMode}">More</button></div>
+ <button data-do="level" data-level="explore" aria-pressed="${exploring}">Explore</button><button data-do="level" data-level="easy" aria-pressed="${!exploring&&easyMode}">Easy</button><button data-do="level" data-level="more" aria-pressed="${!exploring&&!easyMode}">More</button></div>
  ${hasBank(id)?`<button class="lite bankbutton" data-do="bank">${icon('sound')} ${id==='3'?'1 to 10':'A to Z'}</button>`:''}
  ${media?`<button class="lite film" data-do="${sayTracks[media.p]?'sayFilm':'film'}" data-i="${media.p}">${icon('play')}${sayTracks[media.p]?'Listen & repeat':'Lyric video'}</button>
  <button class="lite audio" data-do="${sayTracks[media.p]?'sayAudio':'audio'}" data-i="${media.p}">${icon('listen')}Audio</button>
@@ -75,7 +76,7 @@ function openStudio(n,justAudio=false,practice=false){
  <button id="singPlay" class="lite" data-do="singPlay" hidden>${icon('play')}My take</button>
  <a class="lite" id="singSave" hidden>${icon('download')}Save voice</a>
  <button class="lite" data-do="openVoice" title="Buka rakaman daripada Save voice">Buka rakaman</button><input id="openTake" type="file" accept="audio/*,.webm,.m4a,.oga" hidden>`:''}
- <a href="#page/${backTo}" class="lite">${icon('book')}Page ${backTo}</a>
+ <a href="#page/${backTo}${current&&location.hash.endsWith('/explore')?'/explore':''}" class="lite">${icon('book')}Page ${backTo}</a>
  </div>
  ${justAudio||unit?'':`<p id="takeMsg" lang="ms" aria-live="polite">Rakam dengan fon kepala. Tekan Save voice sebelum keluar. Buka rakaman membolehkan suara itu digunakan semula di sini.</p>`}
  </div>`,'filmDialog')

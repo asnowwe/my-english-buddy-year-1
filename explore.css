@@ -1,0 +1,204 @@
+/* Explore activities and classroom view */
+.mapCount,.pdpTop,.unitBack,.pdpSwitch,.pdpTools,.missionTab,.imageFoot,.imageFoot>span,.imageFoot button,.wordShow,.playPair,.pills,.wordPill,.spotTitle,.listenCard,.sayBtn,.pairPick,.pickTrace,.lineBtn,.pdpSuccess,.pdpSuccess>span{
+ display:flex;align-items:center;gap:8px
+}
+.mapCount{font:600 14px/1.3 var(--body);color:#416587}
+.mapCount svg{color:#078957;flex:none}
+.pdpLesson{max-width:1240px;padding-top:20px}
+.pdpTop{gap:13px;flex-wrap:wrap;margin-bottom:13px}
+.pdpTop h1{font-size:clamp(26px,2.6vw,37px);text-wrap:pretty;flex:1;min-width:200px}
+.pdpTop .tags{margin-left:auto}
+.unitBack{font:550 18px var(--display);color:#255b87;padding:6px 11px;background:#e1f3ff;border-radius:14px}
+.pdpTop .pageid{font-size:17px}
+.pdpTools{flex-wrap:wrap;justify-content:space-between;gap:9px 12px;margin:0 0 14px}
+.pdpTools .resourceRow{margin:0;gap:9px;flex:1 1 auto}
+.pdpTools .lite,.pdpTools .modegroup button{font-size:16px;min-height:38px;padding:7px 12px}
+.pdpTools .modegroup button{min-height:34px}
+.pdpTools .resourceRow .print{margin-left:0}
+.pdpTools .teachButton{background:#fff4d8;color:#87520b;border-color:#f4ce7c;box-shadow:0 2px #f2db9f}
+.missionTabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin:0 0 15px;scroll-margin-top:12px}
+.missionTab{justify-content:center;background:white;color:#39608a;border:2px solid #dbeafa;border-radius:17px;font:550 18px var(--display);padding:10px 2px;box-shadow:0 3px #dbeafa;min-width:0;gap:7px}
+.missionTab svg{width:22px;color:#458ad8}
+.missionTab b:empty{display:none}
+.missionTab.missionDone{color:#146b52;background:#edfff6;border-color:#89dbb9;box-shadow:0 3px #bce9da}
+.missionTab[aria-pressed=true]{background:#086dbd;border-color:#086dbd;box-shadow:0 3px #064f95;color:white}
+.missionTab[aria-pressed=true] svg,.missionTab.missionDone svg{color:inherit}
+.pdpLesson .steptrack{margin-bottom:13px}
+.lessonBody{padding:18px 20px;background:white;border-radius:26px;box-shadow:0 4px #d9ecfa,0 8px 28px #214f780c;scroll-margin-top:12px;min-width:0}
+.lessonBody.twoCol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.23fr);gap:clamp(15px,2.3vw,36px);align-items:center}
+.lessonBody.isWide.twoCol{grid-template-columns:minmax(0,1.76fr) minmax(286px,1fr);gap:clamp(14px,1.65vw,26px);padding:15px}
+.missionWork{width:100%;max-width:760px;margin:auto;overflow-wrap:anywhere}
+.missionWork #game{margin:0}
+.missionWork h2{font-size:clamp(26px,2.2vw,34px);font-family:var(--display);font-weight:600;letter-spacing:-.015em}
+.noBM .translation{display:none}
+.pdpLesson .translation{font:700 16px/1.38 var(--body);color:#4a6886;margin-top:6px}
+.frame{margin:0 auto;border-radius:17px;overflow:hidden;position:relative;background:#eaf4fc;isolation:isolate;overscroll-behavior:contain}
+.canvasPage{width:100%;position:relative;overflow:hidden}
+.canvasPage img{max-width:none;width:200%;user-select:none}
+.canvasPage img.rightHalf{margin-left:-100%}
+.canvasPage img.fullSheet{width:100%}
+.bookScene{min-width:0;width:100%;align-self:center;margin:auto}
+.bookScene.portrait{max-width:clamp(295px,42vh,445px)}
+.magnified .frame{overflow:auto;max-height:65svh}
+.magnified .canvasPage{width:181%;min-width:600px}
+.magnified.landscape .canvasPage{width:182%;min-width:1060px}
+.magnified.portrait{max-width:none}
+.spot{--ring:#fff;position:absolute;z-index:1;transform:translate(-50%,-50%);border-radius:50%;width:43px;height:43px;display:grid;place-items:center;touch-action:manipulation}
+.spot span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#ffda53;color:#192e4d;box-shadow:0 2px 4px #1b355968,0 0 0 1px #70450d61;border:2px solid white;font:600 16px/1 var(--display);transition:.15s}
+.spot.neighbour span{color:#09437d;background:#e2f5ff}
+button.spot:active:not(:disabled){transform:translate(-50%,-50%)}
+.spot.seen span{background:#087252;color:white}
+.spot.currentSpot,.spot.nearSpot{z-index:2}
+.spot.currentSpot span,.spot.nearSpot span,.spot:hover span{background:#096dc9;color:white;box-shadow:0 0 0 5px #70ecffaa,0 0 0 7px #137dce88;scale:1.08}
+.spot.missedSpot span{background:#e84929;color:white}
+.imageFoot{flex-wrap:wrap;justify-content:space-between;font:550 15px var(--display);color:#476886;margin:9px 1px 0;gap:6px}
+.imageFoot a,.zoomP{color:#0867ab;padding:6px 9px;min-height:34px;background:#eaf6ff;border-radius:11px}
+.imageFoot span{gap:5px}
+.imageFoot .icon{width:19px}
+.imageFoot a:hover,.zoomP:hover{background:#d0eaff}
+.wordShow{background:#e9f8ff;padding:14px 16px;border-radius:19px;justify-content:space-between;text-align:left;margin:16px auto;max-width:460px;gap:10px}
+.wordShow strong,.findLabel strong{display:block;font:600 clamp(26px,2.5vw,34px)/1.12 var(--display);color:#09477c}
+.wordShow .translation{margin-top:4px;color:#285f77}
+.wordShow>span{min-width:0}
+.playPair{flex-direction:column;gap:6px}
+.repeatWord{background:#1378c5;color:white;box-shadow:0 3px #035b99}
+.slower{color:#1c5888;font:550 15px var(--display);display:flex;align-items:center;min-height:28px;gap:4px}
+.spotTitle{justify-content:space-between;font:550 16px var(--display);color:#506988;margin:10px auto}
+.pills,.spotTitle{max-width:460px}
+.pills{flex-wrap:wrap;gap:9px;margin:auto}
+.wordPill{font:500 18px/1.05 var(--display);text-align:left;color:#184977;border:2px solid #dbeefa;border-radius:15px;padding:7px 10px 7px 6px;box-shadow:0 2px #e1effa;min-height:42px;gap:7px}
+.wordPill b{flex:none;background:#ffdf67;color:#26364c;border-radius:50%;display:grid;place-items:center;width:23px;height:23px;font-size:14px}
+.wordPill[aria-pressed=true],.pairPick.chosen,.pickTrace [aria-pressed=true]{border-color:#1589e0;background:#e8f6ff;color:#085998;box-shadow:0 2px #a5d7fa}
+.wordPill.visited b{background:#087454;color:white}
+.pdpSuccess{justify-content:center;flex-wrap:wrap;font:550 19px var(--display);gap:12px;color:#0f7350}
+.pdpSuccess .bigbtn{font-size:18px;padding:10px 16px;gap:5px}
+.pdpSuccess>span{gap:4px}
+.serial{margin:0 auto 10px;color:#744295;font:550 18px var(--display)}
+.listenCard,.pickTrace{justify-content:center;gap:14px;margin:19px 0;flex-wrap:wrap}
+.sayBtn{justify-content:center;border-radius:17px;padding:11px 17px;font:550 19px var(--display);color:white;background:#1075c8;box-shadow:0 3px #085ba4}
+.sayBtn+.sayBtn{background:#e6f3ff;color:#185494;box-shadow:0 3px #c3e3fe}
+.sayBtn .icon{width:22px}
+.findLabel:empty{display:none}
+.findLabel{padding:13px;border-radius:17px;background:#e9f8ff}
+#speechNote:not(:empty){font-size:16px;margin:10px 0;padding:10px;border-radius:15px;background:#fff7dd;color:#7d4c11}
+#quizTip{padding:10px 14px;border-radius:14px;margin:13px auto 4px;background:#fff5d8;color:#644414;text-align:left}
+.missionWork .tipToggle{margin-top:0;color:#825612;background:#fff5d8;border-color:#f1d98a}
+.missionWork .listenCard{flex-wrap:wrap}
+.pairsGrid,.quizGrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:19px auto}
+.pairsGrid>div{display:grid;grid-template-rows:auto repeat(4,minmax(68px,auto));gap:12px;min-width:0}
+.pairsGrid h3{font:550 18px var(--display);color:#3679af}
+.pairPick,.quizPick{align-items:center;justify-content:center;overflow-wrap:anywhere;font:500 clamp(19px,1.85vw,25px)/1.17 var(--display);border-radius:18px;border:2px solid #d3e7fa;box-shadow:0 3px #d3e7fa;padding:12px 10px;min-width:0}
+.pairPick .icon{flex:none;color:#277acc;width:22px}
+.pairPick.donePick,.quizPick.donePick{background:#ddfae9;color:#0a6640;box-shadow:0 3px #9de2bc;border-color:#9de2bc}
+.quizPick{min-height:68px}
+.quizPick.missedSpot{color:#914622;background:#fff4e4;border-color:#ffcc85;box-shadow:0 3px #f6dfbe}
+#pairTotal,.sayTip{font:700 16px var(--body);color:#466484}
+.talkLines{display:grid;gap:15px;margin:23px auto 20px;max-width:610px}
+.lineBtn{color:#184777;display:grid;gap:4px 14px;grid-template-columns:1fr auto;min-width:0;border-radius:22px;border-bottom-left-radius:3px;background:#e8f5ff;padding:16px 20px;width:90%;text-align:left}
+.lineBtn+.lineBtn{margin-left:auto;background:#e6faf1;color:#116951;border-radius:22px 22px 3px 22px}
+.lineBtn .icon{grid-row:1/3;grid-column:2;font-size:21px}
+.lineBtn strong{font:550 24px/1.25 var(--display);overflow-wrap:anywhere}
+.lineBtn.heard{outline:2px solid #9dddcb}
+.pdpLesson .recbox{margin:16px auto}
+.lessonNotes .row{margin-bottom:18px}
+.lessonNotes small{display:inline-block;font:700 14px var(--body);color:#5e7a95}
+.lessonNotes summary{color:#0659a1;cursor:pointer;margin-bottom:13px}
+.vocabList{list-style:none;display:flex;flex-wrap:wrap;gap:5px;padding:0;line-height:1.3}
+.vocabList li,.example{background:#edf7ff;color:#254b6e;border-radius:10px;padding:6px 8px}
+@media (hover:hover){
+ .pdpLesson button:not(:disabled):is(.missionTab,.quizPick,.pairPick,.wordPill):hover{border-color:#55b0ea}
+}
+@media(max-width:980px){
+ .pdpLesson{width:95%}
+ .pdpTools .lite,.pdpTools .modegroup button{font-size:15px;padding:6px 9px}
+ .missionTab{font-size:16px;gap:5px}
+ .lessonBody.isWide.twoCol{grid-template-columns:minmax(0,1.45fr) minmax(268px,1fr)}
+ .pdpTop h1{font-size:26px}
+ .spot{width:34px;height:34px}.spot span{width:25px;height:25px;font-size:14px}
+ .wordPill{font-size:16px}
+}
+@media(max-width:760px){
+ html:has(.pdpLesson){scroll-padding-top:105px}
+ .pdpLesson{width:94%;padding-top:11px}
+ .pdpTop{gap:8px;margin-bottom:9px}.pdpTop .pageid,.unitBack{font-size:15px;padding:6px 9px}
+ .pdpTop .tags{gap:5px}.pdpTop .skill{font-size:13px;padding:4px 7px}
+ .pdpTop h1{order:1;flex-basis:100%;font-size:24px}
+ .pdpTools{gap:8px;margin-bottom:13px}
+ .pdpTools .resourceRow{gap:7px}
+ .pdpTools .lite,.pdpTools .modegroup button{font-size:14px;padding:6px 9px;gap:5px;min-height:34px}
+ .pdpSwitch{gap:7px}
+ .pdpTools .modegroup button{min-height:30px}
+ .missionTabs{gap:5px;margin-bottom:13px}
+ .missionTab{flex-direction:column;font-size:14px;line-height:1;gap:4px;padding:8px 0;position:relative;border-radius:13px}
+ .missionTab svg{width:19px;height:19px}
+ .missionTab b{position:absolute;top:-4px;right:-2px;color:#fff;background:#07805f;display:grid;place-items:center;width:18px;height:18px;border-radius:14px;border:1px solid #fff}
+ .lessonBody,.lessonBody.isWide.twoCol{padding:11px;border-radius:19px}
+ .lessonBody.twoCol,.lessonBody.isWide.twoCol{display:flex;flex-direction:column;gap:12px;align-items:center}
+ .lessonBody.isSingle.twoCol .bookScene{max-width:min(87%,318px)}
+ .lessonBody.isSingle .bookScene.magnified{max-width:100%}
+ .imageFoot{margin-top:5px;font-size:14px}
+ .imageFoot a,.zoomP{padding:5px 7px;min-height:32px}
+ .imageFoot .icon{width:15px}
+ .missionWork h2{font-size:23px}
+ .pdpLesson .translation{font-size:15px;margin-top:4px}
+ .wordShow{margin:10px auto;padding:9px 13px}.wordShow strong{font-size:25px}
+ .playPair{flex-direction:row;gap:11px}.repeatWord{width:38px;height:38px}
+ .slower{flex-direction:column;gap:2px;font-size:13px}
+ .pills{gap:7px}.wordPill{padding:6px;min-height:39px;gap:5px}
+ .pairsGrid,.quizGrid{gap:10px;margin:13px auto}
+ .pairPick,.quizPick{font-size:18px;padding:10px 6px;gap:5px;border-radius:13px}
+ .pairPick .icon{width:16px}
+ .pickTrace{gap:8px;margin:12px 0}
+ .lineBtn{width:97%;padding:12px}.lineBtn strong{font-size:20px}
+ .spot{width:30px;height:30px}.spot span{width:23px;height:23px}
+ .landscape:not(.magnified) .spot{width:24px;height:24px}.landscape:not(.magnified) .spot span{width:20px;height:20px;font-size:12px;border-width:1.5px}
+ .magnified .spot{width:42px;height:42px}.magnified .spot span{width:30px;height:30px;font-size:16px}
+ .pdpLesson .steptrack{margin-bottom:10px}
+ .pdpLesson .talkLines{margin:12px auto}
+}
+@media(max-width:380px){
+ .missionTab{font-size:12px}
+ .pdpLesson .skill{font-size:12px}
+ .pdpTop .tags{margin:0 auto 0 0}
+ .pdpTop .pageid,.unitBack{font-size:14px;padding:5px}
+ .pdpTop h1{font-size:22px}
+ .pdpTools .lite,.pdpTools .modegroup button{font-size:14px;padding:5px 7px}
+ .pdpTop{gap:6px}.pdpTools .resourceRow{gap:5px}
+ .pairPick{font-size:16px}
+}
+#classPrint{display:none}
+[hidden].recbox,.pdpLesson button[hidden],.demoBar[hidden]{display:none!important}
+.hideDots .spot{visibility:hidden}
+.warning{color:#951d15}
+.demoBar{text-align:center;font-weight:800;background:#fff2c7;color:#634719;padding:7px 10px;font-size:15px}
+.demoBar a{color:#165e93;text-decoration:underline;margin-left:.7em}
+@media(max-width:450px){
+ .landscape .imageFoot>span{font-size:0;gap:0}
+ .landscape .imageFoot>span:after{content:attr(data-pages);font-size:13px}
+ .landscape .imageFoot>span .icon{display:none}
+}
+@media print{
+ .demoBar{display:none}
+ #classPrint{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #classPrint .watermark{opacity:.32;color:#acacac}
+ @page{size:A4;margin:14mm}
+ body:has(#classPrint)>:not(#classPrint),body:has(#classPrint) dialog::backdrop{display:none!important}
+ body:has(#classPrint){overflow:visible!important;background:white}
+ #classPrint{display:block;font:12pt/1.3 Nunito,Arial,sans-serif;color:#222;position:relative;isolation:isolate}
+ #classPrint header,#classPrint footer{display:flex;justify-content:space-between;align-items:center;font-size:11pt;border-bottom:1pt solid #777;padding-bottom:2mm}
+ #classPrint footer{border-top:1pt solid #777;border-bottom:none;padding:3mm 0;margin-top:4mm;font-size:10pt}
+ #classPrint h1{font-size:20pt;margin:3mm 0}
+ #classPrint .identity{font-size:11pt}
+ #classPrint h3{font-size:14pt;line-height:1.4;border-bottom:1pt solid #aaa;margin:4mm 0 1.6mm;padding-bottom:1mm}
+ #classPrint h3 b{margin-right:3mm;font-size:13pt}
+ #classPrint small{color:#4b4b4b;font-size:10pt}
+ #classPrint .printPair{display:grid;grid-template-columns:1fr 1fr;gap:16%;line-height:1.3;padding:1.75mm 0}
+ #classPrint .printPair span:first-child{text-align:right}
+ #classPrint .printQ{display:grid;grid-template-columns:2fr 1fr;gap:6mm;align-items:center;padding:1.6mm 0;border-bottom:.4pt dotted #999}
+ #classPrint .printQ small{display:block;font-size:10pt}
+ #classPrint .printTrace{font:500 22pt/1.35 Fredoka,sans-serif;display:flex;align-items:center;gap:4mm;padding:1mm 0;border-bottom:1px dotted #777;letter-spacing:.035em;white-space:nowrap}
+ #classPrint .dottedInk{max-width:26%;display:block}
+ #classPrint .printTrace strong{color:#222;font-weight:500}
+ #classPrint .printTalk{line-height:1.6}
+ .watermark{position:absolute;top:46%;left:5%;width:90%;color:#ededed;text-align:center;font:600 44pt var(--display);transform:rotate(-33deg);z-index:-1}
+}
