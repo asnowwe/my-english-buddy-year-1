@@ -1,0 +1,44 @@
+@media print{
+ .u7Paper .u1Body{gap:1mm}
+ .u7Paper .u7Cards{align-items:end;gap:2mm;font-size:14pt}
+ .u7Paper .u7Cards>div{flex:1 1 0;min-width:0;text-align:center}
+ .u7Paper .bookCrop{border-radius:2mm}
+ .u7Paper .u7Cards .bookCrop{margin:0 auto 1mm}
+ .u7Paper .u7List{display:grid;gap:2mm;font-size:15pt;padding-left:6mm}
+ .u7Paper .u7List>div{display:flex;align-items:baseline}
+ .u7Paper .u7List b{display:inline-block;width:8mm;font-size:12pt;color:#555}
+ .u7Paper .u7List strong{font-weight:550}
+ .u7Paper .u7Choose{flex:1;gap:4mm;align-items:baseline}
+ .u7Paper .u7Choose>span:last-child{white-space:nowrap}
+ .u7Paper .u7Centre{display:block;text-align:center;margin:1mm 0;font-size:15pt}
+ .u7Paper .paperBank{margin:0 0 1.5mm}
+ .u7Paper .numberBox{width:9mm;height:9mm}
+ .u7Paper .u7Field{position:relative}
+ .u7Paper .u7Field svg{position:absolute;inset:0;width:100%;height:100%;fill:#151515;pointer-events:none}
+ .u7Paper .u7Field b{position:absolute;display:grid;place-items:center;height:5.8mm;border:1pt solid;border-radius:1.5mm;font:600 11pt var(--display);background:white}
+ .u7Paper .u7Parts{width:52mm;display:grid;gap:2.3mm}
+ .u7Paper .u7Two,.u7Paper .u7Four{display:grid;grid-template-columns:1fr 1fr;gap:2.5mm 7mm;padding:0 4mm;margin:1mm auto 2mm}
+ .u7Paper .u7Four .paperRow{justify-content:start;gap:4mm}
+ .u7Paper .u7Robot>div{width:51mm;display:grid;gap:2mm;text-align:center;font:550 15pt var(--display)}
+ .u7Paper .u7Robot .handLine{height:8mm}
+ .u7Paper .u7Robot>div>div{position:relative}
+ .u7Paper .u7Robot>div>div:after{content:'';width:2mm;height:2mm;background:#222;border-radius:50%;box-shadow:inset 0 0 0 1mm #222;position:absolute;top:65%;right:-1.5mm}
+ .u7Paper .u7Robot>div:last-child>div:after{right:auto;left:-1.5mm}
+ .u7Paper .u7Sounds{display:grid;grid-template-columns:repeat(3,1fr);font-size:19pt;text-align:center;gap:4mm}
+ .u7Paper .u7Table{width:100%;border-collapse:collapse;font:500 14pt var(--display)}
+ .u7Paper .u7Table thead th:first-child{border:none}
+ .u7Paper .u7Table td,.u7Paper .u7Table th{border:.8pt solid #666;padding:1mm}
+ .u7Paper .u7Table td{width:16%;height:8.6mm}
+ .u7Paper .u7Table th{text-align:center;font-weight:550}
+ .u7Paper .u7Table tbody th{padding-left:4mm;text-align:left;font-weight:500}
+ .u7Paper .u7Table tbody b{font-size:12pt;display:inline-block;width:7mm;color:#444}
+ .u7Paper .u7Draw{border:.9pt solid #666;border-radius:3mm;width:56mm;height:37mm}
+ .u7Paper .u7Turns .paperRow{align-items:baseline}
+ .u7Paper[data-page="70"] .u7Cards{font-size:13.5pt}
+ .u7Paper[data-page="70"] .u7Choose{align-items:center}
+ .u7Paper .u7Letters{max-width:120mm;gap:0;margin:1mm auto 0}
+ .u7Paper[data-page="73"] .u7Choose{gap:7mm}
+ .u7Paper[data-page="74"] .u7List .handLine{margin:0 2mm}
+ .u7Paper[data-page="74"] .u7Cards{font-size:13pt}
+ .u7Paper[data-page="75"] .u7Two{gap:1mm 7mm}
+}

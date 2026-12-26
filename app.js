@@ -355,7 +355,7 @@ function soundBank(){
  const numbers=current.id==='3',items=numbers?'one two three four five six seven eight nine ten'.split(' '):[...('abcdefghijklmnopqrstuvwxyz')];
  dialog(numbers?'Count to ten':'A to Z',`<div class="soundbank"><p>Tap a card and say it back.</p><div class="soundgrid ${numbers?'numgrid':''}">${items.map((word,i)=>`<button class="tile" data-do="phon" data-key="${word}">${numbers?`<b>${i+1}</b><span>${word}</span>`:`<b>${word.toUpperCase()} ${word}</b>`}</button>`).join('')}</div></div>`,'wordbank')
 }
-function openBook(full=classOn&&[1,10,11,20,21,22,23,28,29,32,33,44,45,51,52,54,55,58,59].includes(+current?.id),zoom=false){
+function openBook(full=classOn&&[1,10,11,20,21,22,23,28,29,32,33,44,45,51,52,54,55,58,59,66,67].includes(+current?.id),zoom=false){
  const id=current.id;
  dialog(`${icon('book')} ${pgLabel(id)}`,`<div class="readerTools">${side(id)!=='single'?`<button class="lite" data-do="spread" data-i="${full?0:1}">${icon('book')}${full?'One page':'Both pages'}</button>`:''}<button class="lite" data-do="zoom" data-i="${full?1:0}" data-zoom="${zoom?0:1}">${icon('zoom')}${zoom?'Fit page':'Zoom in'}</button></div>
  <div class="reader ${zoom?'zoomed':''}">${bookImg(id,full)}</div>`,'bookmodal')
@@ -664,6 +664,9 @@ function help(){
  <h3>Unit 6 · Yummy Food Time!</h3>
  <p>Use <b>Class</b> on pages 54–65. Number the four stalls, talk about favourite foods and put Alex’s story in order. Use the app listening scripts in the <b>Teacher guide</b> on pages 54 and 60. The families on pages 60 and 61 have different food in their fridges. Match the lunch boxes, make a sandwich note and play both dice games with a partner. Choose <b>Print</b> for one worksheet or all twelve.</p>
  <div class="row">${guidePDF(54)}${demoMode?'':'<a class="lite" href="?demo=1#page/54/class" target="_blank" rel="noopener">Class demo</a>'}</div>
+ <h3>Unit 7 · My Body</h3>
+ <p>Choose <b>Class</b> on pages 66–75. Point to body parts, spell the robot labels and solve four riddles. Compare what Rani can do in each picture on pages 70 and 71. Page 72 uses an app listening script. Read the four cues in <b>Teacher guide</b> if needed. Let children point or use seated gestures for any action. End with Robo’s story, a shape hunt and the Action Spinner. Choose <b>Print</b> to print one worksheet or all ten.</p>
+ <div class="row">${guidePDF(66)}${demoMode?'':'<a class="lite" href="?demo=1#page/66/class" target="_blank" rel="noopener">Class demo</a>'}</div>
  <h3>Teaching with the textbook</h3>
  <p>Choose <b>My Units</b> or enter the printed page number in <b>Go to page</b>. The opening picture belongs to the unit that starts on the right. Look in <b>Book extras</b> for the opening pages and page 112.</p>
  <p>The skills for each activity appear at the top. Tap <b>Book</b> to open the textbook and <b>Both pages</b> to view a full spread. Select <b>BM</b> to show or hide Malay support for pupils. Use <b>Class demo</b> to practise in a separate tab without changing pupils’ progress.</p>

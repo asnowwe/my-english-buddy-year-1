@@ -71,7 +71,7 @@ function renderClass(){
  ${cButton('redo',icon('undo')+'Restart',0,'textbtn')}
  ${cp()<u.last?cGo(cp()+1,'Page '+(cp()+1)+' →','textbtn'):'<a class="textbtn" href="#unit/'+u.id+'">Unit '+u.id+' →</a>'}</div></div>`;
  classMeter();
- if(step===0){if(u.id===6&&b.gallery)mealGallery();else if(u.id===5&&b.gallery)zooGallery();else if(u.id===4&&b.gallery)u4Gallery();else if(u.id===3&&b.gallery)u3Gallery();else if(b.gallery)u2Gallery();else cLearn()}
+ if(step===0){if(u.id===7&&b.gallery)bodyGallery7();else if(u.id===6&&b.gallery)mealGallery();else if(u.id===5&&b.gallery)zooGallery();else if(u.id===4&&b.gallery)u4Gallery();else if(u.id===3&&b.gallery)u3Gallery();else if(b.gallery)u2Gallery();else cLearn()}
  if(step===1)cPractice();
  if(step===2)cPlay();
  if(step===3){c.words=cb().trace;cDraw(c.words[0])}
@@ -121,7 +121,7 @@ function cLearn(){
  const aside=byGroup?`<div class="cLetters ${n===9?'cWords':''}">${bank}</div>`:cPhoto(b.clip,b.title,dots,'cHero');
  const buttons=cButton('playAll',icon('play')+'Play all',0,'lite','aria-pressed="false"')+(dots&&!ordered?cButton('hide','Hide dots',0,'lite','aria-pressed="false"'):'');
  const need=byGroup?b.groups.length:lines.length;
- const song=n===22||n===23?u3Film():'';
+ const song=n===22||n===23?u3Film():n===66||n===67?bodyFilm7():'';
  cZone().innerHTML=`<div class="cSplit"><div class="cArt">${aside}<div class="cControl">${buttons}${cProgress()}${song}</div></div>
  <div class="cWork">${cTitle(b.intro)}${byGroup?'':bank}<div id="cRead" role="status"></div>
  ${byGroup?'<div class="cChecklist">'+b.groups.map((v,i)=>'<span>'+(n===9?'satp'[i]:v[0]+'–'+v[v.length-1])+'</span>').join('')+'</div>'+cm(n===9?'Cuba satu daripada setiap baris. Huruf awal arm ialah a, tetapi bunyinya berbeza daripada apple.':'Cuba sekurang-kurangnya satu huruf daripada setiap baris.'):''}
@@ -133,6 +133,11 @@ function cLearn(){
   panel.addEventListener('click',e=>{
    if(e.target.closest('button'))return;
    const r=panel.getBoundingClientRect(),tx=(e.clientX-r.x)*w/r.width+x,ty=(e.clientY-r.y)*h/r.height+y;
+   if(b.areas7){
+    const i=b.areas7.findIndex(boxes=>boxes.some(([a,b,w,h])=>tx>=a&&tx<=a+w&&ty>=b&&ty<=b+h));
+    if(i>=0)$$('button',panel)[i].click();
+    return
+   }
    if(b.hitBoxes){
     const i=b.hitBoxes.findIndex(([a,b,w,h])=>tx>=a&&tx<=a+w&&ty>=b&&ty<=b+h);
     if(i>=0)$$('button',panel)[i].click();
@@ -163,7 +168,7 @@ function cModel(i,play=true,rate=1,auto=false){
   if(k===i&&play&&!auto)e.classList.add('cSeen')
  });
  $$('.cChecklist span').forEach((e,k)=>e.classList.toggle('cSeen',c.seen.has(k)));
- if(b.gallery){if(current.unit.id===6)mealFocus(i);else if(current.unit.id===5)zooFocus(i);else if(current.unit.id===4)u4Focus(i);else if(current.unit.id===3)u3Focus(i);else u2Focus(i)}
+ if(b.gallery){if(current.unit.id===7)bodyFocus7(i);else if(current.unit.id===6)mealFocus(i);else if(current.unit.id===5)zooFocus(i);else if(current.unit.id===4)u4Focus(i);else if(current.unit.id===3)u3Focus(i);else u2Focus(i)}
  const big=b.gallery?(current.unit.id>=3?u3Mark(b.gallery[i]):u2Mark(b.gallery[i])):n===9?'<em>'+esc(s[0])+'</em>'+esc(s.slice(1)):esc(s);
  $('#cRead').innerHTML=`<div><strong>${big}</strong>${m?cm(m):''}</div>${cButton('repeat',icon('slow')+'Slow',i,'cSlow')}`;
  cUpdateMeter(c.seen.size,b.groups?b.groups.length:c.list.length)
@@ -187,6 +192,7 @@ const cpSafe=c=>c.list.length===10?3:0;
 const cOptions=(q,opts,view=w=>esc(w))=>'<div class="cChoices">'+opts.map((w,i)=>cButton('answer',view(w),i,'cAns')).join('')+'</div>';
 const cNr=(i,k)=>'<div class="cRound">'+(i+1)+' / '+k+'</div>';
 function cPractice(){
+ if(current.unit.id===7)return bodyPractice7();
  if(current.unit.id===6)return mealPractice();
  if(current.unit.id===5)return zooPractice();
  if(current.unit.id===4)return u4Practice();
@@ -244,6 +250,7 @@ function cChoose(i,el){
  if(current.unit.id===4)u4Done(el);
  if(current.unit.id===5)zooDone(el);
  if(current.unit.id===6)mealDone(el);
+ if(current.unit.id===7)bodyDone7(el);
  if(n===10&&step===2)$$('.u2Spot').forEach(e=>e.disabled=true);
  const after=n>=10&&step===1&&cb().sets[c.round].after;
  if(after)$('#cDecision span').insertAdjacentHTML('afterend',sayTile(after,esc(after),'lite'))
@@ -260,6 +267,7 @@ function cRoundDone(reply){
 }
 
 function cPlay(){
+ if(current.unit.id===7)return bodyPlay7();
  if(current.unit.id===6)return mealPlay();
  if(current.unit.id===5)return zooGame();
  if(current.unit.id===4)return u4Game();
@@ -414,15 +422,15 @@ function cTalk(){
  }
  if(n===9){const [q,a]=u1Read[c.group];visual=cPhoto(u1Scenes[a],'Picture '+(c.group+1),'','cScene');lines=[q,a];select=cTalkPick(['Jon','Ana','Rani','Ming'])}
  if(b.roles){
-  const roles=n===63&&session.sandwich6?[foodRole(),...b.roles]:n===36&&session.diary4?[u4DiaryRole(),...b.roles]:b.roles;
+  const roles=n===72&&session.action7?[myMove7(),...b.roles]:n===70&&session.moves7?[myPair7(),...b.roles]:n===63&&session.sandwich6?[foodRole(),...b.roles]:n===36&&session.diary4?[u4DiaryRole(),...b.roles]:b.roles;
   const row=roles[c.group];
   select=roles.length>1?cTalkPick(roles.map(r=>r[0])):'';
-  visual=cPhoto(row[1],row[0],'','cMini');
+  visual=n===72&&session.action7&&!c.group?drawingForTalk7():cPhoto(row[1],row[0],'','cMini');
   lines=row[2];role=row[3]||role;
   if(n===29&&c.group===session.toyPlan?.index)lines=[...lines.slice(0,3),session.toyPlan.reason]
  }
  c.lines=lines;
- cZone().innerHTML=`<div class="cQuiz">${cTitle(b.talk)}${select}${n===22||n===23?u3Film():''}<div class="cConvo ${visual?'cSplit':''}">${visual?'<div>'+visual+'</div>':''}
+ cZone().innerHTML=`<div class="cQuiz">${cTitle(b.talk)}${select}${n===22||n===23?u3Film():n===66||n===67?bodyFilm7():''}<div class="cConvo ${visual?'cSplit':''}">${visual?'<div>'+visual+'</div>':''}
  <div class="cLines">${lines.map((s,i)=>n===8&&i===1&&!oneNames.includes(session.myCard?.name||'Jon')?'<div class="cLine"><b>2</b>'+esc(s)+'</div>':sayTile(s,'<b>'+role[i]+'</b><span>'+esc(s)+'</span>')).join('')}</div></div>
  <div class="cExit"><b>Your turn</b> · ${b.exit}</div>
  <div class="recbox"><div class="row"><button class="lite record" data-do="record">${icon('mic')}Record me</button><button class="lite" data-do="playback" id="playback" hidden>${icon('play')}My voice</button></div><p id="recHint">Optional · Only on this device</p></div>
@@ -461,7 +469,7 @@ async function u1PrintNow(all,unitId=current?.unit.id||1){
  if($('#u1Print'))return;
  stopVoice();if(modal.open)modal.close();
  const ids=all?units[unitId-1].pages:[current.id],el=document.createElement('div'),original=document.title;
- el.id='u1Print';const sheet=[u1Sheet,u2Sheet,u3Sheet,u4Sheet,u5Sheet,u6Sheet][unitId-1];el.innerHTML=ids.map(id=>sheet(id)).join('');document.body.append(el);
+ el.id='u1Print';const sheet=[u1Sheet,u2Sheet,u3Sheet,u4Sheet,u5Sheet,u6Sheet,u7Sheet][unitId-1];el.innerHTML=ids.map(id=>sheet(id)).join('');document.body.append(el);
  const tidy=()=>{el.remove();if(document.title.startsWith('Unit_'+unitId+'_'))document.title=original;window.removeEventListener('afterprint',tidy)};
  try{
   await Promise.all($$('img',el).map(e=>e.decode()));await document.fonts.ready;
@@ -488,6 +496,7 @@ document.addEventListener('click',e=>{
  case 'u4':u4Hint();break;
  case 'zoo':zooAct(b,i);break;
  case 'meal':mealAct(b,i);break;
+ case 'body7':bodyAct7(b,i);break;
  case 'step':case 'next':cStage(i);break;
  case 'redo':exercise();$('.cSteps').scrollIntoView({block:'start'});break;
  case 'paper':cPaperDialog();break;

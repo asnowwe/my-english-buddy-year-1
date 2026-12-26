@@ -1,0 +1,43 @@
+.sk7{max-width:994px;margin:auto;text-align:center}
+.sk7Grid,.sk7Actions,.sk7Stem{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sk7Grid{gap:clamp(16px,3vw,40px);align-items:center;margin:17px auto 22px}
+.sk7 h3{font:560 clamp(21px,2vw,25px)/1.2 var(--display);margin-bottom:12px}
+.sk7Pick{display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;min-width:0;min-height:48px;background:white;border:2px solid #b3d8f4;box-shadow:0 3px #daedfc;padding:8px 5px;font:540 clamp(17px,1.72vw,22px)/1.14 var(--display);color:#143d69;border-radius:18px}
+.sk7Pick[aria-pressed=true]{border-color:#077f5c;background:#e2fff1;color:#006148;box-shadow:0 3px #9bddc4;opacity:1}
+.sk7Pick[aria-pressed=true]:after{content:'✓';position:absolute;right:3px;top:3px;display:grid;place-items:center;background:#087555;color:white;border-radius:50%;width:25px;height:25px;font-size:16px;box-shadow:0 0 0 2px white}
+.sk7Actions{margin:15px auto}
+.sk7Actions .sk7Pick{justify-content:start;gap:7px}
+.sk7Pick>span{display:grid;place-items:center;height:90px;width:100%}
+.sk7 .sk7Photo{width:min(100%,calc(90px * var(--shape)));border-radius:9px;box-shadow:none}
+.sk7Line{font:540 clamp(23px,2.3vw,30px)/1.3 var(--display);padding:11px 5px;background:#eef5ff;border-radius:15px;margin:15px 0 12px}
+.sk7Line b{font-weight:560;color:#733c9c}
+.sk7 .sayBtn:disabled,.sk7 .bigbtn:disabled{background:#657e98;box-shadow:0 3px #b6cfde;color:#fff;border-color:transparent;opacity:.68}
+.sk7Book{border:2px solid #f6d79f;border-radius:23px;background:#fff6e2;padding:15px 12px 17px;min-width:0}
+.sk7Pad,.sk7Paper{background:#fff;position:relative;overflow:hidden;border-radius:18px;border:2px dashed #d39949;margin:15px auto 10px}
+.sk7Pad canvas{display:block;width:100%;height:auto;cursor:crosshair;touch-action:none}
+.sk7Pad span{pointer-events:none;position:absolute;top:43%;left:0;width:100%;font:500 19px var(--display);color:#576987}
+.sk7Paper{padding:clamp(20px,4vw,54px) 14px;font:500 21px/1.4 var(--display)}
+.sk7Paper b{display:block;font:560 26px var(--display);margin-bottom:10px}
+.sk7Pens{display:flex;align-items:center;justify-content:center;gap:3px;margin:0 auto 10px}
+.sk7Ink{display:grid;place-items:center;width:44px;max-width:16%;flex-shrink:1;aspect-ratio:1;border-radius:50%;padding:3px;border:3px solid transparent}
+.sk7Ink[aria-pressed=true]{border-color:#183d64}
+.sk7Ink i{border-radius:50%;display:block;width:100%;height:100%;box-shadow:inset 0 -3px #071b401a}
+.sk7Read{display:none}
+.sk7Show h3{margin-bottom:4px}
+.sk7Show p{font-weight:700;margin:0 auto 12px}
+.sk7Show .bigbtn{font-size:20px;padding:10px 17px;background:#08794f;--dark:#03593b}
+@media(hover:hover){.sk7Pick[aria-pressed=false]:enabled:hover{border-color:#178ad1}}
+@media(max-width:860px){
+ .sk7Read:not(:empty){display:block;margin:12px auto}
+ .sk7Grid{grid-template-columns:minmax(0,1fr);max-width:492px;gap:20px}
+ .sk7Pick>span{height:75px}
+ .sk7 .sk7Photo{width:min(100%,calc(75px * var(--shape)))}
+}
+@media(max-width:400px){
+ .sk7Book{padding:14px 7px}
+ .sk7Pick{padding:8px 3px;font-size:16px}
+ .sk7Actions,.sk7Stem{gap:8px}
+ .sk7Show .bigbtn{font-size:17px}
+ .sk7Ink{padding:2px}
+}
+.unit7 .bp7Drawing{display:block;width:100%;height:auto;margin:auto;background:#fff;border-radius:18px;border:2px dashed #d39949}

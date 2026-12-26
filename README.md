@@ -9,7 +9,7 @@ Aplikasi latihan Bahasa Inggeris untuk murid Tahun 1, dengan panduan ringkas dal
 ## Untuk murid
 
 1. Pilih **Start learning** atau cari nombor halaman dalam **Go to page**.
-2. Untuk Unit 1 hingga 6, cuba **Class**. Pilih **Explore** untuk latihan bergambar. Gunakan **Easy** untuk latihan ringkas atau **More** untuk aktiviti lanjutan.
+2. Untuk Unit 1 hingga 7, cuba **Class**. Pilih **Explore** untuk latihan bergambar. Gunakan **Easy** untuk latihan ringkas atau **More** untuk aktiviti lanjutan.
 3. Selepas selesai satu halaman, semak bintang di **My Stars**. Tekan **Keep learning** untuk menyambung latihan.
 
 ## Unit 1 · Hello, Friends!
@@ -125,6 +125,27 @@ Pilih **Class** untuk lima langkah setiap halaman. **Teacher guide** menyediakan
 | 65 | [Baling dadu makanan](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/65/class/3). Berlatih menyebut nama makanan dan menjawab soalan dengan **Do** dan **Have**. |
 
 Latihan mendengar halaman 54 dan 60 menggunakan skrip khas aplikasi. Jawapan halaman 54–55 ialah **a = 3, b = 1, c = 4, d = 2**. Halaman 60 menggunakan **a, b, d, e, f**. Sebahagian ayat menggunakan suara bahasa Inggeris peranti. Jika suara tidak tersedia, pilih **Show words** apabila dipaparkan atau baca skrip dalam panduan. Pada halaman 60, gunakan **Food word** untuk mendengar nama makanan sahaja. Guru menilai sebutan semasa aktiviti lisan.
+
+## Unit 7 · My Body
+
+[Buka Unit 7](https://asnowwe.github.io/my-english-buddy-year-1/#unit/7) · [Demo kelas](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/66/class) · [Teacher’s Guide · Unit 7 (PDF)](handouts/Teacher_Guide_Unit_7.pdf)
+
+Pilih **Class** untuk lima langkah pada setiap halaman. **Teacher guide** menyediakan rancangan 20 minit dalam bahasa Inggeris dengan objektif, bahan, contoh arahan, aktiviti berpasangan, pemulihan, pengayaan dan skema jawapan. **Print** menyediakan satu lembaran atau semua 10 lembaran A4. Setiap kod QR membuka demo halaman berkenaan tanpa mengubah bintang murid.
+
+| Halaman | Cadangan untuk kelas |
+| --- | --- |
+| 66 | Tunjuk kepala, bahu, jari tangan dan kaki. Ikut dua rangkap pertama *Move with Me*. [Tepuk dan ketuk](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/66/class/3) mengikut kiraan. |
+| 67 | Cari lima anggota badan pada Jon dan Ana, kemudian [susun empat arahan](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/67/class/3) dalam rangkap terakhir. |
+| 68 | [Susun huruf dan padankan enam bahagian robot](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/68/class/3). Latih *Here is the arm.* dan *Here are the fingers.* |
+| 69 | Cari **y**, **z**, **zz** dan **qu**. [Selesaikan empat teka-teki](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/69/class/3) dan ikut sebut bersama. |
+| 70 | [Semak empat ayat](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/70/class/2). Bina dua ayat sendiri dengan *I can* dan *I can’t*. |
+| 71 | Bandingkan gambar Rani yang kini boleh melompat tali dengan gambar halaman 70. [Padankan ayat bernombor](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/71/class/3) dengan gambar a hingga d dan lakonkan dialog. |
+| 72 | [Dengar dan tandakan penutur](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/72/class/2). [Lukis satu aksi](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/72/class/3) di skrin atau pada kertas, bina ayat dan baca kepada rakan. |
+| 73 | Baca *I Am Special*. [Susun enam gambar Robo](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/73/class/3) dan berikan kata-kata semangat kepada rakan. |
+| 74 | Lengkapkan empat ayat tentang bentuk. [Cari bentuk yang hilang](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/74/class/3), sebut bilangannya dan lengkapkan lukisan. |
+| 75 | [Putar Action Spinner](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/75/class/3). Setiap aksi muncul sekali dalam enam giliran. Tanya *Can you …?* dan terima kedua-dua jawapan murid. |
+
+Halaman 72 menggunakan empat ayat latihan khas aplikasi. Ikut urutan **a Jon, b Rani, c Ana, d Ming**. Tanda penutur walaupun ayat mengandungi *can’t*. Skrip ada dalam **Teacher guide**. Lukisan dan ayat pilihan muncul semula semasa latihan lisan pada halaman yang sama. Kedua-duanya dipadam apabila murid meninggalkan halaman atau memuatkannya semula. Guru menilai sebutan. Murid boleh menunjuk gambar atau membuat gerakan kecil sambil duduk.
 
 ## Latihan bergambar mengikut halaman
 
