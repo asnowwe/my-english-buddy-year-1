@@ -322,7 +322,7 @@ function unitScreen(u){
  nav('units');app.innerHTML=`<div class="wrap pagewrap" style="--unit:${u.colour}"><div class="toolbar"><a class="lite" href="#units">${icon('grid')}All units</a>${jump()}</div>
  <section class="unit-banner"><div class="about"><div class="eyebrow">${u.id===11?'Bonus':'Unit '+u.id} &nbsp; • &nbsp; ${span(u)}</div>
  <h1>${u.name}</h1><p>${u.goal}</p><div class="meter">${icon('star')} ${total(u)} / ${u.pages.length} ${unitRow(u)}</div></div><img src="art/u${u.id}.webp" alt=""></section>
- ${u.id===1?classBanner():''}
+ ${inOne(u.first)?classBanner(u):''}
  <div class="section-head"><h2>${rays}Choose a page</h2><a class="lite film" href="#songs">${icon("music")}Songs</a></div>
  <div class="pagegrid">${u.pages.map(id=>{const p=pages[id],easy=pageIsEasy(id);return `<a class="pagecard" href="#page/${p.id}"><span class="pagetop">${pgLabel(id)}${songFor(id)?'<span class="pageSong">'+icon("music")+'</span>':""}${done(id)?icon('star'):''}</span><h3>${inOne(id)?esc(classBook[id].title):exploreOn(id)?esc(pictureLessons[id].title):easy?p.simpleName:p.name}</h3><div class="tags">${tags(inOne(id)?classBook[id].skills:exploreOn(id)?'LSRW':easy?Array.from(new Set(p.easy.map(task=>easySkills(task,p)).join(""))).join(""):p.skills)}</div><span class="mapCount">${icon('sound')} ${inOne(id)?'Class '+classCount(id)+'/5 · Explore '+exploreCount(id)+'/6':pictureLessons[id].items.length+' words &amp; phrases · Explore '+exploreCount(id)+'/6'}</span>${pageRow(p)}</a>`}).join('')}</div></div>`
 }
@@ -355,7 +355,7 @@ function soundBank(){
  const numbers=current.id==='3',items=numbers?'one two three four five six seven eight nine ten'.split(' '):[...('abcdefghijklmnopqrstuvwxyz')];
  dialog(numbers?'Count to ten':'A to Z',`<div class="soundbank"><p>Tap a card and say it back.</p><div class="soundgrid ${numbers?'numgrid':''}">${items.map((word,i)=>`<button class="tile" data-do="phon" data-key="${word}">${numbers?`<b>${i+1}</b><span>${word}</span>`:`<b>${word.toUpperCase()} ${word}</b>`}</button>`).join('')}</div></div>`,'wordbank')
 }
-function openBook(full=classOn&&current?.id==='1',zoom=false){
+function openBook(full=classOn&&[1,10,11,20,21].includes(+current?.id),zoom=false){
  const id=current.id;
  dialog(`${icon('book')} ${pgLabel(id)}`,`<div class="readerTools">${side(id)!=='single'?`<button class="lite" data-do="spread" data-i="${full?0:1}">${icon('book')}${full?'One page':'Both pages'}</button>`:''}<button class="lite" data-do="zoom" data-i="${full?1:0}" data-zoom="${zoom?0:1}">${icon('zoom')}${zoom?'Fit page':'Zoom in'}</button></div>
  <div class="reader ${zoom?'zoomed':''}">${bookImg(id,full)}</div>`,'bookmodal')
@@ -649,6 +649,9 @@ function help(){
  <h3>Unit 1 · Hello, Friends!</h3>
  <p>Choose <b>Class</b> on pages 1–9. Each page has five activities. Model the language, practise together, play a game, trace and talk. Select <b>Teacher guide</b> beside <b>Print</b> for the lesson plan and answer key. Print one worksheet or all nine.</p>
  <div class="row">${guidePDF()}${demoMode?'':'<a class="lite" href="?demo=1#page/1/class" target="_blank" rel="noopener">Class demo</a>'}</div>
+ <h3>Unit 2 · My Happy Classroom</h3>
+ <p>Use <b>Class</b> on pages 10–21. Explore the classroom, act out Ming’s story, follow instructions and build sentences. Rehearse the board questions on page 20, then play in two teams on page 21. Choose <b>Print</b> for one worksheet or all twelve. The teacher guide includes the answers.</p>
+ <div class="row">${guidePDF(10)}${demoMode?'':'<a class="lite" href="?demo=1#page/10/class" target="_blank" rel="noopener">Class demo</a>'}</div>
  <h3>Teaching with the textbook</h3>
  <p>Choose <b>My Units</b> or enter the printed page number in <b>Go to page</b>. The opening picture belongs to the unit that starts on the right. Look in <b>Book extras</b> for the opening pages and page 112.</p>
  <p>The skills for each activity appear at the top. Tap <b>Book</b> to open the textbook and <b>Both pages</b> to view a full spread. Select <b>BM</b> to show or hide Malay support for pupils. Use <b>Class demo</b> to practise in a separate tab without changing pupils’ progress.</p>

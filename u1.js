@@ -16,23 +16,26 @@ const sayTile=(s,label=esc(s),cls='cLine')=>cButton('say',label+icon('sound'),0,
 const cm=(t,cl='')=>'<p lang="ms" class="translation '+cl+'">'+esc(t)+'</p>';
 const cPick=(b,s)=>b.classList.toggle('isPicked',s);
 function cPhoto([n,x,y,w,h],alt,inside='',cl=''){
- return `<div class="cPhoto ${cl}" style="aspect-ratio:${w}/${h}"><img draggable="false" src="pages/${n}.jpg" alt="${esc(alt)}" style="width:${120000/w}%;left:${-100*x/w}%;top:${-100*y/h}%">${inside}</div>`
+ return `<div class="cPhoto ${cl}" style="aspect-ratio:${w}/${h};--shape:${w}/${h}"><img draggable="false" src="pages/${n}.jpg" alt="${esc(alt)}" style="width:${120000/w}%;left:${-100*x/w}%;top:${-100*y/h}%">${inside}</div>`
 }
 const cFace=n=>cPhoto(u1People[n],'','', 'cFace');
 const cTitle=([h,t])=>'<h2>'+esc(h)+'</h2>'+cm(t);
 const cHelp=()=>cButton('help',icon('book')+'Teacher guide',0,'lite teachButton','aria-label="Teacher guide"');
-const guidePDF=(n=1,label='Unit 1 guide (PDF)')=>'<a class="lite guidePDF" href="handouts/Teacher_Guide_Unit_1.pdf#page='+n+'" target="_blank" rel="noopener">'+icon('book')+label+'</a>';
-const classPrintMenu=()=>cButton('paper',icon('printer')+'Print',0,'lite print','aria-label="Print Unit 1"');
+const guidePDF=(n=1,label)=>{
+ const u=pages[n].unit;
+ return '<a class="lite guidePDF" href="handouts/Teacher_Guide_Unit_'+u.id+'.pdf#page='+(n-u.first+1)+'" target="_blank" rel="noopener">'+icon('book')+(label||'Unit '+u.id+' guide (PDF)')+'</a>'
+};
+const classPrintMenu=()=>cButton('paper',icon('printer')+'Print',0,'lite print','aria-label="Print Unit '+current.unit.id+'"');
 const classLink=id=>'#page/'+id+'/class';
 const cGo=(n,t,cl='lite')=>'<a class="'+cl+'" href="'+classLink(n)+'">'+t+'</a>';
 const cZone=()=>$('#classZone');
 const cColours=(w)=>'<i class="uColour" style="--colour:'+shades[w]+'"></i>';
-function classBanner(){
- const resume=units[0].pages.find(id=>classMask(id)!==31)||'1';
- return `<div class="classBanner"><div><h2>Class · Hello, Friends!</h2><p>Choose a page for five activities based on the textbook.</p></div>
+function classBanner(u){
+ const resume=u.pages.find(id=>classMask(id)!==31)||u.first;
+ return `<div class="classBanner"><div><h2>Class · ${esc(u.name)}</h2><p>Choose a page for five activities based on the textbook.</p></div>
  <div class="row">${cGo(resume,icon('play')+' Class · Page '+resume,'bigbtn blue')}
- ${!demoMode?'<a class="lite" href="?demo=1#page/1/class" target="_blank" rel="noopener">Class demo</a>':''}
- ${guidePDF(1,'Teacher guide (PDF)')}${cButton('printAll',icon('printer')+'Print 1–9',0,'lite print')}</div></div>`
+ ${!demoMode?'<a class="lite" href="?demo=1#page/'+u.first+'/class" target="_blank" rel="noopener">Class demo</a>':''}
+ ${guidePDF(u.first,'Teacher guide (PDF)')}${cButton('printAll',icon('printer')+'Print '+u.first+'–'+u.last,u.id,'lite print')}</div></div>`
 }
 let classSeq=0;
 function stopClassSequence(){
@@ -53,21 +56,21 @@ function classMeter(){
  $('#classTotal').textContent=classCount(current.id)+' / 5';updateMeters()
 }
 function renderClass(){
- const id=current.id,b=cb(),skillsByStep=[b.skills,cp()===9?'PLR':'LR',cp()===8?'WS':cp()===9?'PR':'LS','W','LS'];
+ const id=current.id,u=current.unit,b=cb(),skillsByStep=b.stepSkills||[b.skills,cp()===9?'PLR':'LR',cp()===8?'WS':cp()===9?'PR':'LS','W','LS'];
  choices={index:0,seen:new Set(),hits:new Set(),errors:0,round:0,group:0,selected:0,advancing:false};
  const c=choices;
  let sideTools=cHelp()+classPrintMenu()+'<button data-do="bm" class="lite bm '+(shownBM?'selected':'')+'" aria-label="Panduan Bahasa Melayu" aria-pressed="'+shownBM+'">BM</button><button data-do="book" class="lite">'+icon('book')+'Book</button>';
- app.innerHTML=`<div class="wrap lesson pdpLesson classRoom ${shownBM?'':'noBM'}" style="--unit:#087ccc">
- <div class="pdpTop"><a class="unitBack" href="#unit/1">${icon('grid')}Unit 1</a><span class="pageid">Page ${id}</span><h1>${esc(b.title)}</h1><div class="tags">${tags(skillsByStep[step])}</div></div>
+ app.innerHTML=`<div class="wrap lesson pdpLesson classRoom unit${u.id} ${shownBM?'':'noBM'}" style="--unit:${u.colour}">
+ <div class="pdpTop"><a class="unitBack" href="#unit/${u.id}">${icon('grid')}Unit ${u.id}</a><span class="pageid">Page ${id}</span><h1>${esc(b.title)}</h1><div class="tags">${tags(skillsByStep[step])}</div></div>
  <div class="pdpTools">${resourceRow(id).replace(sheetLink(id),'')}<div class="pdpSwitch">${sideTools}</div></div>
  <div class="cSteps" role="group" aria-label="Class activities">${b.names.map((s,j)=>cButton('step','<b></b><span>'+esc(s)+'</span>',j,'cStep','aria-pressed="'+(j===step)+'"')).join('')}</div>
  <div class="steptrack"><span id="classTotal"></span>${bar(classCount(id),5)}${icon('star')}${liveUnit(current.unit)}</div>
  <section class="cBody" id="cBody"><div id="classZone"></div><div id="speechNote" role="status"></div><div id="feedback" role="status"></div></section>
- <div class="stepfoot"><div>${cp()>1?cGo(cp()-1,'← Page '+(cp()-1),'textbtn'):'<a class="textbtn" href="#unit/1">← All pages</a>'}</div>
+ <div class="stepfoot"><div>${cp()>u.first?cGo(cp()-1,'← Page '+(cp()-1),'textbtn'):'<a class="textbtn" href="#unit/'+u.id+'">← All pages</a>'}</div>
  ${cButton('redo',icon('undo')+'Restart',0,'textbtn')}
- ${cp()<9?cGo(cp()+1,'Page '+(cp()+1)+' →','textbtn'):'<a class="textbtn" href="#unit/1">Unit 1 →</a>'}</div></div>`;
+ ${cp()<u.last?cGo(cp()+1,'Page '+(cp()+1)+' →','textbtn'):'<a class="textbtn" href="#unit/'+u.id+'">Unit '+u.id+' →</a>'}</div></div>`;
  classMeter();
- if(step===0)cLearn();
+ if(step===0){if(b.gallery)u2Gallery();else cLearn()}
  if(step===1)cPractice();
  if(step===2)cPlay();
  if(step===3){c.words=cb().trace;cDraw(c.words[0])}
@@ -87,7 +90,8 @@ function classWin(){
  if(step===4)$$('[data-class=swap]').forEach(e=>e.disabled=true);
  active=false;rememberStep(true);classMeter();
  const b=cb(),mask=classMask(current.id),next=classNext(step,mask);
- let last=cp()===9?'<a href="#unit/1" class="bigbtn blue">Unit 1 →</a>':cGo(cp()+1,'Page '+(cp()+1)+' →','bigbtn green');
+ const u=current.unit;
+ let last=cp()===u.last?'<a href="#unit/'+u.id+'" class="bigbtn blue">Unit '+u.id+' →</a>':cGo(cp()+1,'Page '+(cp()+1)+' →','bigbtn green');
  const f=$('#feedback');f.className='cWin';
  f.innerHTML=mask===31?`<div><b>${icon('star')} Page ${current.id} complete!</b><p>${esc(b.can)}</p></div>${last}`:`<b>${icon('check')} Well done!</b>${cButton('next','Next · '+esc(b.names[next])+' →',next,'bigbtn green')}`;
  if(f.getBoundingClientRect().bottom>innerHeight-4)f.scrollIntoView({block:'nearest',behavior:'smooth'})
@@ -128,7 +132,7 @@ function cLearn(){
    if(e.target.closest('button'))return;
    const r=panel.getBoundingClientRect(),tx=(e.clientX-r.x)*w/r.width+x,ty=(e.clientY-r.y)*h/r.height+y;
    const people={1:[[274,300],[748,491],[956,498],[854,594]],2:[[93,227],[194,253],[296,253],[394,249],[495,252]],4:[[145,282],[235,282]],5:[[833,200],[975,199],[801,298],[1019,293]]};
-   const coords=people[n]||lines.map(row=>row.slice(2,4));
+   const coords=b.points||people[n]||lines.map(row=>row.slice(2,4));
    const [dist,k]=coords.map(([a,b],j)=>[Math.hypot(tx-a,(ty-b)*.63),j]).sort((u,v)=>u[0]-v[0])[0];
    if(dist<(n===1?150:n===3?75:94))$$('button',panel)[k].click()
   })
@@ -152,7 +156,8 @@ function cModel(i,play=true,rate=1,auto=false){
   if(k===i&&play&&!auto)e.classList.add('cSeen')
  });
  $$('.cChecklist span').forEach((e,k)=>e.classList.toggle('cSeen',c.seen.has(k)));
- const big=n===9?'<em>'+esc(s[0])+'</em>'+esc(s.slice(1)):esc(s);
+ if(b.gallery)u2Focus(i);
+ const big=b.gallery?u2Mark(b.gallery[i]):n===9?'<em>'+esc(s[0])+'</em>'+esc(s.slice(1)):esc(s);
  $('#cRead').innerHTML=`<div><strong>${big}</strong>${m?cm(m):''}</div>${cButton('repeat',icon('slow')+'Slow',i,'cSlow')}`;
  cUpdateMeter(c.seen.size,b.groups?b.groups.length:c.list.length)
 }
@@ -175,6 +180,7 @@ const cpSafe=c=>c.list.length===10?3:0;
 const cOptions=(q,opts,view=w=>esc(w))=>'<div class="cChoices">'+opts.map((w,i)=>cButton('answer',view(w),i,'cAns')).join('')+'</div>';
 const cNr=(i,k)=>'<div class="cRound">'+(i+1)+' / '+k+'</div>';
 function cPractice(){
+ if(current.unit.id===2)return u2Question();
  const b=cb(),c=choices,n=cp(),q=b.sets[c.round],[prompt,right,other,hint,who]=q;
  c.opts=shuffle([right,other]);c.key=right;c.question=n===8?['I’m Jon.','I’m seven.','I like yellow.'][c.round]:prompt;c.hint=hint;
  const soundOnly=[2,3,4,6,9].includes(n);
@@ -221,7 +227,11 @@ function cChoose(i,el){
   if(n===5)voice='I spy something '+c.key+'.';
   if(n===9)voice=c.question
  }
- speak(voice,1,el);cRoundDone(voice)
+ if(n>=10)voice=c.model;
+ speak(voice,1,el);cRoundDone(voice);
+ if(n===10&&step===2)$$('.u2Spot').forEach(e=>e.disabled=true);
+ const after=n>=10&&step===1&&cb().sets[c.round].after;
+ if(after)$('#cDecision span').insertAdjacentHTML('afterend',sayTile(after,esc(after),'lite'))
 }
 function cRoundDone(reply){
  const c=choices,n=cp();
@@ -235,6 +245,7 @@ function cRoundDone(reply){
 }
 
 function cPlay(){
+ if(current.unit.id===2)return u2Game();
  const n=cp(),b=cb(),c=choices;
  const header=cTitle(b.play);
  if(n===1){
@@ -383,6 +394,12 @@ function cTalk(){
   visual=cBadge(card);lines=['Hello, friends!','I’m '+card.name+'.','I’m '+oneNums[card.age-1]+'.','I like '+card.colour+'.'];role=['1','2','3','4']
  }
  if(n===9){const [q,a]=u1Read[c.group];visual=cPhoto(u1Scenes[a],'Picture '+(c.group+1),'','cScene');lines=[q,a];select=cTalkPick(['Jon','Ana','Rani','Ming'])}
+ if(b.roles){
+  const row=b.roles[c.group];
+  select=b.roles.length>1?cTalkPick(b.roles.map(r=>r[0])):'';
+  visual=cPhoto(row[1],row[0],'','cMini');
+  lines=row[2];role=row[3]||role
+ }
  c.lines=lines;
  cZone().innerHTML=`<div class="cQuiz">${cTitle(b.talk)}${select}<div class="cConvo ${visual?'cSplit':''}">${visual?'<div>'+visual+'</div>':''}
  <div class="cLines">${lines.map((s,i)=>n===8&&i===1&&!oneNames.includes(session.myCard?.name||'Jon')?'<div class="cLine"><b>2</b>'+esc(s)+'</div>':sayTile(s,'<b>'+role[i]+'</b><span>'+esc(s)+'</span>')).join('')}</div></div>
@@ -416,18 +433,18 @@ function cGuide(){
 function cPaperDialog(){
  dialog('Print worksheets · Page '+current.id,`<div class="helptext cNotes" lang="en"><h3>Class worksheets</h3>
  <p>Each page has four tasks. Choose A4 paper in portrait orientation and turn off browser headers and footers. To save a copy, choose <b>Save as PDF</b>.</p>
- <div class="row">${cButton('printOne',icon('printer')+'Print page '+current.id,0,'bigbtn blue')}${cButton('printAll','Print pages 1–9',0,'lite print')}</div>
+ <div class="row">${cButton('printOne',icon('printer')+'Print page '+current.id,0,'bigbtn blue')}${cButton('printAll','Print pages '+current.unit.first+'–'+current.unit.last,current.unit.id,'lite print')}</div>
  <p>Open the teacher guide for the answer key. The original two-sided handout is also available.</p><div class="row">${cHelp()}${sheetLink(current.id,'Original PDF · Page '+current.id)}</div></div>`,'guidebox')
 }
-async function u1PrintNow(all){
+async function u1PrintNow(all,unitId=current?.unit.id||1){
  if($('#u1Print'))return;
  stopVoice();if(modal.open)modal.close();
- const ids=all?units[0].pages:[current.id],el=document.createElement('div'),original=document.title;
- el.id='u1Print';el.innerHTML=ids.map(id=>u1Sheet(id)).join('');document.body.append(el);
- const tidy=()=>{el.remove();if(document.title.startsWith('Unit_1_'))document.title=original;window.removeEventListener('afterprint',tidy)};
+ const ids=all?units[unitId-1].pages:[current.id],el=document.createElement('div'),original=document.title;
+ el.id='u1Print';el.innerHTML=ids.map(id=>unitId===2?u2Sheet(id):u1Sheet(id)).join('');document.body.append(el);
+ const tidy=()=>{el.remove();if(document.title.startsWith('Unit_'+unitId+'_'))document.title=original;window.removeEventListener('afterprint',tidy)};
  try{
   await Promise.all($$('img',el).map(e=>e.decode()));await document.fonts.ready;
-  document.title='Unit_1_'+(all?'Hello_Friends':'Page_'+ids[0]);window.addEventListener('afterprint',tidy);
+  document.title='Unit_'+unitId+'_'+(all?(unitId===2?'My_Happy_Classroom':'Hello_Friends'):'Page_'+ids[0]);window.addEventListener('afterprint',tidy);
   window.print()
  }catch(e){tidy();toast('Semak sambungan dan cuba cetak semula.')}
 }
@@ -439,12 +456,13 @@ document.addEventListener('click',e=>{
   return
  }
  const k=b.dataset.class,i=+b.dataset.n,c=choices;
- if(k==='printAll'){u1PrintNow(true);return}
+ if(k==='printAll'){u1PrintNow(true,i);return}
  if(!classOn||!current)return;
  if(k==='playAll'){cRunAll(b);return}
  if($('[data-class="playAll"][aria-pressed="true"]'))stopVoice();
  stopClassSequence();
  switch(k){
+ case 'u2':u2Act(b,i);break;
  case 'step':case 'next':cStage(i);break;
  case 'redo':exercise();$('.cSteps').scrollIntoView({block:'start'});break;
  case 'paper':cPaperDialog();break;
@@ -470,7 +488,7 @@ document.addEventListener('click',e=>{
   stopVoice();c.round++;c.errors=0;c.hits.clear();c.advancing=false;resetMessage();
   if(step===1)cPractice();else cPlay();
   if(cZone().getBoundingClientRect().top<56)cZone().scrollIntoView({block:'start'});
-  if((step===1&&[2,3,4,6,9].includes(cp()))||(step===2&&[3,5,9].includes(cp())))speak(c.question,1,$('[data-class=listen]'));
+  if((cp()>=10&&c.autoListen)||(step===1&&[2,3,4,6,9].includes(cp()))||(step===2&&[3,5,9].includes(cp())))speak(c.question,1,$('[data-class=listen]'));
   break;
  case 'clap':
   if(i>c.seen.size){cError('Tekan baris '+(c.seen.size+1)+' dahulu.');break}

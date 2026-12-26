@@ -9,7 +9,7 @@ Aplikasi latihan Bahasa Inggeris untuk murid Tahun 1, dengan panduan ringkas dal
 ## Untuk murid
 
 1. Pilih **Start learning** atau cari nombor halaman dalam **Go to page**.
-2. Untuk Unit 1, cuba **Class**. Pilih **Explore** untuk latihan bergambar. Gunakan **Easy** untuk latihan ringkas atau **More** untuk aktiviti lanjutan.
+2. Untuk Unit 1 dan 2, cuba **Class**. Pilih **Explore** untuk latihan bergambar. Gunakan **Easy** untuk latihan ringkas atau **More** untuk aktiviti lanjutan.
 3. Selepas selesai satu halaman, semak bintang di **My Stars**. Tekan **Keep learning** untuk menyambung latihan.
 
 ## Unit 1 · Hello, Friends!
@@ -33,6 +33,23 @@ Pilih **Class** pada halaman 1–9 untuk membuka lima aktiviti berpandukan buku 
 - Tekan **Teacher guide** untuk panduan 20 minit, bantuan, pengayaan dan jawapan A–D. Tekan **Print** untuk mencetak satu lembaran baharu atau set lengkap sembilan lembaran. Pilih A4 menegak dan matikan pengepala serta pengaki.
 - Murid boleh memilih contoh surihan. Satu surihan yang lulus melengkapkan langkah tersebut. Guru boleh meminta murid mencuba contoh lain. **I said it!** menandakan murid sudah mencuba. Guru menilai sebutan.
 - Kad nama digunakan dalam sesi halaman 8 sahaja. Gunakan nama rekaan ketika membuat demonstrasi. Butiran kad tiada dalam rekod kemajuan.
+
+## Unit 2 · My Happy Classroom
+
+[Buka Unit 2](https://asnowwe.github.io/my-english-buddy-year-1/#unit/2) · [Demo kelas](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/10/class) · [Teacher’s Guide · Unit 2 (PDF)](handouts/Teacher_Guide_Unit_2.pdf)
+
+Pilih **Class** untuk lima aktiviti pada setiap halaman 10–21. Panduan guru dalam bahasa Inggeris menyediakan rancangan 20 minit, cadangan bantuan dan pengayaan, jawapan buku teks dan skema latihan A–D. Imbas kod QR bagi halaman berkenaan untuk membuka demo tanpa menyimpan kemajuan murid. Tekan **Print** untuk mencetak satu halaman atau kesemua 12 lembaran A4.
+
+| Halaman | Aktiviti |
+| --- | --- |
+| 10–11 | Dengar nama 12 benda di dalam kelas. Padankan gambar dan jawab soalan “What’s this?” |
+| 12–13 | Teka benda di tangan rakan. Cari huruf i, n, m dan d di awal, tengah atau akhir perkataan. |
+| 14–15 | Lakonkan dan [susun cerita Ming](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/14/class/3). Cari empat benda dalam gambar dekat. |
+| 16–17 | Nyanyi mengikut karaoke, lakukan aksi dan susun permintaan yang berakhir dengan “please”. |
+| 18–19 | Bezakan on, in dan under. [Bina empat ayat](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/19/class/3) dan salin pada kertas. |
+| 20–21 | Cuba soalan dan peraturan dahulu. [Main dalam dua pasukan](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/21/class/3). Guru menyemak jawapan lisan. |
+
+Butang **Play all** membolehkan guru memberi contoh. Murid menekan sendiri kad untuk melengkapkan langkah. Jika tiada rakaman, aplikasi menggunakan suara bahasa Inggeris peranti atau memaparkan teks untuk dibaca oleh guru. Satu surihan yang betul mencukupi untuk langkah **Trace**. Pilih perkataan lain untuk berlatih lagi.
 
 ## Latihan bergambar mengikut halaman
 

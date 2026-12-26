@@ -1,0 +1,61 @@
+/* Unit 2 · The game board keeps its original spread coordinates at every width. */
+.ubBoard{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);text-align:center;gap:clamp(16px,2.1vw,30px)}
+.ubBoard .ubMap{background:#fff6e7;box-shadow:0 0 0 2px #f5e6cf,0 5px 0 #faefdd;border-radius:16px}
+.ubScores,.ubScore,.ubTag,.ubModels,.ubActions{display:flex;align-items:center;justify-content:center;gap:10px}
+.ubScores{margin-bottom:14px}
+.ubTeam0{--ink-team:#075eb7;--tint-team:#e8f6ff}
+.ubTeam1{--ink-team:#ad306d;--tint-team:#ffedf4}
+.ubScore{flex:1;border:2px solid #d6e7f5;color:var(--ink-team);border-radius:16px;padding:8px;max-width:260px;text-align:left;font:560 21px/1.15 var(--display)}
+.ubScore.ubNow{border-color:var(--ink-team);background:var(--tint-team)}
+.ubScore small{display:block;font:700 15px/1.25 var(--body)}
+.ubPin,.ubScore b{display:grid;place-items:center;aspect-ratio:1;min-width:32px;background:var(--ink-team);border:2px solid #fff;border-radius:50%;font:640 19px/1 var(--display);color:#fff}
+.ubPin{position:absolute;width:6.5%;min-width:20px;max-width:46px;font-size:clamp(13px,1.75vw,24px);box-shadow:0 2px 5px #09234185,0 0 0 1px var(--ink-team);transform:translate(var(--offset),-50%);transition:top .32s ease,left .32s ease,transform .32s ease}
+.ubPanel{padding:clamp(13px,1.5vw,22px);background:#f0f8ff;border-radius:21px;overflow-wrap:anywhere}
+.ubPanel h2{font-size:clamp(25px,2.35vw,34px);line-height:1.13;margin:9px auto}
+.ubPanel p{margin:8px 0}
+.ubPanel .translation{margin:7px 0 13px}
+.ubPanel .ubTag{width:max-content;max-width:100%;margin:0 auto 10px;background:#d5edff;color:#0e589d;padding:6px 15px;border-radius:24px;font:550 clamp(18px,1.8vw,23px) var(--display)}
+.ubDie{display:grid;flex:none;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);width:32px;aspect-ratio:1;gap:3px;padding:5px;background:white;border-radius:24%;box-shadow:0 2px 1px #062e6440;transform:rotate(-8deg)}
+.ubPip{border-radius:50%;background:#094582}
+.ubBoard .ubRoll{background:#0871c6;--dark:#074d99;gap:14px;padding:12px 21px}
+.ubRoll .ubDie{width:39px;padding:6px}
+.ubActions,.ubModels{flex-wrap:wrap;gap:9px;margin:12px auto 6px}
+.ubPanel details,.ubTeacher{flex-basis:100%}
+.ubPanel details{padding:5px}
+.ubPanel summary{cursor:pointer;color:#075eac}
+.ubPanel .ubTeacher{font-size:15px;margin:6px 0 0}
+.ubPanel .ubAnswer,.ubPanel .ubYes{font:540 clamp(19px,1.5vw,23px) var(--display);min-height:47px}
+.ubPanel .ubAnswer{min-width:91px}
+.ubPanel .ubYes{color:#046344;background:#dcfff0;border-color:#7ddbb7;box-shadow:0 2px #a8edcd}
+.ubPanel .ubMove,.ubPanel .ubSkip{margin:0 auto 9px;padding:5px 10px;color:#70450d;background:#ffe9b6;border-radius:12px;font-size:16px}
+.ubPanel .ubTrophy,.ubPanel .ubItem{width:130px;max-width:100%;margin:12px auto;box-shadow:0 2px 7px #09356922;border-radius:7px}
+.ubPanel .ubItem3{width:176px}
+.ubPanel .ubItem7{width:117px}
+.ubPanel .ubTrophy{border-radius:50%}
+.ubPanel .ubModels{margin:10px auto 16px}
+.ubPanel .ubModels button{min-width:52px;min-height:44px;padding:6px 11px}
+@media(max-width:860px){
+ .ubBoard{grid-template-columns:minmax(0,1fr);gap:19px}
+ .ubBoard .ubPin{font-size:clamp(13px,3.5vw,24px)}
+ .ubScores{margin-bottom:9px}
+ .ubPanel h2{font-size:26px}
+ .ubPanel .ubTag{font-size:19px}
+}
+@media(max-width:480px){
+ .ubScores,.ubScore{gap:6px}
+ .ubScore{font-size:17px;padding:6px 3px;border-radius:11px}
+ .ubScore small{font-size:13px}
+ .ubScore b{font-size:15px;min-width:25px}
+ .ubPanel .ubMove,.ubPanel .ubSkip{font-size:14px}
+ .ubPanel h2{font-size:23px}
+ .ubPanel .ubItem{width:100px}
+ .ubPanel .ubItem3{width:140px}
+ .ubBoard .ubMap{border-radius:9px}
+}
+@media(prefers-reduced-motion:reduce){.ubPin{transition:none}}
+@media(prefers-reduced-motion:no-preference){
+ .ubTag .ubDie{animation:ubToss .34s ease-out}
+ .ubTrophy{animation:ubLift .45s ease-out}
+ @keyframes ubToss{0%{transform:rotate(-170deg) scale(.55)}65%{transform:rotate(8deg) scale(1.15)}100%{transform:rotate(-8deg)}}
+ @keyframes ubLift{0%{transform:translateY(12px) scale(.7)}65%{transform:translateY(-6px) scale(1.06)}100%{transform:none}}
+}

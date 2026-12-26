@@ -1,0 +1,65 @@
+/* Unit 2 uses the existing Class controls so pupils can carry on at the same level. */
+.unit2 .cStep[aria-pressed=true]{background:#05745e;border-color:#05745e;color:#fff;box-shadow:0 4px #045c50}
+.unit2 .cStep[aria-pressed=true] b{background:white;color:#075d52}
+.unit2 .cArt:has(.cHero) .cHero{max-width:440px}
+.unit2 .cModel,.unit2 .cLine{gap:9px}
+.unit2 .cModel span{min-width:0}
+.unit2 .cQuiz .cLine{width:100%}
+.u2Gallery .cModel em{color:#be2545;font-style:normal}
+.u2Gallery .u2Letters{grid-template-columns:repeat(2,minmax(0,1fr))}
+.u2Think{padding-top:10px;font-weight:700}
+.u2quiz .cListen{margin:12px auto}
+.u2quiz .cRound{margin-bottom:7px}
+.u2quiz .cAns{min-width:0;min-height:62px;overflow-wrap:normal}
+.u2Long .cAns{font-size:clamp(20px,2vw,27px);width:min(44%,345px)}
+.u2Look .cAns{min-width:0;width:min(46%,220px);padding:10px}
+.u2Short .cAns{min-width:75px}
+.unit2 .u2Cover{position:absolute;border-radius:15px;background:#ecf5f8;box-shadow:0 1px 5px #11355d2e}
+.u2Find .u2Spot{width:clamp(30px,4vw,43px);font-size:21px}
+.u2Find .u2Spot.cCorrect{background:#047f5b}
+.u2Story{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:14px;max-width:980px;margin:15px auto}
+.u2Scene{position:relative;border:2px solid #aad6f5;background:#fffdf8;border-radius:22px;box-shadow:0 4px #cde8f9;padding:6px}
+.u2Scene b{display:block;background:#e1f2ff;color:#0a568f;padding:5px;margin:5px auto 0;border-radius:15px;font:600 20px var(--display)}
+.u2Scene.u2Done{opacity:1;border-color:#10ad7c;box-shadow:0 3px #bbf2db}
+.u2Done b,.u2Sentence span{background:#def9ea;color:#075645}
+.u2Scene .cPhoto{box-shadow:none}
+#u2Retell{max-width:520px;margin:auto;display:grid;gap:6px}
+#u2Retell .cLine{font-size:20px;padding:7px 10px}
+.u2Sentence{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px;min-height:65px;margin:12px auto 0;padding:10px;background:#f1f8ff;border-radius:18px;max-width:760px}
+.u2Sentence span,.u2Sentence i{padding:5px 7px;font:550 clamp(19px,2.1vw,28px) var(--display);border-radius:10px}
+.u2Sentence i{min-width:15%;height:32px;border-bottom:3px dashed #499cc9;border-radius:0}
+.u2Tiles .cAns{font-size:clamp(19px,2.2vw,26px);min-width:0;max-width:100%;min-height:49px;padding:10px 15px}
+.u2Tiles .cAns.cCorrect{opacity:.6}
+.unit2 .u2Hint{outline:4px solid #ffc031;outline-offset:2px}
+@media(max-width:790px){
+ .u2Story{grid-template-columns:repeat(2,minmax(0,1fr));max-width:500px;gap:12px}
+ .unit2 .cArt:has(.cHero) .cHero{max-width:354px}
+ .u2Find .cQuiz{grid-row:1}
+ .unit2 .cSplit{gap:14px}
+ .unit2 .cArt:has(.cHero){max-width:100%}
+}
+@media(max-width:520px){
+ .u2Look .cAns{max-width:47%;padding:5px}
+ .u2Long .cAns{width:100%;max-width:100%;min-height:51px}
+ .u2Short .cAns{padding:10px 12px;min-width:50px}
+ .u2Letters .cModel{padding:6px 5px;gap:4px;font-size:17px}
+ .u2Letters .cModel b{width:20px;height:20px;font-size:14px}
+ .u2Letters .cModel .icon{width:14px}
+ .unit2 .cModel{min-height:44px}
+ .u2Tiles .cAns{font-size:18px;padding:7px 10px}
+ .u2Scene{padding:3px}
+ .u2Scene b{font-size:16px}
+ .unit2 .cStep{hyphens:auto}
+}
+/* Limit the width from the original ratio. Never trim off the base of an image. */
+.unit2 :is(.u2Feature,.u2Clue,.u2Option,.cMini){max-height:none;width:min(100%,calc(var(--height) * var(--shape)),var(--size));flex-shrink:1}
+.u2Feature{--height:310px;--size:390px}
+.u2Clue{--height:206px;--size:260px}
+.u2Wide{--height:265px;--size:420px}
+.u2Option{border-radius:12px;--height:150px;--size:180px}
+.unit2 .cMini{--height:285px;--size:305px}
+@media(max-width:790px){.u2Feature,.unit2 .cMini{--height:220px;--size:310px}}
+@media(max-width:520px){.u2Feature,.unit2 .cMini{--height:176px}.u2Clue{--height:180px}.u2Option{--height:110px}}
+.u2ActChoices .cAns{flex-direction:column;gap:6px;font-size:clamp(18px,2.1vw,26px);width:min(46%,298px);overflow-wrap:anywhere}
+.u2Mime{font:normal clamp(21px,2.2vw,32px) sans-serif;white-space:nowrap;letter-spacing:-3px}
+@media(max-width:450px){.u2ActChoices .cAns{width:100%;max-width:none;flex-direction:row}.u2ActChoices .u2Mime{min-width:80px}}

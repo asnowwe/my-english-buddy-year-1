@@ -1,0 +1,29 @@
+@media print{
+ .u2Paper .u2Cards{align-items:end;gap:2mm}
+ .u2Paper .u2Cards>div{text-align:center;flex:1 1 0;min-width:0}
+ .u2Paper .u2Cards .bookCrop{margin:0 auto 1mm}
+ .u2Paper .u2Identify{justify-content:space-evenly}
+ .u2Paper .u2Identify .bookCrop,.u2Paper .u2Match .bookCrop{margin:0}
+ .u2Paper .u2Identify .paperRow,.u2Paper .u2Action .paperRow{justify-content:start;gap:3mm;margin:1mm 0}
+ .u2Paper .u2Match{height:14.5mm}
+ .u2Paper .u2Ask{font-size:13pt}
+ .u2Paper .u2Ask b{font-size:10pt}
+ .u2Paper .u2Choices{justify-content:center;gap:5mm}
+ .u2Paper .u2Sound,.u2Paper .u2Where{display:grid;place-items:center;height:27mm}
+ .u2Paper .u2Hear{border:1pt solid #777;padding:4mm 0;border-radius:3mm}
+ .u2Paper .u2Clap strong{display:inline-block;width:35mm;height:26mm;line-height:24mm;font-size:35pt;border:.9pt solid #444;border-radius:4mm}
+ .u2Paper .u2List{display:grid;gap:2mm;font-size:15pt}
+ .u2Paper .u2Frames .bookCrop{border-radius:3mm}
+ .u2Paper .u2WordNum{margin-top:1mm}
+ .u2Paper .u2Details>div>b{font-size:11pt;display:block}
+ .u2Paper .u2Action{justify-content:space-evenly}
+ .u2Paper .u2Please,.u2Paper .u2Place,.u2Paper .u2Short{font-size:13pt}
+ .u2Paper .u2Please .numberBox{height:10mm;width:10mm}
+ .u2Paper .u2Sentences{font-size:14pt;line-height:1.2;padding-left:10mm}
+ .u2Paper[data-page="19"] .handLine{height:7.5mm}
+ .u2Paper[data-page="19"] .u1Body{gap:1mm}
+ .u2Paper[data-page="21"] .u2List{width:110mm}
+ .u2Paper[data-page="21"] section:nth-child(2) .u2List{width:100%}
+ .u2Paper[data-page="21"] section:first-child .bookCrop{filter:none}
+ .u2Paper[data-page="19"] .pupilData .handLine{height:5mm}
+}
