@@ -3,7 +3,7 @@ let easyMode=true,exploring=true;
 const songFor=id=>tracks[({23:22,67:66,89:88})[id]||id];
 const songPages=n=>[22,66,88].includes(+n)?'Pages '+n+'–'+(+n+1):'Page '+n;
 const allPdf='handouts/My_English_Buddy_Year_1.pdf?v=4';
-const sheetLink=(id,title='Print Handout (PDF)')=>`<a class="lite print" href="${id?'handouts/'+id+'.pdf?v=4':allPdf}" target="_blank" rel="noopener" title="Buka dua muka latihan A4 untuk dicetak">${icon('printer')}${title}</a>`;
+const sheetLink=(id,title='Print Handout (PDF)')=>`<a class="lite print" href="${id?'handouts/'+id+'.pdf?v=4':allPdf}" target="_blank" rel="noopener" title="Open the printable A4 handout">${icon('printer')}${title}</a>`;
 function selection(page){
  if(classOn){page.tasks=page.class;return classBook[page.id].title}
  if(exploring){page.tasks=page.explore;return pictureLessons[page.id].title}
@@ -76,10 +76,10 @@ function openStudio(n,justAudio=false,practice=false){
  ${!justAudio&&!unit?`<button id="singRecord" class="lite record" data-do="singRecord">${icon('mic')}Record along</button>
  <button id="singPlay" class="lite" data-do="singPlay" hidden>${icon('play')}My take</button>
  <a class="lite" id="singSave" hidden>${icon('download')}Save voice</a>
- <button class="lite" data-do="openVoice" title="Buka rakaman daripada Save voice">Buka rakaman</button><input id="openTake" type="file" accept="audio/*,.webm,.m4a,.oga" hidden>`:''}
+ <button class="lite" data-do="openVoice" title="Open a recording made with Save voice">Open recording</button><input id="openTake" type="file" accept="audio/*,.webm,.m4a,.oga" hidden>`:''}
  <a href="${classOn&&current?location.hash:'#page/'+backTo+(current&&location.hash.endsWith('/explore')?'/explore':'')}" class="lite">${icon('book')}Page ${backTo}</a>
  </div>
- ${justAudio||unit?'':`<p id="takeMsg" lang="ms" aria-live="polite">Rakam dengan fon kepala. Tekan Save voice sebelum keluar. Buka rakaman membolehkan suara itu digunakan semula di sini.</p>`}
+ ${justAudio||unit?'':`<p id="takeMsg" lang="ms" aria-live="polite">Rakam dengan fon kepala. Tekan Save voice sebelum keluar. Tekan Open recording untuk menggunakan semula rakaman di sini.</p>`}
  </div>`,'filmDialog')
  modal.scrollTop=0;
  const v=$('#track'),voice=new Audio(),st=studio={main:v,voice,s,justAudio,unit,loopIndex:null,take:null,duet:false,speed:1,counting:false};

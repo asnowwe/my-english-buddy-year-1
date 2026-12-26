@@ -56,8 +56,8 @@ const tags=(s)=>[...s].map(k=>`<span class="skill sk-${k}">${icon(skillIcons[k])
 const demoMode=new URLSearchParams(location.search).get('demo')==='1';
 let saved=emptyProgress(),device=!demoMode;
 if(demoMode){
- const note=document.createElement('div');note.className='demoBar';note.lang='ms';
- note.innerHTML='Demo kelas · Kemajuan tidak disimpan. <a href="./">Keluar dari demo</a>';
+ const note=document.createElement('div');note.className='demoBar';note.lang='en';
+ note.innerHTML='Class demo · Progress is not saved. <a href="./">Exit demo</a>';
  document.body.prepend(note)
 }
 function emptyProgress(){return {done:[],last:null,steps:{}}}
@@ -348,6 +348,7 @@ function dialog(title,body,bc=''){
  interruptMic();
  modal.className=bc;modal.innerHTML=`<div class="dialogbar"><h2 id="dialogTitle">${title}</h2><button class="round" aria-label="Close" data-do="close">${icon('close')}</button></div>${body}`;
  if(!modal.open)modal.showModal();
+ if(bc==='guidebox')modal.scrollTop=0;
 }
 const hasBank=id=>['3','6','7'].includes(id);
 function soundBank(){
@@ -644,28 +645,42 @@ function selectFood(b,i){
  $('#confirm').disabled=f.length<2;
 }
 function help(){
- dialog('Panduan Cikgu',`<div class="helptext" lang="ms">
+ dialog('Teacher guide',`<div class="helptext cNotes appGuide" lang="en">
  <h3>Unit 1 · Hello, Friends!</h3>
- <p>Dalam Unit 1, pilih <b>Class</b> untuk lima aktiviti mengikut halaman buku. Tunjukkan contoh, buat latihan bersama, main, surih dan bercakap. Buka <b>PdP</b> untuk panduan dan skema. <b>Print</b> mencetak satu atau kesemua sembilan lembaran. Tekan <b>Demo kelas</b> untuk menggunakan projektor tanpa menukar rekod murid.</p>
- <h3>Explore · Latihan bergambar</h3>
- <p>Buka halaman dan pilih <b>Explore</b>. Dalam <b>Words</b>, tekan tanda bernombor untuk mendengar sebutan. Pilih <b>Hide dots</b> untuk melihat gambar tanpa nombor. Pilih <b>Find</b> untuk mencari, <b>Match</b> untuk memadankan maksud, <b>Quiz</b> untuk tiga soalan, <b>Trace</b> untuk menyurih dan <b>Talk</b> untuk dialog. Butang <b>PdP</b> memaparkan panduan dan menyediakan latihan tambahan yang boleh dicetak. Pilih <b>Demo kelas</b> untuk mencuba aktiviti dalam tab baharu tanpa mengubah bintang murid.</p>
- <p>Enam aktiviti boleh dibuat mengikut urutan pilihan guru. Tanda hijau menunjukkan aktiviti lengkap. Setiap aktiviti dikira sekali. Lengkapkan keenam-enamnya untuk satu bintang, atau lengkapkan Easy atau More. Bintang lama kekal. Sebutan bagi perkataan yang tiada klip dan bacaan soalan menggunakan suara bahasa Inggeris peranti jika tersedia.</p>
- <h3>Latihan asas</h3>
- <p>Untuk sesi ringkas, pilih <b>Easy</b>. Dengar dan ikut sebut, pilih antara dua jawapan, kemudian cuba satu aktiviti pendek. <b>More</b> membuka latihan tambahan pada halaman yang sama. Setiap halaman memberi satu bintang.</p>
- <h3>Cetak lembaran A4</h3><p>Tekan <b>Print Handout (PDF)</b> untuk dua muka latihan bagi halaman semasa. Cetak depan belakang pada satu helai A4, selak pada sisi panjang. Mulakan dengan muka A. Baca contoh sebutan dan nyatakan warna jika dicetak hitam putih. Di muka B, murid menyurih perkataan dan ayat sebelum menyalin sendiri. Set lengkap bermula dengan halaman 1. Bahan bonus terletak di hujung.</p>
- <div class="row">${sheetLink(null,'Semua handout (PDF)')}<a href="#songs" class="lite film">${icon('music')}Semua video</a></div>
- <h3>Lagu dan sebutan</h3><p>Dalam <b>Songs</b>, 13 video <b>Listen &amp; repeat</b> menyediakan latihan kosa kata berirama. Dengar semasa tanda fon kepala muncul dan ikut sebut semasa tanda mikrofon muncul. Pilih satu perkataan dan tekan <b>Loop</b> untuk mengulang contoh tersebut. Tekan <b>Slow</b> untuk memperlahankan rentak.</p>
- <p><b>Karaoke</b> membuka lirik buku dengan muzik dan empat contoh sebutan pada permulaan. Dalam <b>Sea Sounds Fun</b> (halaman 104), suara turut menyebut setiap baris lirik. Tekan <b>Replay line</b> untuk mengulang baris.</p>
- <p><b>Record along</b> membolehkan guru atau murid merakam suara selepas kiraan tiga. Gunakan fon kepala. Tekan <b>My take</b> untuk mendengar bersama video atau <b>Save voice</b> untuk menyimpan suara pada peranti. Guna <b>Buka rakaman</b> pada video yang sama untuk memainkan semula fail suara yang disimpan. Rakaman sementara dipadam apabila pemain ditutup.</p>
- <h3>Buka buku bersama murid</h3>
- <p>Pilih <b>My Units</b> atau masukkan nombor halaman bercetak dalam <b>Go to page</b>. Halaman pembuka bergambar dikumpulkan bersama unit yang bermula di sebelah kanannya. Bahagian awal buku dan halaman 112 ada di <b>Book extras</b>.</p>
- <h3>Semasa belajar</h3><p>Kemahiran untuk setiap aktiviti tertera di atas. Tekan <b>1 to 10</b> pada halaman 3 atau <b>A to Z</b> pada halaman 6 dan 7. Pilih nombor atau huruf untuk mendengar sebutannya. Tekan <b>BM</b> untuk panduan ringkas dan <b>Book</b> untuk melihat halaman asal. Pilih <b>Both pages</b> bagi ilustrasi yang merentasi dua halaman.</p>
- <p>Gunakan <b>Listen</b> atau <b>Slow</b> untuk mendengar contoh sebutan. Ikon pembesar suara pada soalan menggunakan suara bahasa Inggeris peranti jika tersedia. Tekan nota muzik untuk menghidupkan atau mematikan muzik latar.</p>
- <p>Surih huruf dari titik hijau. Bagi tugasan bertutur, melukis atau bergerak, murid mengesahkan sendiri selepas mencuba. Guru boleh menyemak hasilnya secara lisan. Aplikasi ini tidak memberi markah sebutan.</p>
- <h3>Privasi dan bintang</h3><p>Rakaman sebutan pendek adalah pilihan dan terhad kepada 10 saat. Rakaman suara dalam pemain video berakhir selewat-lewatnya pada penghujung lagu. Rakaman dimainkan semula pada peranti ini dan dibuang apabila langkah ditukar. Cuba sebut terus jika mikrofon tidak tersedia. Gunakan nama panggilan sahaja.</p>
- <p>Setiap aktiviti yang berjaya menggerakkan bar unit. Setiap halaman mempunyai nilai yang sama. Kemajuan tertinggi antara <b>Class</b> (Unit 1), <b>Explore</b>, <b>Easy</b> dan <b>More</b> diambil kira. Selesaikan satu aras untuk memperoleh satu bintang bagi halaman itu. Mengulang latihan tidak menambah bintang.</p><p>Tekan <b>Keep learning</b> untuk menyambung latihan. Kemajuan disimpan dalam pelayar ini dan dikongsi oleh pengguna profil pelayar yang sama. <b>Reset stars</b> dalam <b>My Stars</b> memadam bintang dan kemajuan separa.</p>
- <h3>Sumber</h3><p>Aktiviti adaptasi berdasarkan <i>English Year 1 Bright Minds</i>, KP2027, Dewan Bahasa dan Pustaka, 2026. Paparan halaman daripada naskhah yang dibekalkan oleh guru. Teks lagu bersumberkan naskhah guru. Muzik baharu dan rakaman latihan dihasilkan khas untuk aplikasi ini.</p>
- <p>Ilustrasi kecil oleh Twemoji, © Twitter dan penyumbang lain, dengan beberapa warna disesuaikan di bawah <a href="stickers/LICENSE.txt" target="_blank">CC BY 4.0</a>. Fon Fredoka dan Nunito.</p></div>`,'guidebox')
+ <p>Choose <b>Class</b> on pages 1–9. Each page has five activities. Model the language, practise together, play a game, trace and talk. Select <b>Teacher guide</b> beside <b>Print</b> for the lesson plan and answer key. Print one worksheet or all nine.</p>
+ <div class="row">${guidePDF()}${demoMode?'':'<a class="lite" href="?demo=1#page/1/class" target="_blank" rel="noopener">Class demo</a>'}</div>
+ <h3>Teaching with the textbook</h3>
+ <p>Choose <b>My Units</b> or enter the printed page number in <b>Go to page</b>. The opening picture belongs to the unit that starts on the right. Look in <b>Book extras</b> for the opening pages and page 112.</p>
+ <p>The skills for each activity appear at the top. Tap <b>Book</b> to open the textbook and <b>Both pages</b> to view a full spread. Select <b>BM</b> to show or hide Malay support for pupils. Use <b>Class demo</b> to practise in a separate tab without changing pupils’ progress.</p>
+ <h3>Explore</h3>
+ <p>Choose the activities in any order. A green tick marks each completed activity.</p>
+ <ul>
+ <li><b>Words</b> · Tap a numbered dot to hear a word or phrase. Choose <b>Hide dots</b> for a clear view of the picture.</li>
+ <li><b>Find</b> · Play a word and ask pupils to point to the picture before choosing a number.</li>
+ <li><b>Match</b> · Pair each English word or phrase with its meaning in Malay.</li>
+ <li><b>Quiz</b> · Ask pupils to answer three questions. Use <b>Hint</b> if they need a clue.</li>
+ <li><b>Trace</b> · Choose a word, start at the green dot and follow the dotted line.</li>
+ <li><b>Talk</b> · Model the dialogue. Let partners practise both parts.</li>
+ </ul>
+ <h3>Easy and More</h3>
+ <p>For a short session, choose <b>Easy</b>. Listen and repeat, choose between two answers and try a short task. Choose <b>More</b> for further practice on the same page.</p>
+ <h3>Printing A4 handouts</h3>
+ <p>Use <b>Print Handout (PDF)</b> for the original two-sided worksheet. Print on both sides of one A4 sheet and flip on the long edge. On side A, read the examples aloud and name the colours if the copy is in black and white. On side B, pupils trace words and sentences before copying them. The complete set starts on page 1 and ends with the bonus pages.</p>
+ <div class="row">${sheetLink(null,'All handouts (PDF)')}</div>
+ <h3>Listening and speaking</h3>
+ <p>Try <b>1 to 10</b> on page 3 or <b>A to Z</b> on pages 6 and 7. Tap a number or letter to hear it. Select <b>Listen</b> or <b>Slow</b> for a spoken example. Some questions and words use the device’s English voice when available. The music note switches background music on or off.</p>
+ <p>For speaking, drawing and movement tasks, pupils confirm when they have tried the activity. Listen to each pupil to assess pronunciation. The app does not score speech.</p>
+ <h3>Songs and pronunciation</h3>
+ <p>Open <b>Songs</b> for 13 <b>Listen &amp; repeat</b> videos with rhythmic vocabulary practice. Listen when the headphones appear. Repeat when you see the microphone. Select a word and tap <b>Loop</b> to repeat it or <b>Slow</b> to reduce the speed.</p>
+ <p><b>Karaoke</b> shows the textbook lyrics with music and four spoken examples at the start. In <b>Sea Sounds Fun</b> on page 104, pupils can also hear each line. Tap <b>Replay line</b> to hear it again.</p>
+ <p><b>Record along</b> starts after a count of three. Use headphones. Select <b>My take</b> to listen with the video or <b>Save voice</b> to keep the recording on the device. Choose <b>Open recording</b> on the same video to play the saved file. The player clears the temporary recording when it closes.</p>
+ <div class="row"><a href="#songs" class="lite film">${icon('music')}All videos</a></div>
+ <h3>Privacy and progress</h3>
+ <p>Use nicknames. Short voice recordings are optional and last up to 10 seconds. They play on the same device and clear when you change activities. Video recordings stop by the end of the song. Pupils can practise aloud without a microphone.</p>
+ <p>Each page contributes equally to the unit progress bar. The app uses the highest progress reached in Class, Explore, Easy or More. Finish any one mode to earn a star for that page. Repeating the page keeps the same star.</p>
+ <p>Tap <b>Keep learning</b> to resume. Progress is shared by everyone using this browser profile. <b>Reset stars</b> in <b>My Stars</b> clears stars and unfinished work.</p>
+ <h3>Credits</h3><p>These activities draw on <i>English Year 1 Bright Minds</i>, KP2027, Dewan Bahasa dan Pustaka, 2026. The page images and lyrics come from the teacher’s copy. The music and practice recordings were created for this app.</p>
+ <p>Twemoji illustrations © Twitter and contributors, with some colours adapted, licensed under <a href="stickers/LICENSE.txt" target="_blank" rel="noopener">CC BY 4.0</a>. The app uses Fredoka and Nunito.</p></div>`,'guidebox')
 }
 function act(b){
  const {do:action,col}=b.dataset,i=+b.dataset.i,t=stage;

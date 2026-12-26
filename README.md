@@ -16,7 +16,7 @@ Aplikasi latihan Bahasa Inggeris untuk murid Tahun 1, dengan panduan ringkas dal
 
 [Buka Unit 1](https://asnowwe.github.io/my-english-buddy-year-1/#unit/1) · [Demo kelas](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/1/class) · [Kira objek](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/3/class/3) · [Bina kad nama](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/8/class/3)
 
-Pilih **Class** pada halaman 1–9 untuk membuka lima aktiviti berpandukan buku teks. Untuk sesi bersama kelas, gunakan **Demo kelas**. Kemajuan demo hanya untuk sesi itu. Untuk kerja individu, gunakan pautan biasa. Latihan asal masih ada di tab **Explore**, **Easy** dan **More**.
+Pilih **Class** pada halaman 1–9 untuk membuka lima aktiviti berpandukan buku teks. Untuk sesi bersama kelas, gunakan **Class demo**. Kemajuan demo hanya untuk sesi itu. Untuk kerja individu, gunakan pautan biasa. Latihan asal masih ada di tab **Explore**, **Easy** dan **More**.
 
 | Halaman | Cadangan pengajaran |
 | --- | --- |
@@ -30,7 +30,7 @@ Pilih **Class** pada halaman 1–9 untuk membuka lima aktiviti berpandukan buku 
 | 8 | Baca kad Jon, bina kad menggunakan nama panggilan dan perkenalkan diri. |
 | 9 | Kumpulkan perkataan mengikut huruf awal s, a, t, p dan lengkapkan ayat bergambar. |
 
-- Tekan **PdP** untuk panduan 20 minit, bantuan, pengayaan dan jawapan A–D. Tekan **Print** untuk mencetak satu lembaran baharu atau set lengkap sembilan lembaran. Pilih A4 menegak dan matikan pengepala serta pengaki.
+- Tekan **Teacher guide** untuk panduan 20 minit, bantuan, pengayaan dan jawapan A–D. Tekan **Print** untuk mencetak satu lembaran baharu atau set lengkap sembilan lembaran. Pilih A4 menegak dan matikan pengepala serta pengaki.
 - Murid boleh memilih contoh surihan. Satu surihan yang lulus melengkapkan langkah tersebut. Guru boleh meminta murid mencuba contoh lain. **I said it!** menandakan murid sudah mencuba. Guru menilai sebutan.
 - Kad nama digunakan dalam sesi halaman 8 sahaja. Gunakan nama rekaan ketika membuat demonstrasi. Butiran kad tiada dalam rekod kemajuan.
 
@@ -53,8 +53,10 @@ Contohnya, untuk **My Happy Classroom**, buka [halaman 10](https://asnowwe.githu
 
 ## Untuk guru
 
-- **PdP** dalam Explore menyediakan cadangan pengajaran 20 minit, kosa kata, contoh dialog, petunjuk dan jawapan kuiz. Tekan **Cetak latihan tambahan** untuk satu halaman A4. Pilih pencetak atau **Save as PDF**.
-- Buka **PdP → Demo kelas** untuk mengajar tanpa menukar bintang murid. Kemajuan demo hanya kekal sehingga tab dimuat semula atau ditutup.
+[Teacher’s Guide · Unit 1 (PDF)](handouts/Teacher_Guide_Unit_1.pdf) mengandungi sembilan rancangan pengajaran dalam bahasa Inggeris. Setiap kod QR membuka demo untuk halaman berkenaan.
+
+- **Teacher guide** dalam Explore menyediakan cadangan pengajaran 20 minit, kosa kata, contoh dialog, petunjuk dan jawapan kuiz. Tekan **Print worksheet** untuk satu halaman A4. Pilih pencetak atau **Save as PDF**.
+- Buka **Teacher guide → Class demo** untuk mengajar tanpa menukar bintang murid. Kemajuan demo hanya kekal sehingga tab dimuat semula atau ditutup.
 - Antara 840 sasaran pada gambar, 780 menggunakan rakaman. Baki 60 serta soalan dan dialog yang tiada klip menggunakan suara bahasa Inggeris pelayar jika tersedia. Jika suara tiada, guru boleh membacakan teks. Kesemua 15 sasaran dalam gambar kelas mempunyai rakaman.
 
 - Pilih **Book** untuk merujuk halaman buku dan **BM** untuk panduan Bahasa Melayu.

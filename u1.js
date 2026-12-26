@@ -20,7 +20,8 @@ function cPhoto([n,x,y,w,h],alt,inside='',cl=''){
 }
 const cFace=n=>cPhoto(u1People[n],'','', 'cFace');
 const cTitle=([h,t])=>'<h2>'+esc(h)+'</h2>'+cm(t);
-const cHelp=()=>cButton('help',icon('book')+'PdP',0,'lite teachButton','aria-label="Panduan PdP"');
+const cHelp=()=>cButton('help',icon('book')+'Teacher guide',0,'lite teachButton','aria-label="Teacher guide"');
+const guidePDF=(n=1,label='Unit 1 guide (PDF)')=>'<a class="lite guidePDF" href="handouts/Teacher_Guide_Unit_1.pdf#page='+n+'" target="_blank" rel="noopener">'+icon('book')+label+'</a>';
 const classPrintMenu=()=>cButton('paper',icon('printer')+'Print',0,'lite print','aria-label="Print Unit 1"');
 const classLink=id=>'#page/'+id+'/class';
 const cGo=(n,t,cl='lite')=>'<a class="'+cl+'" href="'+classLink(n)+'">'+t+'</a>';
@@ -28,10 +29,10 @@ const cZone=()=>$('#classZone');
 const cColours=(w)=>'<i class="uColour" style="--colour:'+shades[w]+'"></i>';
 function classBanner(){
  const resume=units[0].pages.find(id=>classMask(id)!==31)||'1';
- return `<div class="classBanner"><div><h2>Class · Hello, Friends!</h2><p lang="ms">Pilih halaman untuk lima aktiviti berpandukan buku teks.</p></div>
+ return `<div class="classBanner"><div><h2>Class · Hello, Friends!</h2><p>Choose a page for five activities based on the textbook.</p></div>
  <div class="row">${cGo(resume,icon('play')+' Class · Page '+resume,'bigbtn blue')}
- ${!demoMode?'<a class="lite" href="?demo=1#page/1/class" target="_blank" rel="noopener">Demo kelas ↗</a>':''}
- ${cButton('printAll',icon('printer')+'Print 1–9',0,'lite print')}</div></div>`
+ ${!demoMode?'<a class="lite" href="?demo=1#page/1/class" target="_blank" rel="noopener">Class demo</a>':''}
+ ${guidePDF(1,'Teacher guide (PDF)')}${cButton('printAll',icon('printer')+'Print 1–9',0,'lite print')}</div></div>`
 }
 let classSeq=0;
 function stopClassSequence(){
@@ -396,23 +397,27 @@ function cTalkPick(items){
 
 function cGuide(){
  const b=cb(),n=current.id,g=u1Guide[n];
- const timeline=[['3','Pencetus minat',g.warm],['5','Tunjuk cara',g.model],['8','Latihan berpasangan',g.pair],['4','Semak penguasaan',g.check]];
- dialog('Panduan PdP · Halaman '+n,`<div class="helptext lessonNotes cNotes" lang="ms">
- <h2>${esc(b.title)}</h2><h3>Objektif</h3><p>${esc(g.goal)}</p>
- <p><b>Bahan</b> · ${esc(g.materials)}</p>
- <h3>Cadangan 20 minit</h3>
+ const timeline=[['3','Warm-up',g.warm],['5','Model',g.model],['8','Pair work',g.pair],['4','Check learning',g.check]];
+ const cue=+n===6?'Listen and circle · 6B':+n===9?'Say one at a time':'Read aloud';
+ dialog('Teacher guide · Page '+n,`<div class="helptext lessonNotes cNotes" lang="en">
+ <h2>${esc(b.title)}</h2>
+ <div class="row">${guidePDF(n)}${classPrintMenu()}${demoMode?'':'<a target="_blank" rel="noopener" class="lite" href="?demo=1#page/'+n+'/class">Class demo</a>'}</div>
+ <h3>Learning objective</h3><p>${esc(g.goal)}</p>
+ <p><strong>Materials</strong> · ${esc(g.materials)}</p>
+ <h3>20-minute lesson plan</h3>
  ${timeline.map(([time,title,body])=>`<div class="cTime"><b>${time} min</b><div><strong>${title}</strong><p>${esc(body)}</p></div></div>`).join('')}
- <details><summary>Pemulihan dan pengayaan</summary><p><strong>Pemulihan</strong> · ${esc(g.support)}</p><p><strong>Pengayaan</strong> · ${esc(g.extend)}</p></details>
- <details><summary>Panduan jawapan dan lembaran A–D</summary><p>${esc(g.key)}</p>
+ <div class="teacherCue"><strong>${cue}</strong><p>${esc(g.say)}</p></div>
+ <details><summary>Support and extension</summary><p><strong>Support</strong> · ${esc(g.support)}</p><p><strong>Extension</strong> · ${esc(g.extend)}</p></details>
+ <details><summary>Answer key · Textbook and worksheet A–D</summary><p><strong>Textbook</strong> · ${esc(g.key)}</p>
  ${u1PaperKeys[n].map((ans,i)=>'<p><strong>'+('ABCD'[i])+'</strong> · '+esc(ans)+'</p>').join('')}</details>
- <p>Nilai sebutan semasa murid bercakap. Butang <b>I said it!</b> ialah pengesahan murid. Gunakan mod demo untuk mengajar tanpa menyimpan bintang.</p>
- <div class="row">${classPrintMenu()}${demoMode?'':'<a target="_blank" rel="noopener" class="lite" href="?demo=1#page/'+n+'/class">Demo kelas ↗</a>'}</div></div>`,'guidebox')
+ <p>Listen to each pupil to assess pronunciation. Pupils tap <b>I said it!</b> to confirm they have practised. Use <b>Class demo</b> to teach without saving stars.</p>
+ </div>`,'guidebox')
 }
 function cPaperDialog(){
- dialog('Cetak latihan · Halaman '+current.id,`<div class="helptext cNotes" lang="ms"><h3>Lembaran kelas</h3>
- <p>Empat latihan bagi setiap halaman. Pilih kertas A4 menegak dan matikan pengepala serta pengaki pelayar. Untuk PDF, pilih <b>Save as PDF</b>.</p>
- <div class="row">${cButton('printOne',icon('printer')+'Print · '+current.id,0,'bigbtn blue')}${cButton('printAll','Print 1–9',0,'lite print')}</div>
- <p>Skema setiap lembaran ada dalam panduan PdP.</p><div class="row">${cHelp()}${sheetLink(current.id,'PDF asal · '+current.id)}</div></div>`,'guidebox')
+ dialog('Print worksheets · Page '+current.id,`<div class="helptext cNotes" lang="en"><h3>Class worksheets</h3>
+ <p>Each page has four tasks. Choose A4 paper in portrait orientation and turn off browser headers and footers. To save a copy, choose <b>Save as PDF</b>.</p>
+ <div class="row">${cButton('printOne',icon('printer')+'Print page '+current.id,0,'bigbtn blue')}${cButton('printAll','Print pages 1–9',0,'lite print')}</div>
+ <p>Open the teacher guide for the answer key. The original two-sided handout is also available.</p><div class="row">${cHelp()}${sheetLink(current.id,'Original PDF · Page '+current.id)}</div></div>`,'guidebox')
 }
 async function u1PrintNow(all){
  if($('#u1Print'))return;

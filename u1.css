@@ -155,3 +155,28 @@
 @media(max-width:450px){.cPhoto .cDot{width:23px;font-size:14px}}
 /* Keep centred picture targets under the finger for both pointer down and up. */
 .cPhoto button:is(.cDot,.cCat,.cItemTarget):active{transform:translate(-50%,-50%)}
+
+/* Keep lesson notes legible on classroom displays and small screens. */
+.guidebox{width:min(93vw,740px)}
+.guidebox .dialogbar h2{overflow-wrap:anywhere}
+.guidebox .dialogbar .round{flex:none}
+.guidebox .lessonNotes,.guidebox .cNotes{overflow-wrap:anywhere;line-height:1.55}
+.guidebox .lessonNotes .row,.guidebox .cNotes .row{justify-content:flex-start;gap:10px;flex-wrap:wrap}
+.guidebox .lessonNotes .row .lite,.guidebox .cNotes .row .lite{white-space:normal;text-decoration:none;font-size:16px;text-align:center;padding:8px 12px}
+.guidebox .teacherCue{background:#fff6e4;border-left:4px solid #f6ac3d;border-radius:10px;color:#6f470e;padding:10px 14px;margin:15px 0}
+.guidebox .teacherCue p{font-size:18px;color:#143761;margin:3px 0}
+.guidebox .cNotes details{margin:14px auto}
+.guidebox .cNotes summary{margin-bottom:0}
+.guidebox .cNotes strong{color:#143c67}
+.guidebox .cTime{border-top:1px solid #e6eff8;padding-top:12px}
+.guidebox .appGuide h3:not(:first-child){margin-top:21px}
+.guidebox .appGuide ul{padding-left:22px}
+.guidebox .appGuide li{margin:6px 0}
+.guidePDF,.guidebox .row .guidePDF{background:#e8f5ff;border-color:#a9d9ff;color:#065b9e}
+.pdpLesson .pdpSwitch{flex-wrap:wrap}
+@media(max-width:600px){
+ .pdpLesson .pdpSwitch{justify-content:center}
+ .guidebox .cTime{gap:9px}
+ .guidebox .lessonNotes,.guidebox .cNotes{padding:14px 16px}
+ .guidebox .lessonNotes .row .lite,.guidebox .cNotes .row .lite{padding:7px 10px;font-size:15px}
+}
