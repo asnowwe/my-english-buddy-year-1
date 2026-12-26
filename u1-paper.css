@@ -1,0 +1,70 @@
+#u1Print{display:none}
+@media print{
+ @page{size:A4;margin:14mm}
+ body:has(#u1Print)>:not(#u1Print),body:has(#u1Print) dialog::backdrop{display:none!important}
+ body:has(#u1Print){overflow:visible!important;background:white}
+ #u1Print{display:block;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .u1Paper{width:100%;height:266mm;display:flex;flex-direction:column;font:500 16pt/1.25 var(--display);color:#171717;isolation:isolate;position:relative;break-inside:avoid}
+ .u1Paper+.u1Paper{break-before:page}
+ .u1Paper header,.u1Paper footer,.u1Paper .paperRow{display:flex;align-items:center;justify-content:space-between}
+ .u1Paper header,.u1Paper footer{font-size:11pt;font-weight:550}
+ .u1Paper header{padding-bottom:2mm;border-bottom:1.4pt solid}
+ .u1Paper header span:last-child{padding:1mm 3mm;border:1pt solid;border-radius:4mm}
+ .u1Paper footer{padding-top:2.5mm;border-top:1pt solid}
+ .u1Paper h1{font-size:24pt;margin:2.5mm 0 1.5mm}
+ .u1Paper .handLine{display:inline-block;border-bottom:.8pt solid #555;height:9mm;vertical-align:baseline}
+ .u1Paper .pupilData{font:11pt var(--body);margin-bottom:3mm}
+ .u1Paper .pupilData .handLine{height:5mm}
+ .u1Paper .u1Body{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:2.5mm;padding:1mm 0 3mm}
+ .u1Paper h3{display:flex;align-items:center;gap:3mm;font-size:15pt;letter-spacing:-.01em}
+ .u1Paper h3 b{border:1pt solid;border-radius:3mm;width:8mm;height:8mm;text-align:center;line-height:7mm}
+ .u1Paper p{font:700 10.5pt/1.3 var(--body);margin:-.2mm 0 2.5mm 11mm;color:#494949}
+ .u1Paper .bookCrop{display:block;overflow:hidden;position:relative;margin:auto;filter:grayscale(1)}
+ .u1Paper .bookCrop img{height:auto;max-width:none;position:absolute}
+ .u1Paper .spreadOut{justify-content:space-evenly}
+ .u1Paper .spreadOut>.bookCrop{margin:0}
+ .u1Paper .salute{gap:6mm;margin:4mm 0;font-size:15pt}
+ .u1Paper .linkPair{font-size:14pt;min-height:11mm}
+ .u1Paper .linkPair span{display:flex;gap:3mm;align-items:center;width:41%}
+ .u1Paper .linkPair span:first-child{justify-content:end}
+ .u1Paper .linkPair span:first-child:after,.u1Paper .linkPair span:last-child:before{content:'';width:2mm;height:2mm;background:#242424;border-radius:50%;box-shadow:inset 0 0 0 1mm}
+ .u1Paper .handTrace{min-height:12mm;border-bottom:.3pt dotted #a8a8a8;line-height:1.1}
+ .u1Paper .handTrace strong{min-width:33mm;font-weight:500;font-size:17pt}
+ .u1Paper .handTrace .handLine{margin-bottom:2.5mm}
+ .u1Paper .dottedInk{stroke:#696969;display:block}
+ .u1Paper .paperTalk{padding:2mm 5mm;border:.8pt dashed #666;border-radius:4mm;font-size:15pt;display:grid;gap:1.5mm}
+ .u1Paper .paperTalk b{font-size:11pt;color:#666;display:inline-block;width:9mm}
+ .u1Paper .paperBank{background:#eee;padding:1.5mm 4mm;justify-content:space-around;border-radius:3mm;margin:1.5mm 0 3mm}
+ .u1Paper .faces>div{text-align:center;width:24%;font-size:15pt}
+ .u1Paper .choices{justify-content:space-evenly;min-height:10mm;gap:3mm}
+ .u1Paper .large,.u1Paper .letterCopy,.u1Paper .neighbours{font-size:20pt}
+ .u1Paper .numberBox{display:inline-block;border:.9pt solid #777;border-radius:2mm;width:12mm;height:12mm;text-align:center;line-height:11mm;vertical-align:middle}
+ .u1Paper .countTargets .paperRow{gap:3mm;min-height:13mm}
+ .u1Paper .countTargets span:nth-child(2){width:38mm;font-size:14pt}
+ .u1Paper .ages .choices{gap:8mm;min-height:15mm}
+ .u1Paper .ages .choices span{width:27mm;text-align:center}
+ .u1Paper .ages .choices span:first-child{font-weight:600}
+ .u1Paper .cake svg{stroke-width:1}
+ .u1Paper .colours>div,.u1Paper .drawBoxes>div{text-align:center;font-size:14pt}
+ .u1Paper .colours svg{display:block;margin:1mm auto}
+ .u1Paper .drawBoxes>div{font-size:12.5pt;width:32%;height:39mm;padding:2mm;border:1pt solid #777;border-radius:3mm}
+ .u1Paper .letterTrack{justify-content:center;gap:7mm;min-height:16mm;font-size:22pt}
+ .u1Paper .letterTrack>span{width:13mm;text-align:center}
+ .u1Paper .letterListen{font-size:20pt;word-spacing:4mm}
+ .u1Paper .letterListen b{font-size:12pt;margin-right:4mm}
+ .u1Paper .letterCopy>span{display:grid;justify-items:center;gap:7mm}
+ .u1Paper .letterCopy svg{height:14mm;width:auto}
+ .u1Paper .colourLetters{justify-content:space-evenly;text-align:center}
+ .u1Paper .colourLetters b{font-weight:650;font-size:45pt;color:white;-webkit-text-stroke:1.1pt #222;display:block;line-height:1}
+ .u1Paper .neighbours{justify-content:space-evenly;min-height:21mm}
+ .u1Paper .neighbours>div{display:flex;gap:4mm;align-items:center;letter-spacing:2mm;font-size:24pt}
+ .u1Paper .nameCraft{display:flex;justify-content:space-around;align-items:center;padding:4mm 3mm;border:1pt dashed #666;border-radius:4mm;line-height:1.6}
+ .u1Paper .portraitSpace{width:45mm;height:45mm;border:1pt dotted #666;border-radius:3mm;text-align:center;font-size:11pt;color:#666}
+ .u1Paper .soundSort>div{text-align:center;display:grid;gap:3mm}
+ .u1Paper .soundSort b{font-size:21pt;line-height:1}
+ .u1Paper .phonicsImage{display:grid;height:22mm;place-items:center}
+ .u1Paper .phonicsImage svg{width:21mm}
+ .u1Paper .sounds .choices{font-size:21pt}
+ .u1Paper .readAloud{font-size:19pt;justify-content:center}
+ .u1Paper .u1Mark{position:absolute;z-index:-1;top:39%;left:0;width:100%;font-size:44pt;text-align:center;transform:rotate(-35deg);color:#e9e9e9;pointer-events:none}
+}

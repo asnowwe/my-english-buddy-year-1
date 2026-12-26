@@ -9,8 +9,30 @@ Aplikasi latihan Bahasa Inggeris untuk murid Tahun 1, dengan panduan ringkas dal
 ## Untuk murid
 
 1. Pilih **Start learning** atau cari nombor halaman dalam **Go to page**.
-2. Pilih **Explore** untuk latihan bergambar. Gunakan **Easy** untuk latihan ringkas atau **More** untuk aktiviti lanjutan.
+2. Untuk Unit 1, cuba **Class**. Pilih **Explore** untuk latihan bergambar. Gunakan **Easy** untuk latihan ringkas atau **More** untuk aktiviti lanjutan.
 3. Selepas selesai satu halaman, semak bintang di **My Stars**. Tekan **Keep learning** untuk menyambung latihan.
+
+## Unit 1 · Hello, Friends!
+
+[Buka Unit 1](https://asnowwe.github.io/my-english-buddy-year-1/#unit/1) · [Demo kelas](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/1/class) · [Kira objek](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/3/class/3) · [Bina kad nama](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/8/class/3)
+
+Pilih **Class** pada halaman 1–9 untuk membuka lima aktiviti berpandukan buku teks. Untuk sesi bersama kelas, gunakan **Demo kelas**. Kemajuan demo hanya untuk sesi itu. Untuk kerja individu, gunakan pautan biasa. Latihan asal masih ada di tab **Explore**, **Easy** dan **More**.
+
+| Halaman | Cadangan pengajaran |
+| --- | --- |
+| 1 | Tekan watak dan balas sapaan. Tepuk tangan sambil mengikut sebutan. |
+| 2 | Padankan suara dengan wajah dan lengkapkan huruf besar pada awal nama. |
+| 3 | Kira kucing dan tekan objek dalam gambar satu demi satu. Gunakan **Hint** jika perlu. |
+| 4 | Lakonkan dialog di buaian. Pilih umur dan tambah bilangan lilin yang betul. |
+| 5 | Padankan watak dengan warna dan main **I Spy** di dalam kelas. |
+| 6 | Dengar A–Z, cari huruf yang hilang dan surih huruf besar. |
+| 7 | Bandingkan huruf sebelum dan selepas serta padankan huruf besar dengan huruf kecil. |
+| 8 | Baca kad Jon, bina kad menggunakan nama panggilan dan perkenalkan diri. |
+| 9 | Kumpulkan perkataan mengikut huruf awal s, a, t, p dan lengkapkan ayat bergambar. |
+
+- Tekan **PdP** untuk panduan 20 minit, bantuan, pengayaan dan jawapan A–D. Tekan **Print** untuk mencetak satu lembaran baharu atau set lengkap sembilan lembaran. Pilih A4 menegak dan matikan pengepala serta pengaki.
+- Murid boleh memilih contoh surihan. Satu surihan yang lulus melengkapkan langkah tersebut. Guru boleh meminta murid mencuba contoh lain. **I said it!** menandakan murid sudah mencuba. Guru menilai sebutan.
+- Kad nama digunakan dalam sesi halaman 8 sahaja. Gunakan nama rekaan ketika membuat demonstrasi. Butiran kad tiada dalam rekod kemajuan.
 
 ## Latihan bergambar mengikut halaman
 
