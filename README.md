@@ -9,7 +9,7 @@ Aplikasi latihan Bahasa Inggeris untuk murid Tahun 1, dengan panduan ringkas dal
 ## Untuk murid
 
 1. Pilih **Start learning** atau cari nombor halaman dalam **Go to page**.
-2. Untuk Unit 1 hingga 7, cuba **Class**. Pilih **Explore** untuk latihan bergambar. Gunakan **Easy** untuk latihan ringkas atau **More** untuk aktiviti lanjutan.
+2. Untuk Unit 1 hingga 8, cuba **Class**. Pilih **Explore** untuk latihan bergambar. Gunakan **Easy** untuk latihan ringkas atau **More** untuk aktiviti lanjutan.
 3. Selepas selesai satu halaman, semak bintang di **My Stars**. Tekan **Keep learning** untuk menyambung latihan.
 
 ## Unit 1 · Hello, Friends!
@@ -146,6 +146,29 @@ Pilih **Class** untuk lima langkah pada setiap halaman. **Teacher guide** menyed
 | 75 | [Putar Action Spinner](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/75/class/3). Setiap aksi muncul sekali dalam enam giliran. Tanya *Can you …?* dan terima kedua-dua jawapan murid. |
 
 Halaman 72 menggunakan empat ayat latihan khas aplikasi. Ikut urutan **a Jon, b Rani, c Ana, d Ming**. Tanda penutur walaupun ayat mengandungi *can’t*. Skrip ada dalam **Teacher guide**. Lukisan dan ayat pilihan muncul semula semasa latihan lisan pada halaman yang sama. Kedua-duanya dipadam apabila murid meninggalkan halaman atau memuatkannya semula. Guru menilai sebutan. Murid boleh menunjuk gambar atau membuat gerakan kecil sambil duduk.
+
+## Unit 8 · Dress Up Time!
+
+[Buka Unit 8](https://asnowwe.github.io/my-english-buddy-year-1/#unit/8) · [Demo kelas](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/76/class) · [Teacher’s Guide · Unit 8 (PDF)](handouts/Teacher_Guide_Unit_8.pdf) · [Activity Cards · Unit 8 (PDF)](handouts/Activity_Cards_Unit_8.pdf)
+
+Pilih **Class** untuk lima langkah setiap halaman. **Teacher guide** menyediakan rancangan 20 minit dalam bahasa Inggeris dengan arahan guru, contoh respons murid, pemulihan, pengayaan, semakan lisan dan skema jawapan. Gunakan **Print** untuk mencetak satu lembaran atau kesemua 12 lembaran A4. Setiap kod QR membuka demo halaman berkenaan tanpa mengubah kemajuan murid.
+
+| Halaman | Cadangan untuk kelas |
+| --- | --- |
+| 76 | Tekan pakaian dalam bilik. Cari *cap* di tangan dan *hat* di lantai. Dengar enam arahan dan jawab *What can you see?* |
+| 77 | Bezakan *shirt* dengan *T-shirt*. Tekan **Hide dots** untuk melihat perkataan dalam gambar. Beri dua penerangan menggunakan warna. |
+| 78 | [Main di atas papan 12 petak](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/78/class/3). Sebut *I’m wearing shoes.* Tambah warna dan ulang ayat. |
+| 79 | Baca enam gambar *Where’s Mum?* dengan bantuan audio kata kunci. Kenal pasti penutur dan lakonkan dialog. Gunakan nombor telefon dalam buku sahaja. |
+| 80 | [Susun empat gambar](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/80/class). Semak empat ayat, lengkapkan tiga tempat kosong sebagai Rani dan salin jawapan. |
+| 81 | Ikut aksi *Check My Clothes*. [Cari ch, sh, th dan ng](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/81/class/2) dalam lapan perkataan. Bandingkan bunyi *th* dalam *this* dan *three*. |
+| 82 | Baca tentang Hari Malaysia. [Padankan penerangan dengan empat watak](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/82/class/3). Berlatih menggunakan *I wear* dan *wears*. |
+| 83 | [Lengkapkan kad Jon dan Rani](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/83/class/3). Tanya rakan tentang pakaian semasa perayaan. Terima jawapan sendiri. |
+| 84 | Bandingkan warna baju sebelum dan selepas dibasuh. [Susun lima babak Ana](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/84/class/3) dan lakonkan cerita. |
+| 85 | [Cuba tiga campuran warna](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/85/class/3). Rekod ramalan dahulu. Simulasi memendekkan masa menunggu. Untuk melihat hasil sebenar semasa PdP, sediakan satu set sejam lebih awal. |
+| 86 | Ulang kaji lapan anggota badan. [Tanya tiga rakan](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/86/class/3) menggunakan *Can you …?* Terima kedua-dua jawapan dan benarkan aksi sambil duduk. |
+| 87 | [Main Clothes Detective](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/87/class/3) dengan 12 kad pakaian. Beri petunjuk warna kepada rakan dan lengkapkan campuran warna. |
+
+Untuk aktiviti berkumpulan, cetak dan gunting lapan kad anggota badan, enam kad aksi dan 12 kad pakaian. Nilai sebutan murid secara lisan. Rakaman suara adalah pilihan.
 
 ## Latihan bergambar mengikut halaman
 

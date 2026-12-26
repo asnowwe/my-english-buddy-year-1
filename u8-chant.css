@@ -1,0 +1,63 @@
+.ca8{max-width:930px;margin:auto;text-align:center}
+.ca8Game{margin:15px auto 22px;scroll-margin-top:106px}
+.ca8Game h3{font:560 clamp(23px,2.5vw,31px)/1.17 var(--display);color:#153d69}
+.ca8Game .translation{margin:5px auto 10px;font-size:16px}
+.ca8Meter,.ca8Meter span,.ca8Song,.ca8Options,.ca8Pad,.ca8Beats,.ca8Repeat,.ca8Cue,.ca8Replay .ca8Action span{display:flex;align-items:center;justify-content:center;gap:9px}
+.ca8Meter{gap:18px;margin:0 auto 16px;font:550 19px var(--display);color:#2264a1}
+.ca8Meter b{font-weight:550}
+.ca8Meter i,.ca8Beats i{display:grid;place-items:center;background:#fff;width:33px;height:33px;border:2px solid #accfe9;color:#155285;border-radius:50%;font-style:normal;font-size:18px}
+.ca8Meter .ca8Now{background:#2265a9;border-color:#2265a9;color:#fff}
+.ca8Meter .ca8Done,.ca8Beats .ca8Done{background:#08785d;border-color:#08785d;color:white}
+.ca8Scene{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,36px);align-items:center}
+.ca8Song{background:#d6f2f6;border:2px solid #bfebed;border-radius:25px;padding:17px 12px}
+.ca8Song>div:last-child{flex:1 1 auto}
+.ca8Song .ca8Photo{width:min(37%,calc(262px * var(--shape)));box-shadow:none;flex-shrink:0}
+.ca8Line{display:grid;gap:9px}
+.ca8Cue{font:550 clamp(21px,2.2vw,28px)/1.15 var(--display);border:2px solid #81cfd9;border-radius:20px;background:white;box-shadow:0 3px #a2dce0;padding:14px 10px;color:#16487d;min-height:50px;text-wrap:balance}
+.ca8Cue .icon{flex-shrink:0;color:#0665b9;width:22px}
+.ca8Song .cControl{margin-top:15px}
+.ca8Song .cControl button,.ca8Repeat button{padding:8px 10px;font-size:17px}
+.ca8Action{flex:1;display:flex;min-width:0;align-items:center;justify-content:center;flex-direction:column;gap:8px;border:2px solid #a7d4f8;background:#f4faff;color:#153d69;box-shadow:0 3px #c9e3f9;border-radius:20px;font:540 clamp(19px,2.1vw,24px)/1.16 var(--display);padding:16px 10px;text-wrap:balance}
+.ca8Action svg:not(.icon){width:min(100%,98px)}
+.ca8Options{align-items:stretch;gap:14px;margin-top:14px}
+.ca8Action.ca8Try{background:#ffeff0;border-color:#d55c6c;box-shadow:0 3px #f5bdc6}
+.ca8Action.ca8Hint{background:#ecfff7;border-color:#15a076;box-shadow:0 3px #a5e9d4}
+.ca8Note:not(:empty){font:540 21px var(--display);padding:10px 5px 2px;background:#fff3cf;color:#783d03;border-radius:15px;margin-top:16px}
+.ca8Side p:not(.translation){font:540 20px var(--display);margin:16px auto 3px;color:#534080}
+.ca8Pad{min-height:76px;background:#fff0ce;border:2px solid #eeaa22;box-shadow:0 5px #e6a33b;border-radius:50px;color:#784510;font:540 23px/1 var(--display);margin:14px auto 0;width:min(100%,340px);gap:14px;touch-action:manipulation}
+.ca8Pad svg{width:52px}
+.ca8Pad:active:enabled{transform:translateY(3px);box-shadow:0 2px #e6a33b}
+.ca8Pad:disabled{opacity:1;cursor:default;background:#e9fff6;border-color:#57c89e;box-shadow:0 4px #90dcc1}
+.ca8Beats i{border-color:#eca22c;color:#8b4c17}
+.ca8Beats .ca8Done{animation:ca8Pop .32s ease}
+@keyframes ca8Pop{50%{transform:scale(1.2)}}
+.ca8Status{font:550 18px var(--display);color:#04664f;margin:14px 0 8px}
+.ca8Side .bigbtn.green{font-size:20px;padding:10px 19px;background:#077758;--dark:#065744}
+.ca8Replay{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
+.ca8Replay .ca8Photo{width:min(100%,calc(170px * var(--shape)));box-shadow:none}
+.ca8Replay .ca8Action span{font-size:19px;gap:4px}
+.ca8Replay .ca8Action .icon{width:18px;flex-shrink:0}
+.ca8 [hidden]{display:none}
+@media(max-width:870px){
+ .ca8Scene{grid-template-columns:minmax(0,1fr);max-width:472px;margin:auto}
+ .ca8Song{padding:8px 10px;border-radius:20px}
+ .ca8Song .ca8Photo{width:calc(162px * var(--shape))}
+ .ca8Replay{grid-template-columns:repeat(2,minmax(0,1fr));max-width:500px;margin:14px auto}
+ .ca8Game .translation{font-size:15px}
+ .ca8Action svg:not(.icon){width:70px}
+ .ca8Cue{padding:10px 5px;min-height:45px;font-size:21px}
+ .ca8Song .cControl{gap:6px;margin-top:10px}
+ .ca8Action{padding:10px 5px}
+}
+@media(max-width:415px){
+ .ca8Song{padding:7px;gap:5px}
+ .ca8Song .ca8Photo{width:calc(132px * var(--shape))}
+ .ca8Meter{gap:11px;font-size:17px}
+ .ca8Song .cControl button,.ca8Repeat button{font-size:16px;padding:7px 8px}
+ .ca8Pad{gap:8px;font-size:20px}
+ .ca8Pad svg{width:41px}
+ .ca8Beats{gap:5px}
+ .ca8Replay .ca8Action span{font-size:17px}
+ .ca8Replay{gap:9px}
+}
+@media(prefers-reduced-motion:reduce){.ca8Beats .ca8Done{animation:none}}

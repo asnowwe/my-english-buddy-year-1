@@ -1,0 +1,102 @@
+/* Matching game and illustrated writing cards */
+.f8{max-width:1010px;margin:auto;text-align:center}
+.f8 .f8Game h3{font:570 clamp(23px,2.4vw,31px)/1.16 var(--display);color:#174b76}
+.f8 .f8Game h3:focus{outline:none}
+.f8Counter,.f8Card,.f8Report,.f8Bank,.f8Read,.f8Blank,.f8Person b{display:flex;gap:10px;align-items:center;justify-content:center}
+.f8Counter{flex-wrap:wrap;margin:11px auto 19px}
+.f8Counter>b{font:540 18px var(--display);padding:8px 13px;border-radius:22px;background:#f4ebff;color:#6a3d9e}
+.f8Counter>b+b{background:#fff0f5;color:#9c325b}
+.f8Match,.f8Lines,.f8People,.f8Both{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:clamp(22px,3vw,48px)}
+.f8People{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.f8Card{position:relative;border:2px solid #bddff9;border-radius:20px;background:#f7fbff;color:#16446b;min-height:49px;box-shadow:0 3px #d4e9fa;padding:9px 14px;font:540 clamp(20px,2vw,24px)/1.2 var(--display)}
+.f8Person{background:white;padding:10px 6px 8px;flex-direction:column;gap:5px}
+.f8Person>div{display:grid;place-items:center;width:100%;height:var(--f8H,174px)}
+.f8 .f8Outfit{width:min(100%,calc(var(--shape) * var(--f8H,174px)));border-radius:8px;box-shadow:none}
+.f8Person b{font-weight:inherit;background:#eaf5ff;color:#135985;border-radius:22px;padding:4px 18px}
+.f8Person>span{position:absolute;top:8px;right:8px;width:28px;aspect-ratio:1;border-radius:50%;background:#07805e;color:white;font-size:18px;display:grid;place-items:center}
+.f8Card.f8Try{border-color:#ce525e;box-shadow:0 3px #f9b5c2;background:#fff1f3}
+.f8Card.f8Hint{border-color:#e4a214;box-shadow:0 3px #ffdfa0;background:#fff7d8}
+.f8Person.f8Right,.f8Person.f8Done{border-color:#29b58b;box-shadow:0 3px #b9f2dc;background:#e6fff4}
+.f8Person.f8Right b,.f8Person.f8Done b{color:white;background:#067c5a}
+.f8Fade,.f8Person.f8Done .f8Outfit{opacity:.55}
+.f8Bubble,.f8Note:not(:empty){border-radius:23px;padding:19px 15px;background:#eff7ff}
+.f8Bubble p,.f8Note{font:530 clamp(22px,2.15vw,27px)/1.26 var(--display);color:#143d72;margin-top:11px}
+.f8 .f8Note:not(:empty){background:#fff3ce;color:#7d4800;padding:12px 9px}
+.f8 .f8Note .translation{font-size:15px;margin:6px auto 0}
+.f8Panel .translation{font-size:16px;margin:8px auto 5px}
+.f8Report{margin:14px auto 7px;min-height:46px;color:#654191;font:520 clamp(19px,1.85vw,23px)/1.2 var(--display);background:#f5efff;border-radius:16px;padding:10px 14px}
+.f8Report .icon,.f8Card .icon,.f8Read .icon{width:22px;height:22px;color:#1067b7}
+.f8Lines{margin:17px auto 16px;grid-template-columns:minmax(0,1fr);gap:11px}
+.f8Lines .f8Card{justify-content:space-between;text-align:left}
+.f8Lines~.f8Report{margin-top:5px}
+.f8 .bigbtn.green{background:#047d55;--dark:#005538;margin:11px auto 4px;padding:11px 23px;display:inline-flex;font-size:20px}
+.f8 .bigbtn:hover:enabled,.f8 .lite:hover:enabled{transform:none}
+.f8All{grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;margin-top:15px}
+.f8All .f8Person{justify-content:start;gap:9px}
+.f8All .f8Person p{font-size:clamp(18px,1.78vw,22px);margin:auto}
+/* Gap-fill cards */
+.f8Board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:16px;align-items:center;background:#e0f7f6;border:2px solid #afe1df;box-shadow:0 4px #c9eae9;border-radius:25px;padding:20px;max-width:814px;margin:0 auto 17px;--f8H:244px}
+.f8Board.f8Card1{background:#fff0f8;border-color:#f7cde2;box-shadow:0 4px #ffe3ec}
+.f8Dress{width:100%;align-self:center}
+.f8Dress .f8Outfit{border-radius:20px;box-shadow:0 0 0 5px white}
+.f8Paper{background:white;border-radius:18px;box-shadow:0 4px #164f7020;padding:12px 9px 9px}
+.f8Read,.f8Blank{font:520 clamp(20px,1.88vw,23px)/1.3 var(--display);width:100%;text-align:left;justify-content:space-between;min-height:48px;padding:7px 12px;gap:4px;border-radius:12px}
+.f8Read span,.f8Blank span{min-width:0}
+.f8Read b,.f8Blank b{color:#007456;font-weight:550}
+.f8Blank b{color:#5c7190;white-space:nowrap}
+.f8Blank.f8Here{background:#fff5ce;color:#674a15}
+.f8Here b{color:#954800}
+.f8Paper .f8Name{font-size:clamp(22px,2vw,26px);color:#16598b;border-bottom:1px solid #d3e6f8;border-radius:12px 12px 0 0}
+.f8Game .f8WordBank h3{font-size:21px}
+.f8Bank{flex-wrap:wrap;margin:13px auto 20px;gap:12px}
+.f8Bank .f8Card{padding:11px 18px}
+.f8Bank .f8Card:disabled{background:#eef9f6;color:#3a7464;border-color:#c1e7dd;box-shadow:none}
+.f8Both{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:17px;margin-top:17px}
+.f8Both .f8Board{grid-template-columns:minmax(0,1fr);margin:0;padding:16px 11px;--f8H:154px;align-content:start}
+.f8Both .f8Read{font-size:clamp(18px,1.65vw,22px)}
+@media(hover:hover){
+ .f8Card:hover:enabled{border-color:#2489da}
+ .f8Read:hover{background:#eef6ff}
+ .f8Report:hover{color:#3b267c}
+}
+@media(max-width:940px){
+ .f8Match{gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .f8People{--f8H:143px;gap:11px}
+ .f8Board{padding:16px;--f8H:211px}
+ .f8Report,.f8Lines .f8Card{padding:10px}
+ .f8All{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:740px){
+ .f8Match,.f8Both{grid-template-columns:minmax(0,1fr);margin:auto;max-width:500px}
+ .f8People{--f8H:129px;gap:10px}
+ .f8Person{padding:7px 4px 6px;gap:2px;border-radius:16px}
+ .f8Person b{font-size:18px;padding:3px 11px}
+ .f8Bubble{padding:9px 10px}
+ .f8Bubble p{margin-top:5px}
+ .f8Report{font-size:18px;margin-top:12px}
+ .f8Counter{margin-bottom:13px}
+ .f8Board{gap:12px;--f8H:188px;grid-template-columns:minmax(0,1fr) minmax(0,2.65fr)}
+ .f8Paper{padding:7px}
+ .f8Read,.f8Blank{font-size:18px;padding:6px 8px}
+ .f8Bank .f8Card{padding:9px 11px;font-size:18px}
+ .f8Paper .f8Name{font-size:20px}
+ .f8Both .f8Board{--f8H:118px}
+}
+@media(max-width:540px){
+ .f8Counter{gap:6px}
+ .f8Counter>b,.f8Counter .cPart{font-size:16px;padding:7px 10px}
+ .f8Panel .translation{font-size:15px}
+ .f8People{--f8H:105px}
+ .f8Person>span{width:21px;top:5px;right:5px;font-size:15px}
+ .f8 .cControl{margin-top:10px;gap:7px}
+ .f8 .cControl button{padding:7px 9px}
+ .f8 .f8Board{padding:11px 8px;grid-template-columns:minmax(0,1fr);--f8H:123px}
+ .f8 .f8Read,.f8 .f8Blank{padding:5px 7px;min-height:42px}
+ .f8Bank{gap:8px;margin:10px auto 14px}
+ .f8Bank .f8Card{padding:9px 10px;min-height:45px}
+ .f8All .f8Person b{gap:5px}
+ .f8Card .icon,.f8Read .icon{width:17px;height:17px}
+}
+/* Exclude neighbouring sleeves, speech bubbles and fabric from each original crop. */
+.f8People [data-crop="47-267-251"]{clip-path:polygon(0 0,96% 0,96% 44%,100% 47%,100% 100%,0 100%)}
+.f8People [data-crop="47-438-231"]{clip-path:polygon(0 4%,36% 4%,40% 0,100% 0,100% 100%,0 100%,0 57%,8% 57%,8% 49%,0 49%)}

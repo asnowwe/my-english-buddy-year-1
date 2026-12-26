@@ -1,0 +1,113 @@
+/* Dress Up Time! */
+.unit8 .cStep[aria-pressed=true]{background:#ab2460;border-color:#99164f;box-shadow:0 3px #78143d;color:#fff}
+.unit8 .cStep[aria-pressed=true] b{background:white;color:#a11c55}
+.unit8 .cHero{max-width:505px}
+.unit8 .cHero[data-crop^="49-"]{max-width:365px}
+.unit8 .cPhoto .cDot{background:#ac175f;border:2px solid white}
+.unit8 .cPhoto .cDot.isPicked{background:#184789}
+.unit8 .cPhoto .cDot.cSeen{background:#007857}
+.unit8 .cModel{min-height:47px;font-size:clamp(17px,1.61vw,22px);padding:8px 11px;gap:7px}
+.unit8 .cModel span{min-width:0}
+.unit8 .cModel em{font-style:normal;color:#ad1b56}
+.unit8 .cHero+.cControl+.cPart{margin-top:8px}
+.unit8 :is(.d8Thumb,.d8Picture,.d8Face,.d8Event,.d8Pair,.d8Answer,.cMini,.toyOption,.toyClue){width:min(100%,calc(var(--th) * var(--shape)),var(--tw));max-height:none;flex-shrink:1}
+.unit8 .cMini,.unit8 .toyClue{--th:218px;--tw:344px}
+.unit8 .toyOption{--th:162px;--tw:215px}
+.unit8 .toyWithTag .toyClue{--th:187px;--tw:275px}
+.unit8 .toyHint{outline:4px solid #ffb011;outline-offset:2px}
+.unit8 #cSum{font:540 clamp(22px,2.4vw,34px)/1.2 var(--display);margin:13px auto;max-width:705px}
+.unit8 #cSum em{font-style:normal;color:#af1956}
+.unit8 .cAns{font-size:clamp(20px,2.3vw,30px);padding:10px 13px;min-width:0}
+.unit8 .cChoices{align-items:stretch}
+.unit8 .d8Gallery{align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1.24fr)}
+.d8Gallery .cArt{position:sticky;top:75px}
+.unit8 .d8Gallery h3{font:540 20px/1.15 var(--display);margin:17px auto 0;color:#9c265d}
+.d8Picture{--th:266px;--tw:410px}
+.d8G79 .d8Picture,.d8G84 .d8Picture{--th:335px;--tw:408px}
+.d8G87 .d8Picture{--tw:220px;--th:202px}
+.d8Pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.d8Thumb{--th:60px;--tw:64px;box-shadow:none;border-radius:9px;flex:none!important;margin:0}
+.cModel:has(.d8Thumb) .icon{display:none}
+.unit8 .d8G79 .cModel,.unit8 .d8G87 .cModel,.d8G85 .d8Pairs .cModel{background:white;font-size:clamp(17px,1.5vw,22px);padding:6px}
+.d8Cue{color:#783862;margin:12px auto 3px;font-size:16px;font-weight:720}
+.d8Mix,.d8WashPair{display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,20px);margin:8px auto}
+.d8Pair{--th:96px;--tw:116px}
+.d8Mix{background:#f5f8ff;padding:14px;border-radius:22px;font:530 clamp(18px,2.1vw,24px) var(--display)}
+.d8Mix>div{display:grid;gap:5px;justify-items:center;min-width:60px}
+.d8Mix strong{display:grid;place-items:center;height:58px;width:58px;font-size:34px;border:2px dashed #739ac7;border-radius:100%;background:white}
+.d8Swatch{display:inline-block;border:1px solid #29497140;box-shadow:inset 0 -3px #3c21471a,0 2px 4px #1c2d5418;width:25px;height:25px;border-radius:50%;flex-shrink:0}
+.d8Mix .d8Swatch{height:55px;width:55px}
+.d8Cast .cAns{flex-direction:column;background:white;width:min(44%,200px);gap:6px}
+.d8Face{--th:138px;--tw:177px}
+.d8Answer{--th:147px;--tw:233px}
+.d8Script{text-align:left;background:#f1f7ff;border-radius:21px;padding:12px 18px;display:grid;gap:14px}
+.d8Script p{font:510 clamp(20px,2.15vw,29px)/1.3 var(--display);margin:0}
+.d8Script b{display:block;color:#a71c55;font-size:.8em}
+.d8Script .lite{justify-self:start}
+.d8Order{max-width:970px}
+.d8Deck{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:start;margin:18px auto}
+.d8Deck.d8Four{grid-template-columns:repeat(4,minmax(0,1fr));max-width:805px}
+.d8Slot{display:grid;justify-items:center;gap:10px;min-width:0}
+.d8EventBtn{width:100%;padding:8px;border:2px solid #bbdaf6;border-radius:20px;background:#f9fbff;box-shadow:0 4px #dbeaf9;display:grid;grid-template-rows:1fr auto;gap:8px;justify-items:center;align-items:center;position:relative}
+.d8EventBtn b{position:absolute;top:-9px;left:-5px;z-index:1;background:#ffda75;border:2px solid white;font:600 19px var(--display);border-radius:50%;width:33px;height:33px;display:grid;place-items:center;color:#66390b}
+.d8EventBtn strong{font:600 22px var(--display);color:#774672;background:white;border:2px dashed #e49abf;border-radius:13px;padding:2px 16px}
+.d8EventBtn.d8Picked{background:#edfff7;box-shadow:0 4px #b7e5d5;border-color:#1d9c77;opacity:1}
+.d8Picked strong{background:#0a7858;border:2px solid #0a7858;color:white}
+.d8Event{--th:211px;--tw:172px;border-radius:12px;box-shadow:none}
+.d8Deck:not(.d8Four) .d8Slot .d8EventBtn{grid-template-rows:140px auto}
+.d8Deck:not(.d8Four) .d8Event{--th:140px}
+#d8Trail{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+#d8Trail span{display:flex;align-items:center;gap:5px;background:#eaf7ff;padding:4px 10px;border-radius:12px}
+#d8Trail b{color:#0854a6}
+.d8Write{max-width:880px}
+.d8Page{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:18px;align-items:center;padding:17px;background:#f3fbf0;border:2px dashed #82cfa6;border-radius:20px}
+.d8Text{font:500 clamp(20px,2.1vw,27px)/1.4 var(--display);text-align:left}
+.d8Text p{margin:6px 0}
+.d8Now,.d8Filled{padding:0 5px;border-radius:8px;font-weight:550;color:#944302;background:#ffe094}
+.d8Filled{background:#c6f4da;color:#005b45}
+#d8Copy{margin-top:15px;font-size:18px}
+@media(max-width:890px){
+ .unit8 .d8Gallery{grid-template-columns:minmax(0,1fr);gap:15px}
+ .d8Gallery .cArt{position:static}
+ .d8Picture{--th:188px;--tw:318px}
+ .d8Gallery .cWork{width:100%}
+ .d8Deck:not(.d8Four){grid-template-columns:repeat(3,minmax(0,1fr))}
+ .d8G79 .d8Picture,.d8G84 .d8Picture{--th:280px}
+}
+@media(max-width:650px){
+ .unit8 .cStep{padding-left:1px;padding-right:1px}
+ .unit8 .cAns{font-size:19px;min-height:50px;padding:10px 9px;max-width:100%}
+ .unit8 .toyPhotos .cAns{width:46%;padding:6px}
+ .unit8 .cChoices{gap:9px}
+ .unit8 .cMini,.unit8 .toyClue{--th:170px;--tw:279px}
+ .unit8 .cModel{padding:8px;font-size:18px}
+ .unit8 .toyOption{--th:118px}
+ .unit8 #cRead{padding:10px;gap:6px}
+ .unit8 #cRead strong{font-size:22px}
+ .unit8 #cRead .cSlow{font-size:16px;padding:8px}
+ .unit8 .d8Pairs{gap:8px}
+ .d8Thumb{--th:52px;--tw:48px}
+ .unit8 .d8G79 .cModel,.unit8 .d8G87 .cModel,.unit8 .d8G85 .d8Pairs .cModel{font-size:16px;gap:6px}
+ .d8Page,.d8Deck.d8Four,.d8Deck:not(.d8Four){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .d8Page{display:block;padding:10px}
+ .d8Page .d8Picture{--th:130px}
+ .d8Text{font-size:20px}
+ .d8Deck .d8Slot .d8EventBtn,.d8Deck:not(.d8Four) .d8Slot .d8EventBtn{grid-template-rows:116px auto}
+ .d8Deck .d8Event,.d8Deck:not(.d8Four) .d8Event{--th:116px}
+ .d8Mix{padding:9px;gap:7px;font-size:16px}
+ .d8Mix .d8Swatch,.d8Mix strong{width:40px;height:40px}
+ .d8Slot .lite{font-size:16px}
+ .d8Cast .cAns{width:44%;font-size:18px}
+ .unit8 .d8Gallery .cArt{min-width:0}
+}
+@media(max-width:364px){
+ .unit8 .d8Pairs .cModel:has(.d8Thumb){flex-direction:column;text-align:center}
+ .unit8 .d8Pairs .cModel{font-size:16px}
+ .d8Mix>div{min-width:49px}
+}
+/* Cover the printed label while pupils identify the item by number.
+   Hide dots reveals the original word and keeps the whole picture tappable. */
+.unit8 .cHero[data-crop^="44-"] .cDot{width:var(--label,14%);aspect-ratio:auto;height:6%;min-height:23px;font-size:clamp(14px,1.55vw,18px);border-radius:999px}
+.unit8 .cHero[data-crop^="44-0-"] .cDot[data-n="1"]{--label:11%}
+.unit8 .cHero[data-crop^="44-0-"] .cDot[data-n="5"],
+.unit8 .cHero[data-crop^="44-600-"] .cDot:is([data-n="1"],[data-n="4"],[data-n="5"]){--label:17%}

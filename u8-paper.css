@@ -1,0 +1,55 @@
+@media print{
+ .u8Paper .u1Body{gap:1mm}
+ .u8Paper .u8Cards{align-items:end;gap:2mm;font-size:14pt}
+ .u8Paper .u8Cards>div{flex:1 1 0;min-width:0;text-align:center}
+ .u8Paper .bookCrop{border-radius:2mm;filter:none}
+ .u8Paper .u8Cards .bookCrop{margin:0 auto 1mm}
+ .u8Paper .u8List{display:grid;gap:2mm;font-size:15pt;padding-left:6mm}
+ .u8Paper .u8List>div{display:flex;align-items:baseline}
+ .u8Paper .u8List b{display:inline-block;width:8mm;font-size:12pt;color:#555}
+ .u8Paper .u8List strong{font-weight:550}
+ .u8Paper .u8Choose{flex:1;gap:4mm;align-items:baseline}
+ .u8Paper .u8Choose>span:last-child{white-space:nowrap}
+ .u8Paper .u8Centre{display:block;text-align:center;margin:1mm 0;font-size:15pt}
+ .u8Paper .paperBank{margin:0 0 1.5mm}
+ .u8Paper .numberBox{width:9mm;height:9mm}
+ .u8Paper .u8Scene{position:relative}
+ .u8Paper .u8Scene b{position:absolute;display:grid;place-items:center;height:5.3mm;box-shadow:inset 0 0 0 .3mm #222;border:.3mm solid white;border-radius:1.5mm;font:600 10pt var(--display);background:white}
+ .u8Paper .u8Parts{width:52mm;display:grid;gap:1.5mm}
+ .u8Paper .u8Two{display:grid;grid-template-columns:1fr 1fr;gap:1mm 7mm;padding:0 4mm;margin:1mm auto 2mm}
+ .u8Paper .u8Blanks{display:grid;gap:1.5mm;font-size:15pt}
+ .u8Paper .u8Blanks .handLine{height:8.5mm}
+ .u8Paper .u8Path{border:.9pt solid #666;border-radius:3mm;gap:0}
+ .u8Paper .u8Path>div{padding:1mm 0}
+ .u8Paper .u8Path>div+div{border-left:.8pt solid #777}
+ .u8Paper .u8Cell{font-size:13pt;color:#444;padding:1mm}
+ .u8Paper .u8Cell .numberBox{width:7mm;height:7mm;margin-left:3mm}
+ .u8Paper .u8Speech{display:grid;grid-template-columns:auto auto;gap:1mm 5mm;padding:2mm 3mm 0}
+ .u8Paper .u8Speech .paperRow,.u8Paper .u8Grid .paperRow,.u8Paper .u8Step .paperRow{justify-content:start;gap:3mm;font-size:14pt}
+ .u8Paper .u8Speech .paperRow:last-child{grid-column:1/-1}
+ .u8Paper .u8Sounds{display:grid;grid-template-columns:repeat(4,1fr);font-size:19pt;text-align:center;gap:4mm}
+ .u8Paper .u8Shirt{width:24mm;height:21mm;fill:none;stroke:#444;stroke-width:1.5}
+ .u8Paper .u8Colour{justify-content:space-around}
+ .u8Paper .u8Step,.u8Paper .u8Colours{display:grid;grid-template-columns:repeat(2,1fr);gap:3mm 6mm}
+ .u8Paper .u8Grid{display:grid;grid-template-columns:repeat(2,1fr);gap:3mm 7mm}
+ .u8Paper .u8Mix{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;text-align:center;padding-top:2mm}
+ .u8Paper .u8Colours{font-size:14pt}
+ .u8Paper .u8Draw{border:.9pt dashed #444;border-radius:3mm;width:63mm;height:46mm}
+ .u8Paper .u8Detective{font-size:13pt}
+ .u8Paper[data-page="86"] .u8Two{grid-template-columns:repeat(3,1fr)}
+ .u8Paper[data-page="77"] .u8Scene b{height:4.8mm;font-size:10.5pt}
+ .u8Paper[data-page="78"] .u8Path{align-items:start}
+ .u8Paper[data-page="78"] .u8Path .bookCrop{margin:0 auto}
+ .u8Paper[data-page="78"] .u8Path>div{display:grid;grid-template-rows:12mm 18mm;align-items:center}
+ .u8Paper[data-page="78"] .paperTalk,.u8Paper[data-page="83"] .paperTalk{gap:.5mm;padding:1.5mm 4mm}
+ .u8Paper[data-page="83"] .paperTalk .handLine{height:7mm}
+ .u8Paper[data-page="83"] .paperBank{font-size:14pt}
+ .u8Paper[data-page="84"] .bookCrop{margin:0 auto 1mm}
+ .u8Paper .u8Colour .bookCrop{margin:0}
+ .u8Paper .u8Water{justify-content:center;gap:6mm;margin-top:2mm;font-size:14pt}
+ .u8Paper .u8Water .bookCrop{margin:0}
+ .u8Paper[data-page="84"] .u8Cards>div:nth-child(2) .bookCrop{clip-path:polygon(0 9%,43% 9%,43% 0,100% 0,100% 100%,0 100%)}
+ .u8Paper[data-page="84"] .u8Cards>div:nth-child(3) .bookCrop{clip-path:polygon(0 15%,20% 15%,26% 8%,26% 0,100% 0,100% 100%,0 100%)}
+
+ .u8Paper[data-page="80"] .u8Cards .bookCrop{clip-path:polygon(0 12%,8% 12%,15% 9%,19% 0,100% 0,100% 100%,0 100%)}
+}
