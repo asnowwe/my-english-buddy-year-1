@@ -9,7 +9,7 @@ Aplikasi latihan Bahasa Inggeris untuk murid Tahun 1, dengan panduan ringkas dal
 ## Untuk murid
 
 1. Pilih **Start learning** atau cari nombor halaman dalam **Go to page**.
-2. Untuk Unit 1 dan 2, cuba **Class**. Pilih **Explore** untuk latihan bergambar. Gunakan **Easy** untuk latihan ringkas atau **More** untuk aktiviti lanjutan.
+2. Untuk Unit 1 hingga 3, cuba **Class**. Pilih **Explore** untuk latihan bergambar. Gunakan **Easy** untuk latihan ringkas atau **More** untuk aktiviti lanjutan.
 3. Selepas selesai satu halaman, semak bintang di **My Stars**. Tekan **Keep learning** untuk menyambung latihan.
 
 ## Unit 1 · Hello, Friends!
@@ -50,6 +50,22 @@ Pilih **Class** untuk lima aktiviti pada setiap halaman 10–21. Panduan guru da
 | 20–21 | Cuba soalan dan peraturan dahulu. [Main dalam dua pasukan](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/21/class/3). Guru menyemak jawapan lisan. |
 
 Butang **Play all** membolehkan guru memberi contoh. Murid menekan sendiri kad untuk melengkapkan langkah. Jika tiada rakaman, aplikasi menggunakan suara bahasa Inggeris peranti atau memaparkan teks untuk dibaca oleh guru. Satu surihan yang betul mencukupi untuk langkah **Trace**. Pilih perkataan lain untuk berlatih lagi.
+
+## Unit 3 · Playtime
+
+[Buka Unit 3](https://asnowwe.github.io/my-english-buddy-year-1/#unit/3) · [Demo kelas](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/22/class) · [Teacher’s Guide · Unit 3 (PDF)](handouts/Teacher_Guide_Unit_3.pdf)
+
+Buka **Teacher guide** untuk rancangan 20 minit dalam bahasa Inggeris bagi setiap halaman. Setiap rancangan disertakan objektif, bahan, contoh dialog, aktiviti berpasangan, semakan pembelajaran, bantuan, pengayaan dan jawapan. Kod QR membuka demo tanpa mengubah kemajuan murid. Pilih **Print** untuk satu lembaran A4 atau set lengkap halaman 22–31.
+
+| Halaman | Aktiviti |
+| --- | --- |
+| 22–23 | Tekan mainan di kedai untuk mendengar sebutan, ikut rentak *Fun Toys* dan kira tiga biji congkak. |
+| 24–25 | Padankan mainan kegemaran empat murid. Baca cerita kotak mainan dan [bina lima perkataan](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/25/class/3). |
+| 26–27 | Bandingkan empat pasangan mainan. Gunakan *a* atau *an* dan bina lapan label mengikut warna. |
+| 28–29 | Susun empat gambar cerita, semak enam pernyataan dan berikan sebab memilih mainan. |
+| 30–31 | Lengkapkan simulasi mesej kelas dan [pilih hadiah Ming](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/31/class/3) berdasarkan tiga petunjuk. Tiada mesej dihantar kepada orang lain. |
+
+Murid boleh menunjukkan jawapan dahulu dan mengikut sebutan guru. Gunakan **Slow** untuk sebutan perlahan dan **BM** untuk bantuan bahasa Melayu. Murid boleh merakam serta mendengar semula suara sendiri. Guru menilai sebutan semasa aktiviti lisan.
 
 ## Latihan bergambar mengikut halaman
 

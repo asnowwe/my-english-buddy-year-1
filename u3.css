@@ -1,0 +1,96 @@
+/* Playtime */
+.unit3 .cStep[aria-pressed=true]{background:#7242ba;border-color:#6237a9;color:white;box-shadow:0 4px #512a95}
+.unit3 .cStep[aria-pressed=true] b{background:white;color:#673aaa}
+.unit3 .cHero{max-width:381px}
+.unit3 .cPhoto .cDot{background:#633bac}
+.unit3 .cPhoto .cDot.cSeen,.unit3 .cPhoto .toySpot.cCorrect{background:#008361}
+.unit3 .cPhoto .cDot.isPicked{background:#462187}
+.unit3 .cModel{min-height:46px;padding:8px 11px;gap:8px}
+.unit3 .cModel span{min-width:0}
+.toyGallery em,.toyRed{color:#bc2750;font-style:normal}
+.unit3 :is(.toyClue,.toyFeature,.toyOption,.toyPairPic,.toyAvatar,.toyMini,.cMini){
+ width:min(100%,calc(var(--th) * var(--shape)),var(--tw));max-height:none;flex-shrink:1
+}
+.toyClue,.unit3 .cMini{--th:225px;--tw:343px}
+.toyFeature{--th:294px;--tw:423px}
+.toyOption,.toyMini{--th:151px;--tw:199px;box-shadow:none}
+.toyMini{--th:98px;--tw:207px}
+.toyAvatar{--th:82px;--tw:88px;box-shadow:none}
+.toyTwin,.toyPairDemo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
+.toyRelative{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;min-width:0;height:190px;border:2px solid #e1e6ff;border-radius:22px;background:white;padding:12px}
+.toyRelative.toyLit{border-color:#eeae18;box-shadow:0 0 0 4px #ffedac}
+.toyPairPic{--th:152px;--tw:214px;box-shadow:none}
+.toyPalette,.toyCaption,.toyPrompt{display:flex;align-items:center;justify-content:center;gap:10px}
+.toyPalette{margin:20px auto 5px}
+.toyPalette i{display:block;height:31px;width:31px;border-radius:50%}
+.toyPalette .lit{outline:3px solid #6235b9;outline-offset:3px}
+.toyCaption .toyAvatar{--th:54px;--tw:54px;margin:0 0 9px}
+.toyQuiz .cListen{margin:12px auto}
+.toyQuiz .cAns{max-width:47%;padding:11px 18px;font-size:clamp(20px,2.2vw,30px);min-width:0;overflow-wrap:normal;min-height:59px}
+.toyQuiz .cRound{margin-bottom:7px}
+.toyWithTag .toyClue{margin:0;--th:144px;--tw:226px}
+.toyTag{color:#593589;font:550 23px var(--display);padding:8px 14px;background:#f1e9ff;border-radius:15px}
+.toyPhotos .cAns{width:min(46%,245px);padding:9px}
+.toyCompare .cAns{background:white}
+.toyCompare .cAns.cCorrect{border-color:#099961}
+.toyTwoRows .toyClue{--th:96px;--tw:100px}
+.toyTwoRows .toyOption{--th:120px}
+.toyQuiz #cSum{max-width:850px;margin-inline:auto;font-size:clamp(24px,2.5vw,32px)}
+.toyCover{position:absolute;border-radius:14px;background:#faebca}
+.unit3 .toyHint{outline:4px solid #fab90c;outline-offset:2px}
+.unit3 .cPhoto .toySpot{width:clamp(32px,4vw,42px);font-size:21px}
+.toyBoard,.toyRack,.toySlots{margin:18px auto;display:flex;align-items:center;justify-content:center;gap:12px}
+.toyBoard{max-width:400px;padding:13px 16px 18px;border-radius:64px;background:#be753b;box-shadow:inset 0 4px #f6c889,inset 0 -6px #784122}
+.toyHole{width:26%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:#70381a;box-shadow:inset 2px 6px 4px #401d0f,0 3px 0 #ffc77e;border:0}
+.toyHole:disabled{opacity:1}
+.toyHole[aria-pressed=true] span{display:grid;place-items:center;width:75%;aspect-ratio:1;border-radius:100%;background:radial-gradient(circle at 26% 20%,#f5ffff 1%,#62d8ff 14%,#2886df 60%,#104e91);font:600 clamp(22px,2.4vw,34px) var(--display);color:white;text-shadow:0 2px 3px #15487a}
+.toyRack{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:780px;align-items:stretch}
+.toyChild,.toyMatch{color:#183a5d;border:2px solid #c7def4;display:flex;flex-direction:column;align-items:center;gap:6px;background:white;padding:9px 5px;box-shadow:0 4px #d2e7f8;border-radius:18px;font:550 clamp(17px,1.9vw,24px)/1.12 var(--display);min-width:0;overflow-wrap:anywhere}
+.toyMatch .toyOption{--th:90px;--tw:150px}
+.unit3 :is(.toyChild,.toyMatch)[aria-pressed=true]{background:#fff7d9;border-color:#e8ac0e;box-shadow:0 4px #f9d86a}
+.unit3 :is(.toyChild,.toyMatch):disabled{opacity:1;color:#166245;background:#e6faef;border-color:#6dbf96;box-shadow:none}
+#toySpeech,.unit3 #toyRetell{display:grid;justify-content:center;gap:6px;max-width:610px;margin:auto}
+.unit3 #toyRetell .cLine{font-size:20px}
+#toySpeech .cLine{font-size:clamp(18px,2.2vw,25px);text-align:center}
+.toySlots{padding:9px;border-radius:18px;background:#f2edff;max-width:680px;min-height:67px;flex-wrap:wrap;gap:8px}
+.toySlots span,.toySlots i{min-width:17%;min-height:36px;display:block;border-radius:9px;font:550 clamp(22px,2.2vw,31px) var(--display);background:#fff;padding:5px}
+.toySlots i{border-bottom:3px dashed #9b88ca}
+.toySpell .toySlots span,.toySpell .toySlots i{min-width:13%}
+.toyTiles .cAns{min-width:60px;max-width:100%;min-height:52px;font-size:clamp(22px,2.3vw,29px);padding:9px 14px}
+.toyTiles .cAns.cCorrect{opacity:.54}
+@media(max-width:790px){
+ .unit3 .cHero{max-width:315px}
+ .unit3 .cSplit{gap:12px}
+ .toyHunt .cQuiz{grid-row:1}
+ .toyFeature,.unit3 .cMini,.toyClue{--th:189px;--tw:306px}
+ .toyRelative{height:145px}
+ .toyPairPic{--th:118px;--tw:173px}
+ .unit3 .toyTwin .cModel{font-size:17px;padding:8px 6px}
+}
+@media(max-width:540px){
+ .toyRack{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px auto}
+ .toyRack .toyAvatar,.toyRack .toyOption{--th:58px;--tw:97px}
+ .toyChild,.toyMatch{padding:7px}
+ .toyQuiz .cAns{padding:8px}
+ .toyPhotos .cAns{padding:6px;width:46%}
+ .toyOption{--th:104px}
+ .toyTwin{gap:8px}
+ .unit3 .toyTwin .cModel{gap:4px}
+ .toyTwin .cModel b{width:18px;height:18px;font-size:12px}
+ .toyTwin .cModel .icon{width:14px}
+ .unit3 .toyTiles .cAns{min-width:36px;padding:7px 9px}
+ .unit3 .toySlots{gap:4px}
+ .toyQuiz:not(.toyPhotos) .cAns{max-width:100%;min-width:72px}
+ .toyRelative{padding:5px}
+ .toyBoard{gap:10px}
+}
+
+/* Cover adjacent print without cropping the key ring and the handlebar. */
+.unit3 [data-crop="18-971-476"]::after,.unit3 [data-crop="17-79-622"]::after,
+.unit3 [data-crop="17-700-1"]::after,.unit3 [data-crop="17-1026-456"]::after{
+ content:"";position:absolute;background:white;inset:63% 0 0 56%
+}
+.unit3 [data-crop="17-79-622"]::after{inset:11% 55% 69% 16%;background:#c79766;border-radius:10px}
+.unit3 [data-crop="17-700-1"]::after{inset:81% 25% 0 39%;background:#7b4a32;border-radius:7px 7px 0 0}
+.unit3 [data-crop="17-1026-456"]::after{inset:80% 73% 0 0;background:#dbaa78;border-radius:0 7px 0 0}
+.unit3 .cQuiz>.film{margin:10px auto}

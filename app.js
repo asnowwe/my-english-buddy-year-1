@@ -355,7 +355,7 @@ function soundBank(){
  const numbers=current.id==='3',items=numbers?'one two three four five six seven eight nine ten'.split(' '):[...('abcdefghijklmnopqrstuvwxyz')];
  dialog(numbers?'Count to ten':'A to Z',`<div class="soundbank"><p>Tap a card and say it back.</p><div class="soundgrid ${numbers?'numgrid':''}">${items.map((word,i)=>`<button class="tile" data-do="phon" data-key="${word}">${numbers?`<b>${i+1}</b><span>${word}</span>`:`<b>${word.toUpperCase()} ${word}</b>`}</button>`).join('')}</div></div>`,'wordbank')
 }
-function openBook(full=classOn&&[1,10,11,20,21].includes(+current?.id),zoom=false){
+function openBook(full=classOn&&[1,10,11,20,21,22,23,28,29].includes(+current?.id),zoom=false){
  const id=current.id;
  dialog(`${icon('book')} ${pgLabel(id)}`,`<div class="readerTools">${side(id)!=='single'?`<button class="lite" data-do="spread" data-i="${full?0:1}">${icon('book')}${full?'One page':'Both pages'}</button>`:''}<button class="lite" data-do="zoom" data-i="${full?1:0}" data-zoom="${zoom?0:1}">${icon('zoom')}${zoom?'Fit page':'Zoom in'}</button></div>
  <div class="reader ${zoom?'zoomed':''}">${bookImg(id,full)}</div>`,'bookmodal')
@@ -652,6 +652,9 @@ function help(){
  <h3>Unit 2 · My Happy Classroom</h3>
  <p>Use <b>Class</b> on pages 10–21. Explore the classroom, act out Ming’s story, follow instructions and build sentences. Rehearse the board questions on page 20, then play in two teams on page 21. Choose <b>Print</b> for one worksheet or all twelve. The teacher guide includes the answers.</p>
  <div class="row">${guidePDF(10)}${demoMode?'':'<a class="lite" href="?demo=1#page/10/class" target="_blank" rel="noopener">Class demo</a>'}</div>
+ <h3>Unit 3 · Playtime</h3>
+ <p>On pages 22–31, choose <b>Class</b> to explore toys, read picture words, compare sizes and colours and act out a story. Use <b>Karaoke</b> on pages 22 and 23 for the chant. On pages 30 and 31, pupils complete a pretend class chat. The messages stay on the screen and are never sent. Choose <b>Print</b> for one worksheet or all ten.</p>
+ <div class="row">${guidePDF(22)}${demoMode?'':'<a class="lite" href="?demo=1#page/22/class" target="_blank" rel="noopener">Class demo</a>'}</div>
  <h3>Teaching with the textbook</h3>
  <p>Choose <b>My Units</b> or enter the printed page number in <b>Go to page</b>. The opening picture belongs to the unit that starts on the right. Look in <b>Book extras</b> for the opening pages and page 112.</p>
  <p>The skills for each activity appear at the top. Tap <b>Book</b> to open the textbook and <b>Both pages</b> to view a full spread. Select <b>BM</b> to show or hide Malay support for pupils. Use <b>Class demo</b> to practise in a separate tab without changing pupils’ progress.</p>

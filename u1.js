@@ -16,7 +16,7 @@ const sayTile=(s,label=esc(s),cls='cLine')=>cButton('say',label+icon('sound'),0,
 const cm=(t,cl='')=>'<p lang="ms" class="translation '+cl+'">'+esc(t)+'</p>';
 const cPick=(b,s)=>b.classList.toggle('isPicked',s);
 function cPhoto([n,x,y,w,h],alt,inside='',cl=''){
- return `<div class="cPhoto ${cl}" style="aspect-ratio:${w}/${h};--shape:${w}/${h}"><img draggable="false" src="pages/${n}.jpg" alt="${esc(alt)}" style="width:${120000/w}%;left:${-100*x/w}%;top:${-100*y/h}%">${inside}</div>`
+ return `<div class="cPhoto ${cl}" data-crop="${n}-${x}-${y}" style="aspect-ratio:${w}/${h};--shape:${w}/${h}"><img draggable="false" src="pages/${n}.jpg" alt="${esc(alt)}" style="width:${120000/w}%;left:${-100*x/w}%;top:${-100*y/h}%">${inside}</div>`
 }
 const cFace=n=>cPhoto(u1People[n],'','', 'cFace');
 const cTitle=([h,t])=>'<h2>'+esc(h)+'</h2>'+cm(t);
@@ -59,6 +59,7 @@ function renderClass(){
  const id=current.id,u=current.unit,b=cb(),skillsByStep=b.stepSkills||[b.skills,cp()===9?'PLR':'LR',cp()===8?'WS':cp()===9?'PR':'LS','W','LS'];
  choices={index:0,seen:new Set(),hits:new Set(),errors:0,round:0,group:0,selected:0,advancing:false};
  const c=choices;
+ if(cp()===29&&step===4&&session.toyPlan)c.group=session.toyPlan.index;
  let sideTools=cHelp()+classPrintMenu()+'<button data-do="bm" class="lite bm '+(shownBM?'selected':'')+'" aria-label="Panduan Bahasa Melayu" aria-pressed="'+shownBM+'">BM</button><button data-do="book" class="lite">'+icon('book')+'Book</button>';
  app.innerHTML=`<div class="wrap lesson pdpLesson classRoom unit${u.id} ${shownBM?'':'noBM'}" style="--unit:${u.colour}">
  <div class="pdpTop"><a class="unitBack" href="#unit/${u.id}">${icon('grid')}Unit ${u.id}</a><span class="pageid">Page ${id}</span><h1>${esc(b.title)}</h1><div class="tags">${tags(skillsByStep[step])}</div></div>
@@ -70,7 +71,7 @@ function renderClass(){
  ${cButton('redo',icon('undo')+'Restart',0,'textbtn')}
  ${cp()<u.last?cGo(cp()+1,'Page '+(cp()+1)+' →','textbtn'):'<a class="textbtn" href="#unit/'+u.id+'">Unit '+u.id+' →</a>'}</div></div>`;
  classMeter();
- if(step===0){if(b.gallery)u2Gallery();else cLearn()}
+ if(step===0){if(u.id===3&&b.gallery)u3Gallery();else if(b.gallery)u2Gallery();else cLearn()}
  if(step===1)cPractice();
  if(step===2)cPlay();
  if(step===3){c.words=cb().trace;cDraw(c.words[0])}
@@ -120,7 +121,8 @@ function cLearn(){
  const aside=byGroup?`<div class="cLetters ${n===9?'cWords':''}">${bank}</div>`:cPhoto(b.clip,b.title,dots,'cHero');
  const buttons=cButton('playAll',icon('play')+'Play all',0,'lite','aria-pressed="false"')+(dots&&!ordered?cButton('hide','Hide dots',0,'lite','aria-pressed="false"'):'');
  const need=byGroup?b.groups.length:lines.length;
- cZone().innerHTML=`<div class="cSplit"><div class="cArt">${aside}<div class="cControl">${buttons}${cProgress()}</div></div>
+ const song=n===22||n===23?u3Film():'';
+ cZone().innerHTML=`<div class="cSplit"><div class="cArt">${aside}<div class="cControl">${buttons}${cProgress()}${song}</div></div>
  <div class="cWork">${cTitle(b.intro)}${byGroup?'':bank}<div id="cRead" role="status"></div>
  ${byGroup?'<div class="cChecklist">'+b.groups.map((v,i)=>'<span>'+(n===9?'satp'[i]:v[0]+'–'+v[v.length-1])+'</span>').join('')+'</div>'+cm(n===9?'Cuba satu daripada setiap baris. Huruf awal arm ialah a, tetapi bunyinya berbeza daripada apple.':'Cuba sekurang-kurangnya satu huruf daripada setiap baris.'):''}
  </div></div>`;
@@ -134,7 +136,7 @@ function cLearn(){
    const people={1:[[274,300],[748,491],[956,498],[854,594]],2:[[93,227],[194,253],[296,253],[394,249],[495,252]],4:[[145,282],[235,282]],5:[[833,200],[975,199],[801,298],[1019,293]]};
    const coords=b.points||people[n]||lines.map(row=>row.slice(2,4));
    const [dist,k]=coords.map(([a,b],j)=>[Math.hypot(tx-a,(ty-b)*.63),j]).sort((u,v)=>u[0]-v[0])[0];
-   if(dist<(n===1?150:n===3?75:94))$$('button',panel)[k].click()
+   if(dist<(b.radius||(n===1?150:n===3?75:94)))$$('button',panel)[k].click()
   })
  }
  cUpdateMeter(0,need);cModel(0,false)
@@ -156,8 +158,8 @@ function cModel(i,play=true,rate=1,auto=false){
   if(k===i&&play&&!auto)e.classList.add('cSeen')
  });
  $$('.cChecklist span').forEach((e,k)=>e.classList.toggle('cSeen',c.seen.has(k)));
- if(b.gallery)u2Focus(i);
- const big=b.gallery?u2Mark(b.gallery[i]):n===9?'<em>'+esc(s[0])+'</em>'+esc(s.slice(1)):esc(s);
+ if(b.gallery){if(current.unit.id===3)u3Focus(i);else u2Focus(i)}
+ const big=b.gallery?(current.unit.id===3?u3Mark(b.gallery[i]):u2Mark(b.gallery[i])):n===9?'<em>'+esc(s[0])+'</em>'+esc(s.slice(1)):esc(s);
  $('#cRead').innerHTML=`<div><strong>${big}</strong>${m?cm(m):''}</div>${cButton('repeat',icon('slow')+'Slow',i,'cSlow')}`;
  cUpdateMeter(c.seen.size,b.groups?b.groups.length:c.list.length)
 }
@@ -180,6 +182,7 @@ const cpSafe=c=>c.list.length===10?3:0;
 const cOptions=(q,opts,view=w=>esc(w))=>'<div class="cChoices">'+opts.map((w,i)=>cButton('answer',view(w),i,'cAns')).join('')+'</div>';
 const cNr=(i,k)=>'<div class="cRound">'+(i+1)+' / '+k+'</div>';
 function cPractice(){
+ if(current.unit.id===3)return u3Practice();
  if(current.unit.id===2)return u2Question();
  const b=cb(),c=choices,n=cp(),q=b.sets[c.round],[prompt,right,other,hint,who]=q;
  c.opts=shuffle([right,other]);c.key=right;c.question=n===8?['I’m Jon.','I’m seven.','I like yellow.'][c.round]:prompt;c.hint=hint;
@@ -229,6 +232,7 @@ function cChoose(i,el){
  }
  if(n>=10)voice=c.model;
  speak(voice,1,el);cRoundDone(voice);
+ if(n>=22)u3Solved(el);
  if(n===10&&step===2)$$('.u2Spot').forEach(e=>e.disabled=true);
  const after=n>=10&&step===1&&cb().sets[c.round].after;
  if(after)$('#cDecision span').insertAdjacentHTML('afterend',sayTile(after,esc(after),'lite'))
@@ -245,6 +249,7 @@ function cRoundDone(reply){
 }
 
 function cPlay(){
+ if(current.unit.id===3)return u3Game();
  if(current.unit.id===2)return u2Game();
  const n=cp(),b=cb(),c=choices;
  const header=cTitle(b.play);
@@ -398,10 +403,11 @@ function cTalk(){
   const row=b.roles[c.group];
   select=b.roles.length>1?cTalkPick(b.roles.map(r=>r[0])):'';
   visual=cPhoto(row[1],row[0],'','cMini');
-  lines=row[2];role=row[3]||role
+  lines=row[2];role=row[3]||role;
+  if(n===29&&c.group===session.toyPlan?.index)lines=[...lines.slice(0,3),session.toyPlan.reason]
  }
  c.lines=lines;
- cZone().innerHTML=`<div class="cQuiz">${cTitle(b.talk)}${select}<div class="cConvo ${visual?'cSplit':''}">${visual?'<div>'+visual+'</div>':''}
+ cZone().innerHTML=`<div class="cQuiz">${cTitle(b.talk)}${select}${n===22||n===23?u3Film():''}<div class="cConvo ${visual?'cSplit':''}">${visual?'<div>'+visual+'</div>':''}
  <div class="cLines">${lines.map((s,i)=>n===8&&i===1&&!oneNames.includes(session.myCard?.name||'Jon')?'<div class="cLine"><b>2</b>'+esc(s)+'</div>':sayTile(s,'<b>'+role[i]+'</b><span>'+esc(s)+'</span>')).join('')}</div></div>
  <div class="cExit"><b>Your turn</b> · ${b.exit}</div>
  <div class="recbox"><div class="row"><button class="lite record" data-do="record">${icon('mic')}Record me</button><button class="lite" data-do="playback" id="playback" hidden>${icon('play')}My voice</button></div><p id="recHint">Optional · Only on this device</p></div>
@@ -440,11 +446,11 @@ async function u1PrintNow(all,unitId=current?.unit.id||1){
  if($('#u1Print'))return;
  stopVoice();if(modal.open)modal.close();
  const ids=all?units[unitId-1].pages:[current.id],el=document.createElement('div'),original=document.title;
- el.id='u1Print';el.innerHTML=ids.map(id=>unitId===2?u2Sheet(id):u1Sheet(id)).join('');document.body.append(el);
+ el.id='u1Print';const sheet=[u1Sheet,u2Sheet,u3Sheet][unitId-1];el.innerHTML=ids.map(id=>sheet(id)).join('');document.body.append(el);
  const tidy=()=>{el.remove();if(document.title.startsWith('Unit_'+unitId+'_'))document.title=original;window.removeEventListener('afterprint',tidy)};
  try{
   await Promise.all($$('img',el).map(e=>e.decode()));await document.fonts.ready;
-  document.title='Unit_'+unitId+'_'+(all?(unitId===2?'My_Happy_Classroom':'Hello_Friends'):'Page_'+ids[0]);window.addEventListener('afterprint',tidy);
+  document.title='Unit_'+unitId+'_'+(all?units[unitId-1].name.replace(/[^a-zA-Z ]/g,'').replaceAll(' ','_'):'Page_'+ids[0]);window.addEventListener('afterprint',tidy);
   window.print()
  }catch(e){tidy();toast('Semak sambungan dan cuba cetak semula.')}
 }
@@ -463,6 +469,7 @@ document.addEventListener('click',e=>{
  stopClassSequence();
  switch(k){
  case 'u2':u2Act(b,i);break;
+ case 'u3':u3Act(b,i);break;
  case 'step':case 'next':cStage(i);break;
  case 'redo':exercise();$('.cSteps').scrollIntoView({block:'start'});break;
  case 'paper':cPaperDialog();break;
