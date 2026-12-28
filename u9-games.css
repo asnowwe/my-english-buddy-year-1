@@ -1,0 +1,60 @@
+.j9Game{max-width:970px;margin:auto;text-align:center;color:#183b67}
+.j9Game h2,.j9Game h3{font:560 clamp(22px,2.25vw,31px)/1.22 var(--display);color:#153a6e;margin:10px auto}
+.j9Game h3{font-size:clamp(20px,2vw,27px)}
+.j9Game p{margin:6px auto;max-width:650px}
+.j9Row,.j9Track,.j9Slot{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin:13px auto}
+.j9Game button{min-width:0;line-height:1.2;overflow-wrap:anywhere;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:15px;padding:10px 14px;min-height:46px;font:520 clamp(18px,1.8vw,24px)/1.22 var(--display);border:2px solid #bed9ff;background:#f8fbff;color:#183b67;box-shadow:0 3px #cee5ff}
+.j9Game button:enabled:hover{border-color:#634cca;background:#edf0ff}
+.j9Game button:disabled,.j9Game [aria-pressed=true]{background:#edfbf6;border-color:#74d4ba;color:#066a54;box-shadow:0 2px #b1edda;opacity:1}
+.j9Game .j9Main,.j9Game .j9Main:enabled:hover{background:#5043b7;color:#fff;box-shadow:0 3px #302d81;border-color:#40358f}
+.j9Game .j9Sound{font-size:17px;min-height:42px;padding:8px 12px}
+.j9Game button .icon{flex:none;width:20px;height:20px}
+.j9Split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:18px;margin:10px auto}
+.j9Panel{border-radius:22px;background:#f2f8ff;padding:12px}
+.j9Track{flex-wrap:nowrap;gap:7px;max-width:580px;margin:10px auto 18px}
+.j9Stop{position:relative;flex:1;max-width:85px;aspect-ratio:1;display:grid;place-items:center;border:2px solid #d2e3fa;border-radius:18px;background:#eff7ff}
+.j9Stop i{position:absolute;bottom:-12px;display:grid;place-items:center;background:#517096;color:white;min-width:24px;height:24px;border-radius:50%;font:550 15px var(--display)}
+.j9Stop.cur{border-color:#ef960e;background:#fff3d9}
+.j9Stop.cur i{background:#955707}
+.j9Stop.done{border-color:#61c4a4;background:#e7fff6}
+.j9Stop.done i{background:#047455}
+.j9Six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:570px;margin:10px auto}
+.j9Game .j9Vehicle,.j9Game .j9Face{flex-direction:column;padding:8px 4px}
+.j9Game .j9Image{width:min(100%,calc(86px * var(--shape)),145px);max-height:none;margin:0 auto;border-radius:12px}
+.j9Game .j9Vehicle .j9Image{width:min(100%,calc(65px * var(--shape)),108px)}
+.j9Slot{min-height:65px;border:2px dashed #95baf2;border-radius:16px;padding:8px;background:#f7fbff;gap:6px}
+.j9Slot span{font:530 clamp(19px,2.1vw,26px) var(--display)}
+.j9Game .j9Days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:13px auto}
+.j9Game .j9Swatch{width:21px;height:21px;flex:none;border-radius:50%;border:1px solid #0002;background:var(--swatch)}
+.j9Game .j9Plate{width:min(100%,354px);height:auto;display:block;margin:auto}
+.j9Game .j9Face svg{width:49px;height:49px}
+.j9Game .j9Face{min-width:84px;font-size:17px}
+.j9Game .j9Count{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;max-width:470px;margin:16px auto}
+.j9Game .j9Count button{white-space:nowrap;aspect-ratio:1;padding:3px;border-radius:50%;font-size:clamp(22px,2.5vw,33px);min-height:0}
+.j9Game .j9Count button.cur{background:#fff6d3;box-shadow:0 3px #f9d87e;border-color:#e7b72f;color:#885602}
+@media(max-width:790px){
+ .j9Split{grid-template-columns:1fr;gap:4px}
+ .j9Game .j9Plate{max-width:255px}
+ .j9Track{max-width:390px}
+ .j9Stop{max-width:60px;border-radius:13px}
+ .j9Game .j9Panel{padding:8px}
+}
+@media(max-width:480px){
+ .j9Six{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .j9Game .j9Vehicle .j9Image{width:min(100%,calc(46px * var(--shape)),84px)}
+ .j9Game .j9Days button{font-size:16px;padding:7px 3px}
+ .j9Game .j9Days{gap:6px}
+ .j9Row{gap:8px}
+ .j9Game .j9Face{min-width:73px;font-size:16px}
+ .j9Game .j9Count button{white-space:nowrap;padding:1px}
+}
+.j9Game .j9Thumb{width:100%;max-height:none;border-radius:10px;margin:0}
+.j9Game .j9Scene{width:min(100%,calc(242px * var(--shape)),425px);max-height:none;margin:auto}
+.j9Game .j9Character{width:min(100%,calc(196px * var(--shape)),156px);max-height:none;margin:auto}
+.j9Game .j9Hint{outline:4px solid #ffb011;outline-offset:2px}
+.j9Game .j9Try{border-color:#e57f9c}
+.j9Note:not(:empty){padding:12px;border-radius:14px;background:#fffae3;margin:10px auto}
+.j9Content{scroll-margin-top:86px}
+.j9Game .j9Vehicle span{font-size:clamp(16px,1.55vw,21px)}
+.j9Game .j9Stop{min-width:0}
+@media(min-width:791px) and (max-width:900px){.j9Six{grid-template-columns:repeat(2,minmax(0,1fr))}}

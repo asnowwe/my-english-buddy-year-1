@@ -355,7 +355,7 @@ function soundBank(){
  const numbers=current.id==='3',items=numbers?'one two three four five six seven eight nine ten'.split(' '):[...('abcdefghijklmnopqrstuvwxyz')];
  dialog(numbers?'Count to ten':'A to Z',`<div class="soundbank"><p>Tap a card and say it back.</p><div class="soundgrid ${numbers?'numgrid':''}">${items.map((word,i)=>`<button class="tile" data-do="phon" data-key="${word}">${numbers?`<b>${i+1}</b><span>${word}</span>`:`<b>${word.toUpperCase()} ${word}</b>`}</button>`).join('')}</div></div>`,'wordbank')
 }
-function openBook(full=classOn&&[1,10,11,20,21,22,23,28,29,32,33,44,45,51,52,54,55,58,59,66,67,76,77].includes(+current?.id),zoom=false){
+function openBook(full=classOn&&[1,10,11,20,21,22,23,28,29,32,33,44,45,51,52,54,55,58,59,66,67,76,77,88,89].includes(+current?.id),zoom=false){
  const id=current.id;
  dialog(`${icon('book')} ${pgLabel(id)}`,`<div class="readerTools">${side(id)!=='single'?`<button class="lite" data-do="spread" data-i="${full?0:1}">${icon('book')}${full?'One page':'Both pages'}</button>`:''}<button class="lite" data-do="zoom" data-i="${full?1:0}" data-zoom="${zoom?0:1}">${icon('zoom')}${zoom?'Fit page':'Zoom in'}</button></div>
  <div class="reader ${zoom?'zoomed':''}">${bookImg(id,full)}</div>`,'bookmodal')
@@ -671,6 +671,9 @@ function help(){
  <h3>Unit 8 · Dress Up Time!</h3>
  <p>Choose <b>Class</b> on pages 76–87. Find the clothes in the bedroom and follow the game path. On pages 79 and 80, listen to the key words and read the story aloud with a partner. Use only the phone number in the story. Practise the chant actions on page 81 and read about the four outfits on pages 82 and 83. Read Ana’s story before trying the three water experiments. Prepare a set an hour early. The animation shows a shorter demonstration. Review body parts on page 86. Print the cards for the two group games on pages 86 and 87.</p>
  <div class="row">${guidePDF(76)}${d8PDF()}${demoMode?'':'<a class="lite" href="?demo=1#page/76/class" target="_blank" rel="noopener">Class demo</a>'}</div>
+ <h3>Unit 9 · Stay Safe, Stay Happy</h3>
+ <p>Choose <b>Class</b> on pages 88–97. Point to the school gate scene and practise the actions at your seats. Use the board indoors. Turn the rap into a picture match, then interview a partner about a journey. Page 93 uses a classroom reading of the six lines. If you use the publisher’s recording, follow its order. Read Rani’s story before asking about the five people on page 95. Finish with an emotion plate and four ideas for the Calm Down Corner. Pupils may always answer as a character.</p>
+ <div class="row">${guidePDF(88)}${roadPDF9()}${demoMode?'':'<a class="lite" href="?demo=1#page/88/class" target="_blank" rel="noopener">Class demo</a>'}</div>
  <h3>Teaching with the textbook</h3>
  <p>Choose <b>My Units</b> or enter the printed page number in <b>Go to page</b>. The opening picture belongs to the unit that starts on the right. Look in <b>Book extras</b> for the opening pages and page 112.</p>
  <p>The skills for each activity appear at the top. Tap <b>Book</b> to open the textbook and <b>Both pages</b> to view a full spread. Select <b>BM</b> to show or hide Malay support for pupils. Use <b>Class demo</b> to practise in a separate tab without changing pupils’ progress.</p>

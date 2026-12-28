@@ -1,0 +1,78 @@
+/* Unit 9 · Keep textbook labels readable at the board and on a phone. */
+.unit9 .cPhoto .cDot{background:#5542b0;border:2px solid white}
+.unit9 .cPhoto .cDot.isPicked{background:#183e88}
+.unit9 .cPhoto .cDot.cSeen{background:#007355}
+.unit9 .cHero[data-crop^="50-"] .cDot{width:var(--label,15.9%);aspect-ratio:auto;height:6.8%;min-height:24px;font-size:clamp(14px,1.55vw,18px);border-radius:999px}
+.unit9 .cHero[data-crop^="50-0-"] .cDot[data-n="0"]{--label:22%}
+.unit9 .cHero[data-crop^="50-0-"] .cDot[data-n="2"]{--label:24%}
+.unit9 .cHero[data-crop^="50-601-"] .cDot[data-n="5"]{--label:20.5%}
+.unit9 .cHero[data-crop^="50-601-"] .cDot[data-n="4"]{--label:12.5%}
+.unit9 .cHero[data-crop^="53-"] .cDot{width:max(26px,8%);border-radius:36%}
+.unit9 :is(.roadThumb,.roadPicture,.roadScene,.roadPlace,.roadVerse,.roadConflict,.cMini,.toyOption,.toyClue){width:min(100%,calc(var(--th) * var(--shape)),var(--tw));max-height:none;flex-shrink:1}
+.unit9 .cMini{--th:292px;--tw:450px}
+.unit9 .toyClue{--tw:335px;--th:205px}
+.unit9 .toyWithTag .toyClue{--th:185px;--tw:244px}
+.unit9 .toyPrompt{flex-wrap:wrap}
+.unit9 .cListen{gap:10px}
+.unit9 .cLine,.unit9 .cModel,.unit9 #cRead{overflow-wrap:break-word}
+.unit9 .cLine,.unit9 .cModel{white-space:normal}
+.unit9 #cRead>div,.unit9 .cModel span{min-width:0}
+.roadGallery .cArt{text-align:center}
+.roadGallery .cWork h3,.roadMatch h3{font:550 clamp(19px,2vw,26px)/1.25 var(--display);color:#16548b;margin:12px 0 6px}
+.roadGallery .cModel{text-align:left;min-width:0;padding:8px 10px;gap:8px}
+.roadGallery .cModel em,.roadLetters{color:#ba224f;font-style:normal}
+.roadGallery .cModels{margin:7px 0}
+.roadThumb{--th:48px;--tw:71px;flex:none!important;margin:0;border-radius:8px}
+.roadPicture{--th:346px;--tw:512px}
+.roadG91 .roadPicture{--th:278px}
+.roadTwin{grid-template-columns:repeat(2,minmax(0,1fr))}
+.roadG91 .roadTwin{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.roadG91 .cModel{font-size:21px;gap:6px}
+.roadGallery .cRound{margin-bottom:12px}
+.roadCue{font-size:17px;color:#405875;margin:9px 0 0}
+.roadMatch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);gap:20px;align-items:center;margin:15px auto;max-width:980px}
+.roadDeck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.roadCard{display:flex;align-items:center;gap:10px;justify-content:center;padding:10px;background:#f3faff;color:#133e6a;font:550 clamp(19px,1.75vw,25px)/1.22 var(--display);border-radius:17px;box-shadow:0 3px #cee6f9;border:2px solid #c6e2fa}
+.roadCard:hover:enabled{border-color:#2185d8;background:#e3f6ff}
+.roadCard:disabled,.roadCard.roadPicked{background:#e8fff5;border-color:#68bfa0;opacity:1;color:#11604c}
+.roadCard b,.roadCard strong,.roadBlink{display:grid;place-items:center;border-radius:50%;font:600 18px/1 var(--display);background:#e0ecff;color:#143e89;width:32px;aspect-ratio:1;flex:none}
+.roadCard strong,.roadBlink{background:#ffe26c;color:#603f01}
+.roadBlink{position:absolute;transform:translate(-50%,-50%);box-shadow:0 0 0 4px white,0 0 0 7px #c94700}
+.roadM91:not(.roadRhymes) .roadDeck{grid-template-columns:repeat(3,minmax(0,1fr))}
+.roadM94 .roadCard,.roadM91 .roadCard{flex-wrap:wrap}
+.roadM93 .roadCard{justify-content:start;text-align:left}
+.roadScene{--tw:230px;--th:133px}
+.roadPlace{--tw:192px;--th:155px}
+.roadVerse{--tw:355px;--th:285px}
+.roadConflict{--tw:457px;--th:288px}
+.roadRhyme{font:550 clamp(42px,5vw,64px) var(--display);color:#4641a4}
+.roadSound .roadCard{display:block;width:100%;margin-top:12px;font-size:28px}
+.roadTrail{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.roadTrail span{background:#ebf8f4;color:#005944;padding:6px 12px;font-size:16px;border-radius:15px}
+@media(max-width:1100px){
+ .roadG92 .roadTwin,.roadG96 .roadTwin{grid-template-columns:1fr}
+}
+@media(max-width:790px){
+ .roadMatch{grid-template-columns:minmax(0,1fr);gap:10px}
+ .roadM91:not(.roadRhymes) .roadDeck{max-width:560px;gap:8px}
+ .roadCard{padding:6px;gap:6px}
+ .roadGallery .roadPicture{--th:235px}
+ .roadG91 .roadPicture{--th:210px}
+ .unit9 .film{font-size:16px}
+ .unit9 #cRead{flex-wrap:wrap;text-align:left}
+ .roadBlink{width:25px;font-size:15px}
+ .roadG91 .roadTwin{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .roadG91 .cModel{font-size:18px;padding:6px;gap:4px}
+ .roadG91 .cModel b{width:22px;height:22px}
+}
+@media(max-width:510px){
+ .roadM93 .roadDeck{grid-template-columns:1fr;gap:8px}
+ .roadM93 .roadCard{padding:5px 10px}
+ .roadCard b,.roadCard strong{width:26px;font-size:16px}
+ .unit9 .toyWithTag .toyClue{--th:148px;--tw:167px}
+}
+.roadG92 .roadPicture{--th:235px;--tw:280px}
+.roadG93 .roadPicture{--th:265px;--tw:270px}
+.roadG96 .roadPicture{--th:237px;--tw:305px}
+.roadScene{--th:168px}
+.roadLabel{position:absolute;transform:translate(-50%,-50%);width:17%;min-width:21px;aspect-ratio:1;border-radius:50%;background:#324793;color:white;display:grid;place-items:center;font:600 clamp(15px,1.65vw,20px) var(--display);box-shadow:0 0 0 2px white}
