@@ -81,7 +81,8 @@ function readProgress(raw){
   const valid=k=>Number.isInteger(s[k])?Math.max(0,Math.min(s[k],p[k].length)):0;
   const mask=Number.isInteger(s.mask)?s.mask&63:0;
   state.steps[id]={easy:valid('easy'),more:valid('more'),mask,at:Math.min(5,Math.max(0,Number.isInteger(s.at)?s.at:0)),
-    lesson:inOne(id)&&Number.isInteger(s.lesson)?s.lesson&31:0,seat:inOne(id)&&Number.isInteger(s.seat)?Math.min(4,Math.max(0,s.seat)):0,
+    lesson:inOne(id)&&Number.isInteger(s.lesson)?s.lesson&classFull(id):0,seat:inOne(id)&&Number.isInteger(s.seat)?Math.min(classLength(id)-1,Math.max(0,s.seat)):0,
+    ...(p.unit.id===9?roadRead9(id,s):{}),
     level:s.level==='class'&&inOne(id)?'class':s.level==='explore'?'explore':s.level==='more'?'more':'easy'};
  }
  return state
@@ -104,8 +105,10 @@ function rememberStep(success=false){
  const id=current.id,k=levelKey(),s=saved.steps[id]??={easy:0,more:0};
  saved.last=id;s.level=k;
  if(classOn){
+  if(current.unit.id===9)s.version9=2;
   if(success)s.lesson=(s.lesson||0)|(1<<step);
-  if(s.lesson===31&&!done(id))saved.done.push(id);
+  if(success&&current.unit.id===9&&step===5)s.read9=roadTotal9(id);
+  if(s.lesson===classFull(id)&&!done(id))saved.done.push(id);
   s.seat=success?classNext(step,s.lesson):step;save();return
  }
  if(exploring){
@@ -121,7 +124,8 @@ function rememberStep(success=false){
  save()
 }
 function resumeStep(){
- if(classOn)return classMask(current.id)===31?0:saved.steps[current.id]?.seat||0;
+ if(classOn&&current.unit.id===9)return roadResume9(current.id);
+ if(classOn)return classMask(current.id)===classFull(current.id)?0:saved.steps[current.id]?.seat||0;
  if(exploring)return saved.steps[current.id]?.mask===63?0:saved.steps[current.id]?.at||0;
  const n=stepsDone(current.id);
  return n<current[levelKey()].length?n:0
@@ -137,9 +141,10 @@ function resumePage(){
   ||order.find(id=>!done(id))||'1'
 }
 // Each page is worth one star. All levels lead to that same star.
+const classPortion=id=>(classCount(id)+(pages[id]?.unit.id===9?roadPartial9(id):0))/classLength(id);
 function pageShare(id){
  if(done(id))return 1;
- const p=pages[id];return Math.max(classCount(id)/5,exploreCount(id)/6,stepsDone(id,'easy')/p.easy.length,stepsDone(id,'more')/p.more.length)
+ const p=pages[id];return Math.max(classPortion(id),exploreCount(id)/6,stepsDone(id,'easy')/p.easy.length,stepsDone(id,'more')/p.more.length)
 }
 const unitShare=u=>u.pages.reduce((sum,id)=>sum+pageShare(id),0)/u.pages.length;
 const pct=f=>f>=1?100:f<=0?0:Math.min(99,Math.max(1,Math.round(f*100)));
@@ -166,7 +171,7 @@ function updateMeters(){
  const meter=$('.steptrack .bar');
  if(!meter)return;
  const n=classOn?classCount(current.id):exploring?exploreCount(current.id):Math.max(step+(active?0:1),stepsDone(current.id)<current.tasks.length?stepsDone(current.id):0);
- const f=n/current.tasks.length;
+ const f=classOn?classPortion(current.id):n/current.tasks.length;
  meter.setAttribute('aria-valuenow',pct(f));$('i',meter).style.width=f*100+'%';
  const badge=$('.steptrack .liveUnit b');if(badge)badge.textContent=pct(unitShare(current.unit))+'%'
 }
@@ -319,12 +324,13 @@ function home(){
  </section>`;
 }
 function unitScreen(u){
+ if(u.id===9)return roadMenu9(u);
  nav('units');app.innerHTML=`<div class="wrap pagewrap" style="--unit:${u.colour}"><div class="toolbar"><a class="lite" href="#units">${icon('grid')}All units</a>${jump()}</div>
  <section class="unit-banner"><div class="about"><div class="eyebrow">${u.id===11?'Bonus':'Unit '+u.id} &nbsp; • &nbsp; ${span(u)}</div>
  <h1>${u.name}</h1><p>${u.goal}</p><div class="meter">${icon('star')} ${total(u)} / ${u.pages.length} ${unitRow(u)}</div></div><img src="art/u${u.id}.webp" alt=""></section>
  ${inOne(u.first)?classBanner(u):''}
  <div class="section-head"><h2>${rays}Choose a page</h2><a class="lite film" href="#songs">${icon("music")}Songs</a></div>
- <div class="pagegrid">${u.pages.map(id=>{const p=pages[id],easy=pageIsEasy(id);return `<a class="pagecard" href="#page/${p.id}"><span class="pagetop">${pgLabel(id)}${songFor(id)?'<span class="pageSong">'+icon("music")+'</span>':""}${done(id)?icon('star'):''}</span><h3>${inOne(id)?esc(classBook[id].title):exploreOn(id)?esc(pictureLessons[id].title):easy?p.simpleName:p.name}</h3><div class="tags">${tags(inOne(id)?classBook[id].skills:exploreOn(id)?'LSRW':easy?Array.from(new Set(p.easy.map(task=>easySkills(task,p)).join(""))).join(""):p.skills)}</div><span class="mapCount">${icon('sound')} ${inOne(id)?'Class '+classCount(id)+'/5 · Explore '+exploreCount(id)+'/6':pictureLessons[id].items.length+' words &amp; phrases · Explore '+exploreCount(id)+'/6'}</span>${pageRow(p)}</a>`}).join('')}</div></div>`
+ <div class="pagegrid">${u.pages.map(id=>{const p=pages[id],easy=pageIsEasy(id);return `<a class="pagecard" href="#page/${p.id}"><span class="pagetop">${pgLabel(id)}${songFor(id)?'<span class="pageSong">'+icon("music")+'</span>':""}${done(id)?icon('star'):''}</span><h3>${inOne(id)?esc(classBook[id].title):exploreOn(id)?esc(pictureLessons[id].title):easy?p.simpleName:p.name}</h3><div class="tags">${tags(inOne(id)?classBook[id].skills:exploreOn(id)?'LSRW':easy?Array.from(new Set(p.easy.map(task=>easySkills(task,p)).join(""))).join(""):p.skills)}</div><span class="mapCount">${icon('sound')} ${inOne(id)?'Class '+classCount(id)+'/'+classLength(id)+' · Explore '+exploreCount(id)+'/6':pictureLessons[id].items.length+' words &amp; phrases · Explore '+exploreCount(id)+'/6'}</span>${pageRow(p)}</a>`}).join('')}</div></div>`
 }
 function rewards(){
  nav('stars');app.innerHTML=`<div class="wrap pagewrap narrow"><div class="toolbar"><a class="lite" href="#units">${icon('grid')}All units</a></div><section class="unit-banner"><div class="about"><h1>My Stars</h1><p>Earn a star for every page you finish.</p><div class="meter">${icon('star')} ${saved.done.length} / 124 ${progressRow(saved.done.length/124,"Stars collected")}</div></div><img src="art/u12.webp" alt=""></section>
@@ -672,8 +678,8 @@ function help(){
  <p>Choose <b>Class</b> on pages 76–87. Find the clothes in the bedroom and follow the game path. On pages 79 and 80, listen to the key words and read the story aloud with a partner. Use only the phone number in the story. Practise the chant actions on page 81 and read about the four outfits on pages 82 and 83. Read Ana’s story before trying the three water experiments. Prepare a set an hour early. The animation shows a shorter demonstration. Review body parts on page 86. Print the cards for the two group games on pages 86 and 87.</p>
  <div class="row">${guidePDF(76)}${d8PDF()}${demoMode?'':'<a class="lite" href="?demo=1#page/76/class" target="_blank" rel="noopener">Class demo</a>'}</div>
  <h3>Unit 9 · Stay Safe, Stay Happy</h3>
- <p>Choose <b>Class</b> on pages 88–97. Point to the school gate scene and practise the actions at your seats. Use the board indoors. Turn the rap into a picture match, then interview a partner about a journey. Page 93 uses a classroom reading of the six lines. If you use the publisher’s recording, follow its order. Read Rani’s story before asking about the five people on page 95. Finish with an emotion plate and four ideas for the Calm Down Corner. Pupils may always answer as a character.</p>
- <div class="row">${guidePDF(88)}${roadPDF9()}${demoMode?'':'<a class="lite" href="?demo=1#page/88/class" target="_blank" rel="noopener">Class demo</a>'}</div>
+ <p>Select <b>Textbook</b> first on pages 88–97. Use the other five tabs to revisit a skill. Trace the first four words and take two different speaking turns. Open the classroom companion for a script, an error to listen for and an independent check. Point to the school gate scene and practise the actions at your seats. Use the board indoors. Turn the rap into a picture match, then interview a partner about a journey. Page 93 uses a classroom reading of the six lines. If you use the publisher’s recording, follow its order. Read Rani’s story before asking about the five people on page 95. Finish with an emotion plate and four ideas for the Calm Down Corner. Pupils may always answer as a character.</p>
+ <div class="row">${guidePDF(88)}${roadPDF9()}${roadSheetLink9()}${roadTeacherLink9()}${demoMode?'':'<a class="lite" href="?demo=1#page/88/class/6" target="_blank" rel="noopener">Class demo</a>'}</div>
  <h3>Teaching with the textbook</h3>
  <p>Choose <b>My Units</b> or enter the printed page number in <b>Go to page</b>. The opening picture belongs to the unit that starts on the right. Look in <b>Book extras</b> for the opening pages and page 112.</p>
  <p>The skills for each activity appear at the top. Tap <b>Book</b> to open the textbook and <b>Both pages</b> to view a full spread. Select <b>BM</b> to show or hide Malay support for pupils. Use <b>Class demo</b> to practise in a separate tab without changing pupils’ progress.</p>
@@ -717,7 +723,7 @@ function act(b){
   classOn=b.dataset.level==='class';
   const nextEasy=b.dataset.level!=='more';exploring=b.dataset.level==='explore';
   easyMode=nextEasy;step=resumeStep();rememberStep();session={};
-  if(inOne(current.id)||location.hash.endsWith('/explore'))history.replaceState(null,'','#page/'+current.id+(classOn?'/class':exploring?'/explore':''));
+  if(inOne(current.id)||location.hash.endsWith('/explore'))history.replaceState(null,'','#page/'+current.id+(classOn?'/class':exploring?'/explore':current.unit.id===9?'/'+b.dataset.level:''));
   shownBM=easyMode;document.title=pgLabel(current.id)+' · '+selection(current)+' | My English Buddy Year 1';exercise();return}
  case 'sayFilm':case 'sayAudio':openStudio(i,action==='sayAudio',true);return;
  case 'film':case 'audio':openStudio(i,action==='audio');return;
@@ -809,10 +815,14 @@ function route(){
  if(key==='unit'&&units[+id-1])unitScreen(units[+id-1]);
  else if(key==='page'&&idFor(id)){
   current=pages[id];
-  classOn=inOne(id)&&(mode==='class'||(!mode&&(!saved.steps[id]||saved.steps[id].level==='class')));
-  exploring=!classOn&&(exploreOn(id)||mode==='explore');
-  easyMode=classOn||exploring||pageIsEasy(id);shownBM=easyMode;
-  step=classOn&&/^[1-5]$/.test(part)?+part-1:resumeStep();
+  classOn=inOne(id)&&(mode==='class'||(!mode&&(current.unit.id===9||!saved.steps[id]||saved.steps[id].level==='class')));
+  exploring=!classOn&&((exploreOn(id)&&!(current.unit.id===9&&['easy','more'].includes(mode)))||mode==='explore');
+  easyMode=classOn||exploring||(current.unit.id===9&&mode==='easy')||(!(current.unit.id===9&&mode==='more')&&pageIsEasy(id));shownBM=easyMode;
+  step=classOn&&/^[1-6]$/.test(part)&&+part<=classLength(id)?+part-1:resumeStep();
+  if(demoMode&&classOn&&current.unit.id===9&&step===5&&part==='6'){
+   const round=Number(location.hash.split('/')[4]);
+   if(Number.isInteger(round)&&round>0&&round<=roadTotal9(id))session.demoRound9=round-1
+  }
   if(classOn&&part)history.replaceState(null,'','#page/'+id+'/class');
   rememberStep();document.title=pgLabel(id)+' · '+selection(current)+' | My English Buddy Year 1';nav('units');exercise()
  }else if(key==='songs')songLibrary();else if(key==='stars')rewards();else{home();if(key==='units')nav('units')}

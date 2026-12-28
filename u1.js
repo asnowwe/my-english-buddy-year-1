@@ -5,9 +5,12 @@ let classOn=false;
 const inOne=id=>Object.hasOwn(classBook,id);
 const classMask=id=>saved.steps[id]?.lesson||0;
 const classCount=id=>classMask(id).toString(2).split('1').length-1;
+const classLength=id=>pages[id]?.class?.length||5;
+const classFull=id=>(1<<classLength(id))-1;
 function classNext(n,mask){
- for(let k=1;k<=5;k++){let next=(n+k)%5;if(!(mask&(1<<next)))return next}
- return 0
+ const size=classLength(current.id);
+ for(let k=1;k<=size;k++){let next=(n+k)%size;if(!(mask&(1<<next)))return next}
+ return size===6?5:0
 }
 const cb=()=>classBook[current.id];
 const cp=()=>Number(current.id);
@@ -31,6 +34,7 @@ const cGo=(n,t,cl='lite')=>'<a class="'+cl+'" href="'+classLink(n)+'">'+t+'</a>'
 const cZone=()=>$('#classZone');
 const cColours=(w)=>'<i class="uColour" style="--colour:'+shades[w]+'"></i>';
 function classBanner(u){
+ if(u.id===9)return roadBanner9(u);
  const resume=u.pages.find(id=>classMask(id)!==31)||u.first;
  return `<div class="classBanner"><div><h2>Class · ${esc(u.name)}</h2><p>Choose a page for five activities based on the textbook.</p></div>
  <div class="row">${cGo(resume,icon('play')+' Class · Page '+resume,'bigbtn blue')}
@@ -43,34 +47,40 @@ function stopClassSequence(){
  const b=$('[data-class="playAll"]');if(b){b.innerHTML=icon('play')+'Play all';b.ariaPressed='false'}
 }
 function cStage(i){
- if(i<0||i>4)return;
+ if(i<0||i>=classLength(current.id))return;
  step=i;rememberStep();exercise();
  if(scrollY||innerWidth<790)$('.cSteps').scrollIntoView({block:'start'})
 }
 function classMeter(){
  if(!classOn||!$('.cSteps'))return;
  $$('.cSteps button').forEach((b,i)=>{
-  const ok=!!(classMask(current.id)&1<<i);
+  const ok=!!(classMask(current.id)&1<<Number(b.dataset.n));
   $('b',b).textContent=ok?'✓':String(i+1);b.classList.toggle('isDone',ok)
  });
- $('#classTotal').textContent=classCount(current.id)+' / 5';updateMeters()
+ $('#classTotal').textContent=classCount(current.id)+' / '+classLength(current.id);updateMeters()
 }
 function renderClass(){
  const id=current.id,u=current.unit,b=cb(),skillsByStep=b.stepSkills||[b.skills,cp()===9?'PLR':'LR',cp()===8?'WS':cp()===9?'PR':'LS','W','LS'];
  choices={index:0,seen:new Set(),hits:new Set(),errors:0,round:0,group:0,selected:0,advancing:false};
  const c=choices;
+ const order=u.id===9?[5,0,1,2,3,4]:b.names.map((_,i)=>i);
  if(cp()===29&&step===4&&session.toyPlan)c.group=session.toyPlan.index;
  let sideTools=cHelp()+classPrintMenu()+'<button data-do="bm" class="lite bm '+(shownBM?'selected':'')+'" aria-label="Panduan Bahasa Melayu" aria-pressed="'+shownBM+'">BM</button><button data-do="book" class="lite">'+icon('book')+'Book</button>';
  app.innerHTML=`<div class="wrap lesson pdpLesson classRoom unit${u.id} ${shownBM?'':'noBM'}" style="--unit:${u.colour}">
  <div class="pdpTop"><a class="unitBack" href="#unit/${u.id}">${icon('grid')}Unit ${u.id}</a><span class="pageid">Page ${id}</span><h1>${esc(b.title)}</h1><div class="tags">${tags(skillsByStep[step])}</div></div>
  <div class="pdpTools">${resourceRow(id).replace(sheetLink(id),'')}<div class="pdpSwitch">${sideTools}</div></div>
- <div class="cSteps" role="group" aria-label="Class activities">${b.names.map((s,j)=>cButton('step','<b></b><span>'+esc(s)+'</span>',j,'cStep','aria-pressed="'+(j===step)+'"')).join('')}</div>
- <div class="steptrack"><span id="classTotal"></span>${bar(classCount(id),5)}${icon('star')}${liveUnit(current.unit)}</div>
+ <div class="cSteps" role="group" aria-label="Class activities">${order.map(j=>cButton('step','<b></b><span>'+esc(b.names[j])+'</span>',j,'cStep','aria-pressed="'+(j===step)+'"')).join('')}</div>
+ <div class="steptrack"><span id="classTotal"></span>${bar(classCount(id),classLength(id))}${icon('star')}${liveUnit(current.unit)}</div>
  <section class="cBody" id="cBody"><div id="classZone"></div><div id="speechNote" role="status"></div><div id="feedback" role="status"></div></section>
  <div class="stepfoot"><div>${cp()>u.first?cGo(cp()-1,'← Page '+(cp()-1),'textbtn'):'<a class="textbtn" href="#unit/'+u.id+'">← All pages</a>'}</div>
  ${cButton('redo',icon('undo')+'Restart',0,'textbtn')}
  ${cp()<u.last?cGo(cp()+1,'Page '+(cp()+1)+' →','textbtn'):'<a class="textbtn" href="#unit/'+u.id+'">Unit '+u.id+' →</a>'}</div></div>`;
  classMeter();
+ if(u.id===9){
+  if(step===5)return roadLesson9(cp());
+  if(step===3){c.words=b.trace;c.seen=new Set(saved.steps[id]?.trace9||[]);return cDraw(c.words.slice(0,4).find(w=>!c.seen.has(w))||c.words[0])}
+  if(step===4){c.group=0;session.turns9=[]}
+ }
  if(step===0){if(u.id===9&&b.gallery)roadGallery9();else if(u.id===8&&b.gallery)dressGallery8();else if(u.id===7&&b.gallery)bodyGallery7();else if(u.id===6&&b.gallery)mealGallery();else if(u.id===5&&b.gallery)zooGallery();else if(u.id===4&&b.gallery)u4Gallery();else if(u.id===3&&b.gallery)u3Gallery();else if(b.gallery)u2Gallery();else cLearn()}
  if(step===1)cPractice();
  if(step===2)cPlay();
@@ -80,6 +90,7 @@ function renderClass(){
 function classWin(){
  if(!active)return;
  if(rec){toast('Stop recording first.');return}
+ if(current.unit.id===9&&!roadComplete9())return;
  if(step===4){
   interruptMic();$('.cSpoken').hidden=true;$('.record').hidden=true;
   if(!url)$('.recbox').hidden=true;else $('#recHint').textContent='Listen to your voice before moving on.'
@@ -94,7 +105,7 @@ function classWin(){
  const u=current.unit;
  let last=cp()===u.last?'<a href="#unit/'+u.id+'" class="bigbtn blue">Unit '+u.id+' →</a>':cGo(cp()+1,'Page '+(cp()+1)+' →','bigbtn green');
  const f=$('#feedback');f.className='cWin';
- f.innerHTML=mask===31?`<div><b>${icon('star')} Page ${current.id} complete!</b><p>${esc(b.can)}</p></div>${last}`:`<b>${icon('check')} Well done!</b>${cButton('next','Next · '+esc(b.names[next])+' →',next,'bigbtn green')}`;
+ f.innerHTML=mask===classFull(current.id)?`<div><b>${icon('star')} Page ${current.id} complete!</b><p>${esc(b.can)}</p></div>${last}`:`<b>${icon('check')} Well done!</b>${cButton('next','Next · '+esc(b.names[next])+' →',next,'bigbtn green')}`;
  if(f.getBoundingClientRect().bottom>innerHeight-4)f.scrollIntoView({block:'nearest',behavior:'smooth'})
 }
 function cUpdateMeter(n,total){
@@ -410,7 +421,7 @@ function cDraw(word){
  cZone().innerHTML=`<div class="cQuiz"><h2>Trace and say</h2>${cm('Pilih satu contoh. Mula pada titik hijau. Surih dan tekan Check. Cuba contoh lain selepas berjaya.')}
  <div class="cControl cTrace">${c.words.map((w,i)=>cButton('trace',esc(w)+(last.has(w)?' ✓':''),i,'lite','aria-pressed="'+(w===word)+'"')).join('')}</div>
  <div class="cControl">${cButton('readTrace',icon('sound')+' '+esc(word),0,'lite')}</div>${pad}</div>`;
- drawPad(t)
+ drawPad(t);if(current.unit.id===9)roadTrace9()
 }
 function cTalk(){
  const b=cb(),[h,bm,defaultLines]=b.talk,c=choices,n=cp();
@@ -441,7 +452,8 @@ function cTalk(){
  <div class="cLines">${script8||lines.map((s,i)=>n===8&&i===1&&!oneNames.includes(session.myCard?.name||'Jon')?'<div class="cLine"><b>2</b>'+esc(s)+'</div>':sayTile(s,'<b>'+role[i]+'</b><span>'+esc(s)+'</span>')).join('')}</div></div>
  <div class="cExit"><b>Your turn</b> · ${b.exit}</div>
  <div class="recbox"><div class="row"><button class="lite record" data-do="record">${icon('mic')}Record me</button><button class="lite" data-do="playback" id="playback" hidden>${icon('play')}My voice</button></div><p id="recHint">Optional · Only on this device</p></div>
- ${cButton('spoken',icon('check')+' I said it!',0,'bigbtn green cSpoken')}</div>`
+ ${cButton('spoken',icon('check')+' I said it!',0,'bigbtn green cSpoken')}</div>`;
+ if(current.unit.id===9)roadTalk9()
 }
 function cTalkPick(items){
  return '<div class="cControl">'+items.map((name,k)=>cButton('swap',esc(name),k,'lite','aria-pressed="'+(k===choices.group)+'"')).join('')+'</div>'
@@ -454,8 +466,8 @@ function cGuide(){
  const cue=+n===6?'Listen and circle · 6B':+n===9?'Say one at a time':'Read aloud';
  dialog('Teacher guide · Page '+n,`<div class="helptext lessonNotes cNotes" lang="en">
  <h2>${esc(b.title)}</h2>
- <div class="row">${guidePDF(n)}${current.unit.id===9?roadPDF9(n):''}${n==86||n==87?d8PDF(n==87?3:1):''}${classPrintMenu()}${demoMode?'':'<a target="_blank" rel="noopener" class="lite" href="?demo=1#page/'+n+'/class">Class demo</a>'}</div>
- <h3>Learning objective</h3><p>${esc(g.goal)}</p>
+ <div class="row">${guidePDF(n)}${current.unit.id===9?roadPDF9(n)+roadSheetLink9(n)+roadTeacherLink9(n):''}${n==86||n==87?d8PDF(n==87?3:1):''}${classPrintMenu()}${demoMode?'':'<a target="_blank" rel="noopener" class="lite" href="?demo=1#page/'+n+'/class'+(current.unit.id===9?'/6':'')+'">Class demo</a>'}</div>
+ ${current.unit.id===9?teachPanel9(n):''}<h3>Learning objective</h3><p>${esc(g.goal)}</p>
  <p><strong>Materials</strong> · ${esc(g.materials)}</p>
  <h3>20-minute lesson plan</h3>
  ${timeline.map(([time,title,body])=>`<div class="cTime"><b>${time} min</b><div><strong>${title}</strong><p>${esc(body)}</p></div></div>`).join('')}
@@ -469,8 +481,8 @@ function cGuide(){
 function cPaperDialog(){
  dialog('Print worksheets · Page '+current.id,`<div class="helptext cNotes" lang="en"><h3>Class worksheets</h3>
  <p>Each page has four tasks. Choose A4 paper in portrait orientation and turn off browser headers and footers. To save a copy, choose <b>Save as PDF</b>.</p>
- <div class="row">${cButton('printOne',icon('printer')+'Print page '+current.id,0,'bigbtn blue')}${cButton('printAll','Print pages '+current.unit.first+'–'+current.unit.last,current.unit.id,'lite print')}${current.unit.id===8?d8PDF(+current.id===87?3:1):current.unit.id===9?roadPDF9(current.id):''}</div>
- <p>Open the teacher guide for the answer key. The original two-sided handout is also available.</p><div class="row">${cHelp()}${sheetLink(current.id,'Original PDF · Page '+current.id)}</div></div>`,'guidebox')
+ <div class="row">${cButton('printOne',icon('printer')+'Print page '+current.id,0,'bigbtn blue')}${cButton('printAll','Print pages '+current.unit.first+'–'+current.unit.last,current.unit.id,'lite print')}${current.unit.id===8?d8PDF(+current.id===87?3:1):current.unit.id===9?roadPDF9(current.id)+roadSheetLink9(current.id):''}</div>
+ ${current.unit.id===9?'<p><b>Extra practice</b> adds three tasks per page. Print sheets 1–10 for pupils. Keep pages 11 and 12 for the teacher’s scripts and answers.</p>':''}<p>Open the teacher guide for the answer key. The original two-sided handout is also available.</p><div class="row">${cHelp()}${sheetLink(current.id,'Original PDF · Page '+current.id)}</div></div>`,'guidebox')
 }
 async function u1PrintNow(all,unitId=current?.unit.id||1){
  if($('#u1Print'))return;
@@ -507,7 +519,7 @@ document.addEventListener('click',e=>{
  case 'dress8':dressAct8(b,i);break;
  case 'road9':roadAct9(b,i);break;
  case 'step':case 'next':cStage(i);break;
- case 'redo':exercise();$('.cSteps').scrollIntoView({block:'start'});break;
+ case 'redo':if(current.unit.id===9&&step===5)roadRestart9();exercise();$('.cSteps').scrollIntoView({block:'start'});break;
  case 'paper':cPaperDialog();break;
  case 'printOne':u1PrintNow(false);break;
  case 'help':cGuide();break;

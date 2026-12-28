@@ -172,24 +172,24 @@ Untuk aktiviti berkumpulan, cetak dan gunting lapan kad anggota badan, enam kad 
 
 ## Unit 9 · Stay Safe, Stay Happy
 
-[Buka Unit 9](https://asnowwe.github.io/my-english-buddy-year-1/#unit/9) · [Demo kelas](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/88/class) · [Teacher’s Guide · Unit 9 (PDF)](handouts/Teacher_Guide_Unit_9.pdf) · [Activity Cards · Unit 9 (PDF)](handouts/Activity_Cards_Unit_9.pdf)
+[Buka Unit 9](https://asnowwe.github.io/my-english-buddy-year-1/#unit/9) · [Class demo](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/88/class/6) · [Teacher’s Guide](handouts/Teacher_Guide_Unit_9.pdf) · [Classroom Companion](handouts/Unit_9_Classroom_Companion.pdf) · [Extra Practice](handouts/Unit_9_Extra_Practice.pdf) · [Activity Cards](handouts/Activity_Cards_Unit_9.pdf)
 
-Buka **Class** untuk lima langkah setiap halaman. Gunakan **Teacher guide** bagi rancangan 20 minit, skrip guru, sokongan murid, aktiviti pengayaan dan skema jawapan dalam bahasa Inggeris. Semasa demonstrasi, gunakan pautan demo supaya bintang murid tidak berubah. Untuk kelas yang baru mula belajar, dengar pada kelajuan **Slow** dan terima jawapan dengan menunjuk sebelum murid mencuba satu perkataan atau ayat.
+Setiap kad membuka **Class → Textbook**. Gunakan **Class demo** semasa mengajar dan pilih bahagian yang diperlukan pada bar ungu muda. Kemajuan demo tidak disimpan pada peranti. Dalam mod murid, latihan disambung daripada pusingan yang sudah selesai. Lima tab lain menyediakan latihan mengikut kemahiran. Surih empat perkataan utama dan ambil dua giliran dengan kad berbeza. Guru menilai sebutan.
 
-| Halaman | Aktiviti kelas |
-| --- | --- |
-| 88 | [Sentuh gambar di pintu pagar sekolah](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/88/class). Cari empat objek dan tindakan. Tunjukkan cara berjalan dengan dua jari. |
-| 89 | Cari dua topi keledar, tali pinggang keledar dan papan tanda berhenti. Lakonkan aksi sambil duduk. |
-| 90 | [Main papan lima hentian](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/90/class/3). Lihat kereta merah dan bincangkan mengapa Ming perlu menunggu. Jalankan aktiviti di dalam kelas. |
-| 91 | Dengar 11 perkataan dalam lima kumpulan huruf. [Padankan rangkap dengan gambar](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/91/class/3), kemudian cari dua pasangan berima. |
-| 92 | [Temu bual rakan](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/92/class/3). Padankan empat watak dengan kenderaan dan bawa pilihan kedua-dua murid ke langkah **Talk**. |
-| 93 | [Nomborkan enam dialog](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/93/class/3). Lakonkan cara menawarkan bantuan dan berkongsi. Nombor dalam aplikasi mengikut bacaan contoh kelas. Jika memainkan rakaman penerbit, ikut urutan yang didengar. |
-| 94 | Semak lima pernyataan tentang Rani. [Susun empat babak](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/94/class/3) dan ceritakan semula. |
-| 95 | Kenal pasti lima perasaan di padang. [Tanya dan jawab](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/95/class/3) menggunakan *Is he …?* dan *Is she …?* |
-| 96 | [Cipta pinggan emosi](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/96/class/3). Warnakan empat bahagian dan pilih perasaan untuk setiap hari. Murid boleh bercakap sebagai watak rekaan. |
-| 97 | [Bantu watak bertenang](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/97/class/3) dengan empat tindakan dan kira perlahan-lahan daripada satu hingga sepuluh. |
+| Halaman | Pusingan dalam Textbook | Aktiviti bersama murid |
+| --- | ---: | --- |
+| [88](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/88/class/6) | 10 | Dengar dan sentuh empat sasaran di pintu pagar sekolah. Cari frasa dalam dua rangkap pertama. Tunjuk aksi dengan jari di atas meja. |
+| [89](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/89/class/6) | 12 | Cari enam sasaran termasuk topi keledar dan tali pinggang keledar. Padankan arahan dengan kenderaan dalam dua rangkap seterusnya. |
+| [90](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/90/class/6) | 10 | Lengkapkan lima belon pertuturan. Susun gambar dan ceritakan semula perjalanan Ming. Jalankan aktiviti di dalam kelas. |
+| [91](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/91/class/6) | 15 | Padankan tiga rangkap dengan foto. Cari 11 perkataan dalam teks. Bandingkan bunyi *oo* dalam *look*, *room* dan *zoom*. |
+| [92](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/92/class/6) | 6 | Dengar nama enam kenderaan. Lengkapkan ayat empat watak. Eja pilihan sendiri, salin ayat dan temu bual rakan. |
+| [93](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/93/class/6) | 14 | Nomborkan enam ayat, [bina enam dialog](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/93/class/6/7) dan lakonkan kedua-dua situasi. Nombor mengikut bacaan contoh kelas. Jika menggunakan rakaman penerbit, ikut urutan yang didengar. |
+| [94](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/94/class/6) | 11 | Kenal pasti penutur dalam empat babak. [Jawab lima soalan dan tunjuk bukti](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/94/class/6/5). Bina dua ayat yang betul. |
+| [95](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/95/class/6) | 15 | Padankan lima wajah dengan watak di padang. Bina soalan *Is he …?* dan *Is she …?*, jawab dengan lengkap dan betulkan perasaan yang disebut. |
+| [96](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/96/class/6) | 14 | Pilih bahan, ikut lima langkah dan [bina pinggan empat hari](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/96/class/6/9). Bentangkan dua ayat sebagai watak rekaan. |
+| [97](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/97/class/6) | 14 | Kenal pasti empat tindakan. Pilih a atau b dan tunjuk gambar yang sepadan. Susun ayat. Bantu watak memilih dua cara untuk bertenang apabila marah. |
 
-Gunakan **Print 88–97** atau cetak satu halaman daripada menu **Print**. Setiap lembaran A4 mempunyai empat bahagian termasuk surihan dan ruang menyalin. Cetak kad aktiviti secara berasingan untuk latihan berpasangan dan projek pinggan emosi. Guru menilai sebutan murid semasa latihan lisan.
+Buka **Teacher guide → Classroom companion** untuk lima soalan berserta contoh jawapan, latihan berpasangan, cara membetulkan kesilapan dan semakan individu bagi halaman tersebut. Panduan guru dalam bahasa Inggeris. Pilih **Print 88–97** untuk set asas A4 dengan surihan. **Extra practice** mengandungi sepuluh lembaran tambahan dan tiga tugasan pada setiap lembaran. Simpan halaman PDF 11–12 untuk skrip dan jawapan guru.
 
 ## Latihan bergambar mengikut halaman
 

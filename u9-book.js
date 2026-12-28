@@ -165,7 +165,7 @@ const j9Pages={
   practise:['Which letters are missing?','Dengar. Pilih huruf untuk melengkapkan perkataan. Cari perkataan itu dalam rangkap.'],
   sets:j9Sounds.map(([s,m,p,o,i])=>j9Q(s,p,o,j9Verses[i],'Cari '+s+' dalam rangkap '+(i+1)+'.',s,s.replace(p,'___'))),
   play:['Match the pictures','Dengar petunjuk dan padankan setiap rangkap dengan gambar A, B atau C. Kemudian cari dua pasangan perkataan berima.'],
-  trace:'rain again wait see green light right road look zoom room',
+  trace:'rain wait light room again see green right road look zoom',
   talk:['Say it together','A sebut perkataan pertama. B jawab dengan perkataan kedua. Dengar dan bandingkan bunyi.'],
   roles:[['ai',j9Weather[0],['rain','again','wait']],['ee',j9Weather[1],['see','green']],['igh',j9Weather[1],['light','right']],['oa',j9Weather[2],['road','boat']],['oo',j9Weather[2],['look','zoom','room']]],
   exit:'Ask for a word that rhymes with room. Compare look with zoom.',can:'I can spot five letter groups and find a rhyme.'
@@ -261,5 +261,8 @@ const j9Pages={
 for(const [id,b] of Object.entries(j9Pages)){
  const guide=u1Guide[id];
  classBook[id]={title:guide.title,skills:guide.skills,...b,trace:b.trace.split(' ')};
- pages[id].class=['model','practice','game','trace','dialogue'].map(type=>({type}))
+ // Preserve activity numbers in existing links and the lower five bits of saved progress.
+ classBook[id].names.push('Textbook');
+ classBook[id].stepSkills.push(['LS','LS','RL','PRL','SW','LWS','RS','LS','RW','RS'][+id-88]);
+ pages[id].class=['model','practice','game','trace','dialogue','textbook'].map(type=>({type}))
 }

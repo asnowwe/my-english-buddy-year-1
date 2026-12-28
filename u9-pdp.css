@@ -1,0 +1,26 @@
+.r9Start .r9Print{width:100%;border-top:1px solid #b4deef;padding-top:13px;justify-content:flex-start}
+.r9Card .r9CardTop,.r9Open,.r9Open span{display:flex;align-items:center;gap:10px}
+.r9Card h3{margin-top:6px;font-size:clamp(20px,2.1vw,25px)}
+.r9Card .r9Thumb{width:33%;flex:none;margin:0;max-width:135px;min-height:0;border-radius:12px}
+.r9Card p{flex:1;color:#365774;line-height:1.35;font-size:17px}
+.r9Card p b{display:block;color:#1355a0}
+.r9Open{color:white;background:#1068b5;font:550 18px var(--display);border-radius:14px;padding:10px 14px;justify-content:space-between}
+.r9Open .icon{color:white}
+.r9Card:hover .r9Open{background:#00559c}
+.r9Card .mapCount{margin:0}
+.r9Print .lite{font-size:16px}
+.unit9 .cSteps{grid-template-columns:repeat(6,minmax(0,1fr))}
+.unit9 .cStep{font-size:clamp(15px,1.6vw,19px);gap:6px}
+.unit9 .cStep[aria-pressed=true][data-n="5"]{background:#5748bc;border-color:#5748bc;box-shadow:0 3px #332591}
+.r9Bonus{color:#09549b;margin:13px auto}
+.r9Bonus summary{cursor:pointer;font-size:18px}
+.r9PairNote{color:#07488a;background:#eaf5ff;padding:8px 13px;border-radius:15px;width:fit-content;margin:10px auto}
+.t9Plan{background:#f0f7ff;padding:12px;border-radius:13px;border:1px solid #cbe0f8}
+.t9Plan .row{margin:12px 0}
+.unit9 #classZone,.unit9 .cSteps{scroll-margin-top:90px}
+@media(max-width:920px){.unit9 .cSteps{grid-template-columns:repeat(3,minmax(0,1fr))}.unit9 .cStep{flex-direction:row;min-height:44px;font-size:17px}}
+@media(max-width:445px){.unit9 .cStep{font-size:15px;gap:3px}.unit9 .cStep b{font-size:13px;width:19px;height:19px}.r9Start .row{gap:7px}.r9Print .lite{font-size:15px;padding:7px}.unit9 .cSteps{gap:7px 4px}}
+@media(max-width:358px){.unit9 .cStep{font-size:13px;gap:2px}}
+.r9Jumps{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px 9px;background:#f4efff;color:#4b3688;border-radius:15px;padding:8px;margin-bottom:16px;font-size:16px}
+.r9Jumps a{background:#fff;padding:7px 11px;border-radius:9px;color:#4a3790;border:1px solid #dfd5fe}
+.r9Jumps a:hover{background:#5146b9;color:white}
