@@ -209,11 +209,11 @@ function musicUI(){
  b.title=b.ariaLabel=musicOn?'Turn music off':'Turn music on';
 }
 function manageMusic(){
- if(musicOn&&!rec&&!studio&&!document.hidden){
+ if(musicOn&&!rec&&!studio&&!NR.playing()&&!document.hidden){
   bg.volume=speaking?.022:.17;
   if(bg.paused)bg.play().catch(err=>{
    // Pausing to play a lesson can interrupt a pending play request.
-   if(err.name==='AbortError'||!bg.paused||studio||rec||document.hidden)return;
+   if(err.name==='AbortError'||!bg.paused||studio||rec||NR.playing()||document.hidden)return;
    musicOn=false;musicUI()
   })
  }
@@ -659,7 +659,7 @@ function selectFood(b,i){
 function help(){
  dialog('Teacher guide',`<div class="helptext cNotes appGuide" lang="en">
  <h3>Nursery Rhymes</h3>
- <p>Choose a picture to open the song on YouTube in a new tab. Use <b>Word video &amp; quiz</b> for a silent picture clip, three spoken words and two questions. Each completed quiz counts once. Open the teacher guide in an activity for a movement prompt.</p>
+ <p>Tap a picture to play a narrated word video in the app. Use <b>Add videos</b> to pair your own classroom videos with the topics. Play one or choose <b>Play all</b> for the group. In <b>Word video &amp; quiz</b>, pupils can repeat three words and answer two questions. Each completed quiz counts once.</p>
  <div class="row"><a class="lite" href="#nursery">Nursery Rhymes</a><a class="lite" href="#nursery/bus">First word video</a></div>
  <h3>Phonics · Page vii</h3>
  <p>Choose <a href="#phonics"><b>Phonics</b></a> for sound practice, picture cards and a word mapper. Open the Phonics teacher guide for teaching prompts, sound contrasts and print sheets. Phonics progress is shown separately from textbook stars.</p>

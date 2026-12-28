@@ -1,5 +1,5 @@
 'use strict';
-// The songs are ordinary outbound links. All word videos are original silent MP4s.
+// The songs are optional outbound links. Word videos use the app’s spoken vocabulary.
 // Three key words and two independent checks per topic, with separate progress.
 const NR=(()=>{
  const songs=[
@@ -56,7 +56,7 @@ const NR=(()=>{
    channel:id==='shark'?'Pinkfong':id==='bus'?'CoComelon · School version':'Super Simple Songs'
  }));
  const find=id=>songs.find(s=>s.id===id);
- const groups=[['all','All'],['move','Move'],['animals','Animals'],['outside','Outdoors']];
+ const groups=[['all','All'],['move','Move'],['animals','Animals'],['outside','Outdoors'],['mine','My videos']];
  const glossary={bus:'bas',yellow:'kuning',wheel:'roda',head:'kepala',knees:'lutut',toes:'jari kaki',cow:'lembu',bell:'loceng',grass:'rumput',shark:'jerung',tail:'ekor',fish:'ikan',star:'bintang',moon:'bulan',night:'malam',ducks:'itik',five:'lima',water:'air',happy:'gembira',sun:'matahari',face:'muka',rain:'hujan',umbrella:'payung',duck:'itik',hand:'tangan',one:'satu',fingers:'jari tangan',spider:'labah-labah',web:'sarang',down:'ke bawah',dog:'anjing',ears:'telinga',ball:'bola',boat:'sampan',bear:'beruang'};
  let filter='all',bm=true,item=null,round=0,finished=false;
  const num=n=>String(n).padStart(2,'0'),sum=()=>Object.keys(saved.rhymes).length;
@@ -64,7 +64,7 @@ const NR=(()=>{
  const external='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.7" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg>';
  const logo='<svg width="23" height="17" viewBox="0 0 26 19" aria-hidden="true"><rect x="0" y="0" width="26" height="19" rx="5" fill="#e10c28"/><path d="M10 5l8 4.5-8 4.5z" fill="#fff"/></svg>';
  const url=s=>'https://www.youtube.com/watch?v='+s.video;
- const link=(s,content,cl='')=>'<a class="nrWatch '+cl+'" aria-label="Watch '+esc(s.title)+' on YouTube (opens in a new tab)" href="'+url(s)+'" target="_blank" rel="noopener noreferrer external">'+content+'</a>';
+ const link=(s,content,cl='')=>'<a class="nrWatch '+cl+'" aria-label="Watch '+esc(s.title)+' on YouTube (leaves this app)" href="'+url(s)+'" rel="noreferrer external">'+content+'</a>';
  const sub=t=>'<span class="nrBM" lang="ms">'+esc(t)+'</span>';
  const button=(a,t,cl='',extra='')=>'<button type="button" class="'+cl+'" data-nr="'+a+'" '+extra+'>'+t+'</button>';
  const base=s=>'#nursery/'+s.id;
@@ -76,35 +76,38 @@ const NR=(()=>{
   return '<div class="nrTools">'+button('guide',icon('book')+'Teacher guide','lite nrGuideBtn')+button('bm','BM','lite nrLang','aria-pressed="'+bm+'"')+'</div>'
  }
  function card(s){
-  const checked=saved.rhymes[s.id];
-  return '<article data-group="'+s.group+'" class="nrCard">'+
-   link(s,'<img width="576" height="324" src="'+poster(s)+'" alt="" '+(s.i>5?'loading="lazy"':'')+'><span class="nrNumber">'+num(s.i+1)+'</span><span class="nrYT">'+logo+' YouTube '+external+'</span>','nrPicture')+
-   '<div class="nrInfo"><h2>'+esc(s.title)+'</h2><p>'+esc(s.channel)+'</p>'+
-   '<a class="nrPractise" href="'+base(s)+'" aria-label="Word video and quiz for '+esc(s.title)+(checked?', complete':'')+'">'+(checked?icon('check')+'Practise again':icon('play')+'Word video & quiz')+' <span aria-hidden="true">›</span></a></div></article>'
+  const checked=saved.rhymes[s.id],mine=local.has(s.id);
+  return '<article data-topic="'+s.id+'" data-group="'+s.group+'" class="nrCard">'+
+   playButton(s,'<img width="576" height="324" src="'+poster(s)+'" alt="" '+(s.i>5?'loading="lazy"':'')+'><span class="nrNumber">'+num(s.i+1)+'</span><span class="nrBadge">'+icon('play')+kind(s)+'</span>','nrPicture'+(mine?' nrMine':''))+
+   '<div class="nrInfo"><h2>'+esc(s.title)+'</h2><p>'+s.words.join(' · ')+'</p>'+
+   '<a class="nrPractise" href="'+base(s)+'" aria-label="Word video and quiz for '+esc(s.title)+(checked?', complete':'')+'">'+(checked?icon('check')+'Practise again':icon('book')+'Word video &amp; quiz')+' <span aria-hidden="true">›</span></a></div></article>'
  }
  function choose(key){
-  if(!groups.some(([k])=>k===key))key='all';
+  if(!groups.some(([k])=>k===key)||key==='mine'&&!local.size)key='all';
   filter=key;
   $$('[data-nr=filter]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.key===key));
-  $$('.nrCard').forEach(el=>el.hidden=key!=='all'&&key!==el.dataset.group);
-  $('.nrFound').textContent=$$('.nrCard:not([hidden])').length+' songs'
+  $$('.nrCard').forEach(el=>el.hidden=!visible(find(el.dataset.topic)));
+  const n=songs.filter(visible).length;
+  $('.nrFound').textContent=n+(n===1?' video':' videos');
+  $('[data-nr=all]').innerHTML=icon('play')+(n===1?'Play video':'Play all')+' ('+n+')'
  }
  function gallery(){
   return '<section class="nrHeading"><div class="nrIntro"><div class="nrTitle"><span class="nrNote">'+icon('music')+'</span><h1>Nursery Rhymes</h1></div><div class="tags">'+tags('LSA')+'</div></div>'+headerTools()+'</section>'+
-   '<div class="nrFilters"><div class="nrCats" role="group" aria-label="Choose a topic">'+groups.map(([k,name])=>button('filter',name+' <small>'+songs.filter(s=>k==='all'||k===s.group).length+'</small>','nrChip','data-key="'+k+'"')).join('')+'</div>'+
+   '<div class="nrFilters"><div class="nrCats" role="group" aria-label="Choose a topic">'+groups.map(([k,name])=>button('filter',name+' <small>'+(k==='mine'?local.size:songs.filter(s=>k==='all'||k===s.group).length)+'</small>','nrChip','data-key="'+k+'"'+(k==='mine'&&!local.size?' hidden':''))).join('')+'</div>'+
    '<span class="nrFound" role="status"></span>'+count()+'</div>'+
-   '<p class="nrLead">Tap a picture to watch on YouTube. Try the word video and quiz here.'+sub('Tekan gambar untuk menonton lagu di YouTube. Cuba video kosa kata dan kuiz di sini.')+'</p>'+
+   '<div class="nrStrip"><p class="nrLead">Tap a picture to play here. Add your own song videos for class.'+sub('Tekan gambar untuk tayang video kosa kata. Tambah fail video lagu untuk kelas.')+'</p>'+
+   '<div class="nrBar">'+button('all',icon('play')+'Play all','lite nrPrimary')+filesButton()+'</div></div>'+
    '<div class="nrGrid">'+songs.map(card).join('')+'</div>'
  }
  function lesson(s){
   const next=songs[(s.i+1)%songs.length];
   return '<div class="nrBack"><a href="#nursery" class="lite">'+icon('grid')+'All 12 songs</a>'+headerTools()+'</div>'+
     '<div class="nrLessonTitle"><h1>'+esc(s.title)+'</h1><div class="tags">'+tags('LSA')+'</div></div>'+
-    '<div class="nrLesson"><div class="nrScreen"><div class="nrPlayer"><video id="wordMovie" playsinline preload="none" poster="'+poster(s)+'" aria-label="Silent word video. '+esc(s.words.join(', '))+'. '+esc(s.action)+'"><source src="rhymes/'+s.id+'.mp4" type="video/mp4"></video>'+button('start','<span>'+icon('play')+'Play</span>','nrStart','aria-label="Play word video"')+'</div>'+
+    '<div class="nrLesson"><div class="nrScreen"><div class="nrPlayer"><video id="wordMovie" playsinline preload="none" poster="'+poster(s)+'" aria-label="Listen and repeat. '+esc(s.words.join(', '))+'. '+esc(s.action)+'"><source src="'+clip(s)+'" type="video/mp4"></video>'+button('start','<span>'+icon('play')+'Play</span>','nrStart','aria-label="Play word video"')+'</div>'+
     '<p id="nrError" hidden role="alert">Video unavailable. Use the picture and tap the three words below.</p>'+
-    '<div class="nrMovLabel"><strong>Word video</strong><span>12 s · No sound</span></div>'+
+    '<div class="nrMovLabel"><strong>Word video</strong><span>12 s · Listen and repeat</span></div>'+
     '<div class="nrAction">'+s.action+sub(s.ms)+'</div>'+
-    '<div class="nrSongLink"><div><strong>Full song</strong><p>'+s.channel+'</p></div>'+link(s,logo+'Watch on YouTube '+external,'nrOpen')+'</div></div>'+
+    songTools(s)+'</div>'+
     '<div class="nrTasks"><h2>'+icon('sound')+'Listen and say</h2>'+sub('Tekan setiap perkataan dan ikut sebut.')+
     '<div class="nrVocab">'+s.words.map(w=>button('hear','<strong>'+w+'</strong>'+sub(glossary[w]),'nrV','data-word="'+w+'" aria-label="Listen to '+w+'"')).join('')+'</div>'+
     '<div class="nrQuiz"></div></div></div>'+
@@ -137,8 +140,8 @@ const NR=(()=>{
   const s=item||songs[0];
   dialog('Teacher guide · Nursery Rhymes','<article class="helptext nrGuide" lang="en"><h2>'+esc(s.title)+'</h2>'+
    '<p><b>Learning goal</b> · Name two things or actions in the picture and respond to one classroom instruction.</p>'+
-   '<h3>1 · Watch and move</h3><p>Preview the YouTube song before class. Play it in the new tab with adult supervision. Pause the song before you return to this tab.</p>'+
-   '<h3>2 · Watch and say</h3><p>Play the silent word video. Three words appear, one every four seconds. Tap a word to hear it, then let the class echo it.</p>'+
+   '<h3>1 · Watch and move</h3><p>Tap a picture to play a short word video here. To use full songs, choose <b>Add videos</b> in the gallery. Select your own authorised files, check the titles and press <b>Use &amp; play</b>. Files stay on your device. Select them again after a reload or in a new tab.</p>'+
+   '<h3>2 · Watch and say</h3><p>Choose <b>Play all</b> to play the current group in order. Choose <b>My videos</b> in the topic list to show only your files. Turn on <b>Repeat</b> to practise one video. In <b>Word video &amp; quiz</b>, pupils hear one word every four seconds. Pause for an echo or tap a word to hear it again.</p>'+
    '<p class="nrTip">'+esc(s.cue)+'</p>'+
    '<h3>3 · Check understanding</h3><p>Read each question aloud and accept pointing first. Let partners take turns to choose an answer. Hide the Malay hints with BM when pupils are ready.</p>'+
    '<p>Both answers must be correct to complete a topic. Only the quiz counts. Progress is separate from textbook stars and Phonics. Use Class demo for group practice.</p>'+
@@ -162,10 +165,12 @@ const NR=(()=>{
    video.play().catch(err=>{if(err.name!=='AbortError')failed()})
   });
   video.addEventListener('play',()=>{
-   if(!video.isConnected)return;
+   if(!video.isConnected||document.hidden){video.pause();return}
    stopVoice();start.hidden=true;video.controls=true;
   });
+  video.addEventListener('pause',manageMusic);
   video.addEventListener('ended',()=>{
+   manageMusic();
    if(!video.isConnected)return;
    start.innerHTML='<span>'+icon('undo')+'Replay</span>';
    start.setAttribute('aria-label','Replay word video');
@@ -173,13 +178,213 @@ const NR=(()=>{
    if(document.activeElement===video)start.focus({preventScroll:true})
   });
  }
- function pause(){const video=document.getElementById('wordMovie');if(video&&!video.paused)video.pause()}
+
+// Suggest a topic only when one recognisable title is present. The teacher confirms it.
+function matchLocal(filename){
+ if(typeof filename!=='string')return '';
+ const name=filename.split(/[\\/]/).pop().normalize('NFKD')
+  .replace(/\.(?:mp4|m4v|mov|webm|og[gv]|mkv|avi|3gpp?|mpeg|mpg)$/i,'')
+  .replace(/([a-z])([A-Z])|([0-9])([A-Za-z])/g,'$1$3 $2$4')
+  .replace(/([a-zA-Z])([0-9])/g,'$1 $2')
+  .toLowerCase().replace(/[’'\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+ if(!name||/\b(?:medley|compilations?|collection|mix|mash ?up|playlist|more(?: nursery)? (?:songs|rhymes)|non ?stop)\b/.test(name))return '';
+ const titles={
+  bus:/\b(?:the ?)?wheels? ?on ?(?:the ?)?bus\b/,
+  body:/\bhead ?shoulders? ?(?:and ?)?knees? ?(?:and ?)?toes?\b/,
+  farm:/\bold ?ma?c ?donalds?(?:had ?a ?farm)?\b/,
+  shark:/\bbaby ?shark(?:dance)?\b/,
+  star:/\btwinkle ?(?:twinkle ?)?little ?star\b/,
+  ducks:/\b(?:five|5) ?little ?ducks?\b/,
+  happy:/\bif ?you ?(?:re ?|are ?)?happy\b/,
+  rain:/\brain ?(?:rain ?)?go ?away\b/,
+  finger:/\b(?:one|1) ?little ?fingers?\b/,
+  spider:/\b(?:the ?)?(?:itsy ?bitsy|in[cs]y ?win[cs]y|een[cs]y ?ween[cs]y) ?spider\b/,
+  dog:/\bb ?i ?n ?g ?o\b/,
+  boat:/\brow ?(?:row ?){0,2}your ?boat\b/
+ };
+ const stem=name.replace(/^(?:(?:track|video|song|no) ?)?\d+ +/,'')
+  .replace(/(?: (?:v|ver|version|copy)? ?\d+| (?:hd|copy))+$/,'');
+ if(Object.keys(titles).includes(stem))return stem;
+ const hits=Object.keys(titles).filter(id=>titles[id].test(name));
+ if(hits.length!==1)return '';
+ // BINGO by itself is also used for unrelated classroom games.
+ if(hits[0]==='dog'&&stem!=='bingo'&&!/\b(?:song|songs|dog|rhyme|rhymes|nursery|farmer|b i n g o)\b/.test(stem))return '';
+ return hits[0];
+}
+
+ // Selected files belong to this tab. Never put them in saved progress or send them over the network.
+ const local=new Map();
+ const clip=s=>'rhymes/'+s.id+'.mp4?v=words2';
+ const visible=s=>filter==='all'||(filter==='mine'?local.has(s.id):s.group===filter);
+ const kind=s=>local.has(s.id)?'My video':'Word video';
+ const choices=(list,current)=>list.map(s=>'<option value="'+s.id+'" '+(s.id===current?'selected':'')+'>'+num(s.i+1)+' · '+esc(s.title)+'</option>').join('');
+ const playButton=(s,content,cls)=>button('watch',content,cls,'data-id="'+s.id+'" aria-label="Play '+kind(s).toLowerCase()+' for '+esc(s.title)+' here"');
+ const filesButton=()=>button('files',icon('grid')+(local.size?'Manage videos':'Add videos'),'lite nrAdd');
+ function songTools(s){
+  return '<div class="nrPersonal">'+(local.has(s.id)?playButton(s,icon('play')+'Play my video','lite nrPrimary'):'')+
+   button('files',local.has(s.id)?'Manage videos':'+ Add my video','lite','data-id="'+s.id+'"')+
+   '<details class="nrSongLink"><summary>External song link</summary><p>'+s.channel+' · Leaves this app</p>'+link(s,logo+'YouTube '+external,'nrOpen')+'</details></div>'
+ }
+ function refreshLocal(){
+  if($('.nrGrid')){
+   $('.nrAdd').outerHTML=filesButton();
+   const mine=$('[data-key=mine]');mine.hidden=!local.size;$('small',mine).textContent=local.size;
+   sync()
+  }else if(item&&$('.nrPersonal'))$('.nrPersonal').outerHTML=songTools(item)
+ }
+ function fileManager(id){
+  pause();stopVoice();
+  const one=find(id);
+  dialog('My videos','<div class="nrManager" data-bm="'+bm+'">'+
+   (one?'<h3>'+esc(one.title)+'</h3>':'')+
+   '<p>Choose '+(one?'a video':'one or more videos')+' you can use in class. MP4 works best.'+
+   sub(one?'Pilih satu fail video dari peranti.':'Pilih beberapa video sekali gus dan semak padanan tajuk.')+'</p>'+
+   '<p class="nrPrivate">Only in this tab. Nothing is uploaded. Reloading clears your choices.'+
+   sub('Fail kekal pada peranti. Pilih semula selepas memuat semula laman.')+'</p>'+
+   '<input type="file" id="nrFiles" accept="video/*,.mp4,.webm,.m4v,.mov" '+(one?'':'multiple')+' hidden>'+
+   '<button type="button" class="lite nrPrimary" id="nrBrowse">+ Choose '+(one?'video':'videos')+'</button>'+
+   '<div id="nrPair"></div><div id="nrAttached"></div></div>','nrFileBox');
+  modal.scrollTop=0;
+  const picker=$('#nrFiles'),pair=$('#nrPair'),attached=$('#nrAttached');
+  $('#nrBrowse').onclick=()=>picker.click();
+  function showFiles(){
+   const list=songs.filter(s=>local.has(s.id)&&(!one||s===one));
+   attached.innerHTML=list.length?'<h3>Ready to play</h3>'+list.map(s=>'<div class="nrFileRow"><div>'+esc(s.title)+'<small>'+esc(local.get(s.id).name)+'</small></div>'+
+     '<button type="button" class="lite" data-forget="'+s.id+'" aria-label="Remove '+esc(s.title)+' from this tab">Remove</button></div>').join(''):''
+  }
+  showFiles();
+  attached.onclick=e=>{
+   const control=e.target.closest('[data-forget]');if(!control)return;
+   local.delete(control.dataset.forget);refreshLocal();showFiles();pair.onchange?.()
+  };
+  picker.onchange=()=>{
+   const files=[...picker.files];if(!files.length)return;
+   const valid=f=>f.size>0&&(/^video\//.test(f.type)||(!f.type&&/\.(mp4|webm|m4v|mov)$/i.test(f.name)));
+   pair.innerHTML='<h3>Check the titles</h3>'+files.map((f,i)=>'<label class="nrFileRow"><span>'+esc(f.name)+'</span>'+
+    (valid(f)?'<select data-index="'+i+'"><option value="">Skip this file</option>'+choices(one?[one]:songs,one?.id||matchLocal(f.name))+'</select>':'<strong>Choose a video file.</strong>')+'</label>').join('')+
+    '<div class="nrApply"><p id="nrMatchNote" role="status"></p><div class="nrBar"><button type="button" id="nrUse" class="lite">Use videos</button><button type="button" id="nrUsePlay" class="lite nrPrimary">'+icon('play')+'Use &amp; play</button></div></div>';
+   const entries=()=>$$('select',pair).filter(sel=>sel.value);
+   const check=()=>{
+    const ids=entries().map(sel=>sel.value),copies=new Set(ids).size!==ids.length;
+    $('#nrUse').disabled=$('#nrUsePlay').disabled=copies||!ids.length;
+    $('#nrMatchNote').textContent=copies?'Choose a different title for each video or skip a file.':
+     !ids.length?'Choose a title for each video you want to use.':ids.length+' of '+files.length+' selected.'+(ids.some(k=>local.has(k))?' This will replace the matching videos in this tab.':'');
+    return !copies&&ids.length>0
+   };
+   pair.onchange=check;check();
+   const apply=play=>{
+    if(!check())return;
+    const selected=entries().map(sel=>{local.set(sel.value,files[+sel.dataset.index]);return find(sel.value)});
+    picker.value='';pair.onchange=null;refreshLocal();
+    if(play)cinema(selected,0,true);
+    else{modal.close();toast(selected.length===1?'Your video is ready.':'Your videos are ready.')}
+   };
+   $('#nrUse').onclick=()=>apply(false);$('#nrUsePlay').onclick=()=>apply(true);
+   $('select',pair)?.focus({preventScroll:true})
+  }
+ }
+ let screen=null;
+ function playing(){return !!screen||$('#wordMovie')?.paused===false}
+ function release(){
+  if(!screen)return;
+  const {v,url}=screen;screen=null;
+  v.onended=v.onerror=v.onplay=v.ontimeupdate=null;
+  v.pause();v.removeAttribute('src');v.load();
+  if(url)URL.revokeObjectURL(url);
+  manageMusic()
+ }
+ function cinema(list,index,auto){
+  if(index<0||!list.length)return;
+  pause();release();stopVoice();
+  dialog('Nursery Rhymes',
+   '<div class="nrStage">'+
+    '<video controls playsinline tabindex="0" id="nrMovie"></video>'+
+    '<div class="nrProblem" role="status" hidden></div>'+
+    '<div class="nrControls"><div class="nrBar">'+
+     '<button type="button" class="lite" id="nrPrev" aria-label="Previous video">‹</button>'+
+     '<select aria-label="Choose video" id="nrJump">'+choices(list,list[index].id)+'</select>'+
+     '<button type="button" class="lite" id="nrNext" aria-label="Next video">›</button></div>'+
+     '<div class="nrBar nrModes"><span id="nrKind" aria-live="polite"></span>'+
+     (list.length>1?'<label><input id="nrAuto" type="checkbox" '+(auto?'checked':'')+'> Auto-next</label>':'')+
+     '<label><input id="nrLoop" type="checkbox"> Repeat</label>'+
+     '<a class="lite" id="nrPractiseNow">'+icon('book')+'Practise</a></div></div></div>','nrCinema');
+  modal.scrollTop=0;
+  const v=$('#nrMovie'),jump=$('#nrJump'),advance=$('#nrAuto'),repeat=$('#nrLoop'),issue=$('.nrProblem');
+  const state=screen={v,url:null};manageMusic();
+  v.focus({preventScroll:true});
+  const live=()=>screen===state&&modal.open&&v.isConnected;
+  function load(i,wordOnly=false){
+   if(!live()||i<0||i>=list.length)return;
+   index=i;const s=list[i],file=!wordOnly&&local.get(s.id);
+   const title=file?'My video':'Word video · 12 s';
+   const previous=state.url;
+   const request=state.request={};
+   state.url=file?URL.createObjectURL(file):null;
+   v.poster=poster(s);v.setAttribute('aria-label',s.title+' · '+title);
+   // Keep the current word readable even when the browser's controls cover the picture.
+   const heading=$('#dialogTitle');
+   heading.textContent=s.title;v.ontimeupdate=null;
+   heading.classList.toggle('nrSay',!file);
+   if(!file){
+    heading.innerHTML=s.words.map(w=>'<span>'+esc(w)+'</span>').join('');
+    const cues=[...heading.children];
+    let current=-1;
+    v.ontimeupdate=()=>{
+     const slot=Math.min(2,Math.floor(v.currentTime/4));
+     if(slot===current)return;
+     current=slot;cues.forEach((el,k)=>el.classList.toggle('nrSpoken',k===slot))
+    };
+    cues[0].className='nrSpoken'
+   }
+   $('#nrKind').textContent=(i+1)+' / '+list.length+' · '+title;
+   $('#nrPractiseNow').href=base(s);jump.value=s.id;
+   $('#nrPrev').disabled=i===0;$('#nrNext').disabled=i===list.length-1;
+   issue.hidden=true;issue.replaceChildren();
+   const fail=()=>{
+    if(!live()||state.request!==request||!issue.hidden)return;
+    issue.hidden=false;
+    issue.textContent=file?'This file cannot play here. Try another video in MP4 format. ':'Video unavailable. Choose Practise to see the picture and words.';
+    if(file){
+     const alt=document.createElement('button');alt.type='button';alt.className='lite';alt.textContent='Play word video';
+     alt.onclick=()=>load(i,true);issue.append(alt)
+    }
+   };
+   v.onerror=fail;v.src=state.url||clip(s);
+   if(previous)URL.revokeObjectURL(previous);
+   v.play().catch(err=>{
+    if(!live()||state.request!==request||err.name==='AbortError')return;
+    if(err.name==='NotAllowedError'){issue.textContent='Press Play on the video to start.';issue.hidden=false}
+    else fail()
+   })
+  }
+  v.onplay=()=>{if(!live()||document.hidden)v.pause();else issue.hidden=true};
+  v.onended=()=>{if(live()&&!document.hidden&&advance?.checked&&!v.loop&&index+1<list.length)load(index+1)};
+  jump.onchange=()=>load(jump.selectedIndex);
+  $('#nrPrev').onclick=()=>load(index-1);$('#nrNext').onclick=()=>load(index+1);
+  repeat.onchange=()=>{v.loop=repeat.checked;if(v.loop){if(advance)advance.checked=false;if(v.ended)load(index)}};
+  if(advance)advance.onchange=()=>{if(advance.checked)repeat.checked=v.loop=false};
+  load(index)
+ }
+ function pause(){screen?.v.pause();$('#wordMovie')?.pause()}
+ document.addEventListener('close',e=>{
+  if(e.target!==modal||modal.open)return;
+  release();
+  if(modal.matches('.nrCinema,.nrFileBox'))modal.replaceChildren()
+ },true);
+ window.addEventListener('pagehide',pause);
+
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
  document.addEventListener('click',e=>{
   const yt=e.target.closest('.nrWatch');
   if(yt){pause();stopVoice();if(musicOn){musicOn=false;musicUI();manageMusic()}return}
   const b=e.target.closest('button[data-nr]');if(!b||b.disabled)return;
   switch(b.dataset.nr){
+   case 'watch':{
+    const s=find(b.dataset.id),list=item?[item]:songs.filter(visible);
+    cinema(list,list.indexOf(s),false);break
+   }
+   case 'all':cinema(songs.filter(visible),0,true);break;
+   case 'files':fileManager(b.dataset.id);break;
    case 'filter':choose(b.dataset.key);break;
    case 'guide':guide();break;
    case 'bm':bm=!bm;$('.nr').dataset.bm=bm;b.setAttribute('aria-pressed',bm);break;
@@ -193,5 +398,5 @@ const NR=(()=>{
   const meter=$('.nrCount');if(meter)meter.outerHTML=count();
   if($('.nrGrid')){$('.nrGrid').innerHTML=songs.map(card).join('');choose(filter)}
  }
- return {render,pause,rewards,read,sync};
+ return {render,pause,playing,rewards,read,sync};
 })();

@@ -14,13 +14,15 @@ Aplikasi latihan Bahasa Inggeris untuk murid Tahun 1, dengan panduan ringkas dal
 
 ## Nursery Rhymes
 
-[Buka 12 lagu](https://asnowwe.github.io/my-english-buddy-year-1/#nursery) · [Mod demonstrasi](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#nursery) · [Contoh latihan](https://asnowwe.github.io/my-english-buddy-year-1/#nursery/bus)
+[Buka 12 topik](https://asnowwe.github.io/my-english-buddy-year-1/#nursery) · [Mod demonstrasi](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#nursery) · [Contoh latihan](https://asnowwe.github.io/my-english-buddy-year-1/#nursery/bus)
 
-Guru boleh memilih **Move**, **Animals** atau **Outdoors**. Tekan gambar untuk membuka video lagu daripada saluran CoComelon, Super Simple Songs atau Pinkfong di tab YouTube yang baharu. Tonton bersama orang dewasa. Akses video tertakluk pada rangkaian, tetapan sekolah dan ketersediaan YouTube. Hentikan lagu sebelum kembali ke latihan.
+Tekan gambar untuk terus menonton video di dalam aplikasi. Setiap **Word video** ialah animasi kosa kata 12 saat dengan tiga sebutan. Pilih **Move**, **Animals** atau **Outdoors**, kemudian **Play all** untuk menayangkan kumpulan tersebut mengikut turutan. **Repeat** mengulang satu video. **Auto-next** beralih ke video seterusnya dan berhenti di penghujung senarai.
 
-Pilih **Word video & quiz** untuk menonton animasi kosa kata asal selama 12 saat tanpa audio. Tekan perkataan untuk mendengar sebutan dan gunakan butang **BM** bagi memaparkan terjemahan. Setiap topik mempunyai dua soalan berdasarkan animasi dan satu cadangan aktiviti dalam **Teacher guide**. Lengkapkan kedua-dua soalan untuk memperoleh satu tanda selesai. **My Stars** merekodkan 12 topik secara berasingan daripada bintang buku dan kemajuan fonik.
+Untuk video lagu penuh, pilih **Add videos → Choose videos** dan pilih satu atau beberapa fail video yang dibenarkan untuk kegunaan kelas. Semak padanan tajuk, pilih **Skip this file** untuk mengecualikan fail atau pilih tajuk secara manual. Tekan **Use & play** untuk terus menayangkan pilihan atau **Use videos** untuk kembali ke galeri. Penapis **My videos** memaparkan tajuk yang dipadankan sahaja. Fail tidak dimuat naik. Pilihan hanya kekal dalam tab semasa hingga laman dimuat semula atau ditutup. **Remove** membuang padanan tanpa memadam fail asal.
 
-Video latihan dan ilustrasi kad dibina untuk aplikasi ini. Lagu YouTube hanya dipautkan kepada saluran penerbitnya. **Textbook songs** membuka koleksi lagu buku teks sedia ada.
+**Word video & quiz** sentiasa menggunakan animasi asal untuk latihan. Tekan perkataan untuk mendengar sebutan. Butang **BM** memaparkan terjemahan. Lengkapkan kedua-dua soalan untuk memperoleh satu tanda selesai. **My Stars** merekodkan 12 topik secara berasingan daripada bintang buku dan kemajuan fonik.
+
+Video latihan, ilustrasi dan sebutan menggunakan bahan aplikasi. Rakaman lagu YouTube kekal sebagai pautan luar pilihan di bawah **External song link**. Membuka pautan itu akan meninggalkan aplikasi. **Textbook songs** membuka koleksi lagu buku teks sedia ada.
 
 ## Phonics · Muka surat vii
 
