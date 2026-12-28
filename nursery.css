@@ -104,3 +104,8 @@
  .nrLead{font-size:14px}.nrBM{font-size:14px}.nrIntro{gap:11px}.nr .nrNav{gap:6px}.nrOpen{font-size:16px}
 }
 @media(max-width:359px){.nrGrid{grid-template-columns:1fr}.nrCard{padding:7px}.nrInfo{padding:10px}.nrInfo h2{font-size:22px}.nr .nrV{font-size:17px}.nrGuideBtn .icon,.nr .skill .icon{display:none}}
+.nrPlayer{position:relative}
+.nrStart{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(0deg,#10224b40,transparent 45%)}
+.nrStart span{display:flex;align-items:center;gap:7px;background:#153869ed;color:white;font:550 clamp(18px,2.2vw,26px) var(--display);padding:.48em .9em;border:3px solid white;border-radius:50px;box-shadow:0 4px 12px #12375e40;transition:transform .18s}
+.nrStart:focus-visible{outline-offset:-6px;border-radius:17px}
+.nrStart:hover span,.nrStart:focus-visible span{transform:scale(1.06);background:#005da8}

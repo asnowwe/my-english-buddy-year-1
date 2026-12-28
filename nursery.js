@@ -100,8 +100,8 @@ const NR=(()=>{
   const next=songs[(s.i+1)%songs.length];
   return '<div class="nrBack"><a href="#nursery" class="lite">'+icon('grid')+'All 12 songs</a>'+headerTools()+'</div>'+
     '<div class="nrLessonTitle"><h1>'+esc(s.title)+'</h1><div class="tags">'+tags('LSA')+'</div></div>'+
-    '<div class="nrLesson"><div class="nrScreen"><div class="nrPlayer"><video id="wordMovie" controls playsinline preload="none" poster="'+poster(s)+'" aria-label="Silent word video. '+esc(s.words.join(', '))+'. '+esc(s.action)+'"><source src="rhymes/'+s.id+'.mp4" type="video/mp4"></video></div>'+
-    '<p id="nrError" hidden role="alert">Use the picture and tap the three words below.</p>'+
+    '<div class="nrLesson"><div class="nrScreen"><div class="nrPlayer"><video id="wordMovie" playsinline preload="none" poster="'+poster(s)+'" aria-label="Silent word video. '+esc(s.words.join(', '))+'. '+esc(s.action)+'"><source src="rhymes/'+s.id+'.mp4" type="video/mp4"></video>'+button('start','<span>'+icon('play')+'Play</span>','nrStart','aria-label="Play word video"')+'</div>'+
+    '<p id="nrError" hidden role="alert">Video unavailable. Use the picture and tap the three words below.</p>'+
     '<div class="nrMovLabel"><strong>Word video</strong><span>12 s · No sound</span></div>'+
     '<div class="nrAction">'+s.action+sub(s.ms)+'</div>'+
     '<div class="nrSongLink"><div><strong>Full song</strong><p>'+s.channel+'</p></div>'+link(s,logo+'Watch on YouTube '+external,'nrOpen')+'</div></div>'+
@@ -152,8 +152,26 @@ const NR=(()=>{
   if(!item){choose(filter);return}
   question();
   const video=$('#wordMovie');
-  video.querySelector('source').addEventListener('error',()=>{if(video.isConnected)$('#nrError').hidden=false});
-  video.addEventListener('play',()=>{if(video.isConnected)stopVoice()});
+  const start=$('.nrStart');
+  const failed=()=>{if(video.isConnected){$('#nrError').hidden=false;start.hidden=true;video.controls=true}};
+  video.querySelector('source').addEventListener('error',failed);
+  video.addEventListener('error',failed);
+  start.addEventListener('click',()=>{
+   if(!video.paused)return;
+   video.controls=true;start.hidden=true;video.focus({preventScroll:true});
+   video.play().catch(err=>{if(err.name!=='AbortError')failed()})
+  });
+  video.addEventListener('play',()=>{
+   if(!video.isConnected)return;
+   stopVoice();start.hidden=true;video.controls=true;
+  });
+  video.addEventListener('ended',()=>{
+   if(!video.isConnected)return;
+   start.innerHTML='<span>'+icon('undo')+'Replay</span>';
+   start.setAttribute('aria-label','Replay word video');
+   start.hidden=false;video.controls=false;
+   if(document.activeElement===video)start.focus({preventScroll:true})
+  });
  }
  function pause(){const video=document.getElementById('wordMovie');if(video&&!video.paused)video.pause()}
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
