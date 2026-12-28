@@ -60,7 +60,7 @@ if(demoMode){
  note.innerHTML='Class demo · Progress is not saved. <a href="./">Exit demo</a>';
  document.body.prepend(note)
 }
-function emptyProgress(){return {done:[],last:null,steps:{},ph:{}}}
+function emptyProgress(){return {done:[],last:null,steps:{},ph:{},rhymes:{}}}
 const progressKey='my-buddy-1';
 const levelKey=()=>classOn?'class':exploring?'explore':easyMode?'easy':'more';
 const exploreCount=id=>((saved.steps[id]?.mask||0).toString(2).match(/1/g)||[]).length;
@@ -76,6 +76,7 @@ function readProgress(raw){
  if(Array.isArray(old.done))state.done=[...new Set(old.done.map(String).filter(idFor))];
  state.last=idFor(old.last)?.id||null;
  state.ph=PH.read(old.ph);
+ state.rhymes=NR.read(old.rhymes);
  for(const [id,s] of Object.entries(old.steps||{})){
   const p=idFor(id);
   if(!p||!s)continue;
@@ -299,7 +300,7 @@ async function record(button){
 function nav(active){
  header.innerHTML=`<div class="wrap top">
  <a class="brand" href="#home" aria-label="My English Buddy Year 1 home"><img src="art/logo.svg" alt=""><span>English <b>Buddy</b> <small>Year 1</small></span></a>
- <nav>${[['home','Home','home'],['units','My Units','units'],['phonics','Phonics','sound'],['stars','My Stars','star']].map(([id,t,ic])=>`<a href="#${id}" ${active===id?'aria-current="page"':''}>${icon(ic)}${t}</a>`).join('')}</nav>
+ <nav>${[['home','Home','home'],['units','My Units','units'],['phonics','Phonics','sound'],['nursery','Nursery Rhymes','music'],['stars','My Stars','star']].map(([id,t,ic])=>`<a href="#${id}" ${active===id?'aria-current="page"':''}>${icon(ic)}${t}</a>`).join('')}</nav>
  <div class="right"><button class="round music" id="musicButton" data-do="music">${icon('music')}</button><button class="round help" data-do="help" aria-label="Help and teacher guide" title="Help and teacher guide">${icon('help')}</button></div></div>`;
  musicUI()
 }
@@ -338,7 +339,7 @@ function unitScreen(u){
 }
 function rewards(){
  nav('stars');app.innerHTML=`<div class="wrap pagewrap narrow"><div class="toolbar"><a class="lite" href="#units">${icon('grid')}All units</a></div><section class="unit-banner"><div class="about"><h1>My Stars</h1><p>Earn a star for every page you finish.</p><div class="meter">${icon('star')} ${saved.done.length} / 124 ${progressRow(saved.done.length/124,"Stars collected")}</div></div><img src="art/u12.webp" alt=""></section>
- ${PH.rewards()}<div class="rewards">${units.map(u=>`<section><a href="${u.id===11?'#reference':'#unit/'+u.id}"><b>${u.name}</b><span>${total(u)} / ${u.pages.length}</span></a>${unitRow(u)}<div class="starrow">${u.pages.map(id=>`<a href="#page/${id}" aria-label="${pgLabel(id)} ${done(id)?'complete':pct(pageShare(id))+'%'}" title="${pages[id].name}" class="${done(id)?'earned':pageShare(id)?'begun':''}">${icon('star')}<span>${labels[id]||id}</span></a>`).join('')}</div></section>`).join('')}</div>
+ ${PH.rewards()}${NR.rewards()}<div class="rewards">${units.map(u=>`<section><a href="${u.id===11?'#reference':'#unit/'+u.id}"><b>${u.name}</b><span>${total(u)} / ${u.pages.length}</span></a>${unitRow(u)}<div class="starrow">${u.pages.map(id=>`<a href="#page/${id}" aria-label="${pgLabel(id)} ${done(id)?'complete':pct(pageShare(id))+'%'}" title="${pages[id].name}" class="${done(id)?'earned':pageShare(id)?'begun':''}">${icon('star')}<span>${labels[id]||id}</span></a>`).join('')}</div></section>`).join('')}</div>
  <p class="centre">${device?'Stars are saved in this browser on this device.':'Stars are available during this visit only.'}</p><div class="row"><button class="lite" data-do="reset">Reset stars</button></div></div>`
 }
 
@@ -657,6 +658,9 @@ function selectFood(b,i){
 }
 function help(){
  dialog('Teacher guide',`<div class="helptext cNotes appGuide" lang="en">
+ <h3>Nursery Rhymes</h3>
+ <p>Choose a picture to open the song on YouTube in a new tab. Use <b>Word video &amp; quiz</b> for a silent picture clip, three spoken words and two questions. Each completed quiz counts once. Open the teacher guide in an activity for a movement prompt.</p>
+ <div class="row"><a class="lite" href="#nursery">Nursery Rhymes</a><a class="lite" href="#nursery/bus">First word video</a></div>
  <h3>Phonics · Page vii</h3>
  <p>Choose <a href="#phonics"><b>Phonics</b></a> for sound practice, picture cards and a word mapper. Open the Phonics teacher guide for teaching prompts, sound contrasts and print sheets. Phonics progress is shown separately from textbook stars.</p>
  <div class="row"><a class="lite" href="#phonics/sounds">Sound map</a><a class="lite" href="#phonics/clip/0">Blend and clip</a><a class="lite" href="#phonics/map/holidays">Word mapper</a></div>
@@ -715,7 +719,7 @@ function help(){
  <p>Open <b>Songs</b> for 13 <b>Listen &amp; repeat</b> videos with rhythmic vocabulary practice. Listen when the headphones appear. Repeat when you see the microphone. Select a word and tap <b>Loop</b> to repeat it or <b>Slow</b> to reduce the speed.</p>
  <p><b>Karaoke</b> shows the textbook lyrics with music and four spoken examples at the start. In <b>Sea Sounds Fun</b> on page 104, pupils can also hear each line. Tap <b>Replay line</b> to hear it again.</p>
  <p><b>Record along</b> starts after a count of three. Use headphones. Select <b>My take</b> to listen with the video or <b>Save voice</b> to keep the recording on the device. Choose <b>Open recording</b> on the same video to play the saved file. The player clears the temporary recording when it closes.</p>
- <div class="row"><a href="#songs" class="lite film">${icon('music')}All videos</a></div>
+ <div class="row"><a href="#songs" class="lite film">${icon('music')}Textbook songs</a></div>
  <h3>Privacy and progress</h3>
  <p>Use nicknames. Short voice recordings are optional and last up to 10 seconds. They play on the same device and clear when you change activities. Video recordings stop by the end of the song. Pupils can practise aloud without a microphone.</p>
  <p>Each page contributes equally to the unit progress bar. The app uses the highest progress reached in Class, Explore, Easy or More. Finish any one mode to earn a star for that page. Repeating the page keeps the same star.</p>
@@ -740,7 +744,7 @@ function act(b){
  case 'film':case 'audio':openStudio(i,action==='audio');return;
  case 'sayItem':case 'loopSay':case 'singRecord':case 'singPlay':case 'openVoice':case 'tempo':case 'jumpLyrics':case 'repeat-line':studioAct(action,b);return;
  case 'music':musicOn=!musicOn;musicUI();manageMusic();toast(musicOn?'Music on':'Music off');return;
- case 'help':help();return;
+ case 'help':NR.pause();help();return;
  case 'close':modal.close();return;
  case 'book':openBook();return;
  case 'bank':soundBank();return;
@@ -748,7 +752,7 @@ function act(b){
  case 'spread':openBook(!!i);return;
  case 'zoom':openBook(!!i,b.dataset.zoom==='1');return;
  case 'bm':shownBM=!shownBM;if(classOn||exploring){$('.pdpLesson').classList.toggle('noBM',!shownBM)}else $('.work .guide').hidden=!shownBM;b.classList.toggle('selected',shownBM);b.ariaPressed=String(shownBM);return;
- case 'reset':dialog('Reset stars?',`<div class="helptext centre"><p>This clears all ${saved.done.length} stars, unfinished steps and Phonics progress in this browser.</p><div class="row"><button class="lite" data-do="close">Keep my stars</button><button class="bigbtn blue" data-do="yesreset">Reset stars</button></div></div>`);return;
+ case 'reset':dialog('Reset stars?',`<div class="helptext centre"><p>This clears all ${saved.done.length} stars, unfinished steps, Phonics progress and Nursery Rhymes quiz results in this browser.</p><div class="row"><button class="lite" data-do="close">Keep my stars</button><button class="bigbtn blue" data-do="yesreset">Reset stars</button></div></div>`);return;
  case 'yesreset':classOn=false;saved=emptyProgress();exploring=true;easyMode=true;shownBM=true;save();modal.close();rewards();return;
  case 'redo':step=0;exercise();return;
  case 'again':exercise();return;
@@ -818,12 +822,14 @@ window.addEventListener('pagehide',e=>{
  bg.pause()
 });
 function route(){
+ NR.pause();
  stopClassSequence();refreshSaved();
  if(modal.open)modal.close();closeStudio();stopVoice();clearRec();pageToken++;active=false;session={};step=0;stage=null;current=null;
  $('#status').className='';document.title='My English Buddy Year 1 by Mr.Asnawi Romly';
  classOn=false;document.body.classList.remove('projector');
  const [key,id,mode,part]=location.hash.slice(1).split('/');
  if(key==='phonics'||key==='unit'&&id==='11')PH.render(key==='unit'?'clip':id,mode,part);
+ else if(key==='nursery')NR.render(id);
  else if(key==='reference')unitScreen(units[10]);
  else if(key==='unit'&&units[+id-1])unitScreen(units[+id-1]);
  else if(key==='page'&&idFor(id)){
@@ -855,6 +861,7 @@ function syncProgress(){
   if(classOn)classMeter();else if(exploring)refreshMissionProgress();updateMeters();return
  }
  if(location.hash==='#songs')return;
+ if(location.hash.split('/')[0]==='#nursery'){NR.sync();return}
  const y=scrollY;
  if(current&&$('.victory')){const m=$('.winbody .meter');if(m)m.innerHTML=`${icon('star')} ${total(current.unit)} / ${current.unit.pages.length} ${unitRow(current.unit)}`}
  else route();

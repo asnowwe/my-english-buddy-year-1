@@ -12,6 +12,16 @@ Aplikasi latihan Bahasa Inggeris untuk murid Tahun 1, dengan panduan ringkas dal
 2. Untuk Unit 1 hingga 10, cuba **Class**. Pilih **Explore** untuk latihan bergambar. Gunakan **Easy** untuk latihan ringkas atau **More** untuk aktiviti lanjutan.
 3. Selepas selesai satu halaman, semak bintang di **My Stars**. Tekan **Keep learning** untuk menyambung latihan.
 
+## Nursery Rhymes
+
+[Buka 12 lagu](https://asnowwe.github.io/my-english-buddy-year-1/#nursery) · [Mod demonstrasi](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#nursery) · [Contoh latihan](https://asnowwe.github.io/my-english-buddy-year-1/#nursery/bus)
+
+Guru boleh memilih **Move**, **Animals** atau **Outdoors**. Tekan gambar untuk membuka video lagu daripada saluran CoComelon, Super Simple Songs atau Pinkfong di tab YouTube yang baharu. Tonton bersama orang dewasa. Akses video tertakluk pada rangkaian, tetapan sekolah dan ketersediaan YouTube. Hentikan lagu sebelum kembali ke latihan.
+
+Pilih **Word video & quiz** untuk menonton animasi kosa kata asal selama 12 saat tanpa audio. Tekan perkataan untuk mendengar sebutan dan gunakan butang **BM** bagi memaparkan terjemahan. Setiap topik mempunyai dua soalan berdasarkan animasi dan satu cadangan aktiviti dalam **Teacher guide**. Lengkapkan kedua-dua soalan untuk memperoleh satu tanda selesai. **My Stars** merekodkan 12 topik secara berasingan daripada bintang buku dan kemajuan fonik.
+
+Video latihan dan ilustrasi kad dibina untuk aplikasi ini. Lagu YouTube hanya dipautkan kepada saluran penerbitnya. **Textbook songs** membuka koleksi lagu buku teks sedia ada.
+
 ## Phonics · Muka surat vii
 
 [Mulakan latihan](https://asnowwe.github.io/my-english-buddy-year-1/#phonics) · [Demonstrasi kelas](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#phonics/clip/0) · [Phonics_Blend_and_Clip.pdf](https://asnowwe.github.io/my-english-buddy-year-1/handouts/Phonics_Blend_and_Clip.pdf)
