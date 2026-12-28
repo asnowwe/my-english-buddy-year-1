@@ -82,7 +82,7 @@ function readProgress(raw){
   const mask=Number.isInteger(s.mask)?s.mask&63:0;
   state.steps[id]={easy:valid('easy'),more:valid('more'),mask,at:Math.min(5,Math.max(0,Number.isInteger(s.at)?s.at:0)),
     lesson:inOne(id)&&Number.isInteger(s.lesson)?s.lesson&classFull(id):0,seat:inOne(id)&&Number.isInteger(s.seat)?Math.min(classLength(id)-1,Math.max(0,s.seat)):0,
-    ...(p.unit.id===9?roadRead9(id,s):{}),
+    ...(isWorkshop(p.unit.id)?roadRead9(id,s):{}),
     level:s.level==='class'&&inOne(id)?'class':s.level==='explore'?'explore':s.level==='more'?'more':'easy'};
  }
  return state
@@ -105,9 +105,9 @@ function rememberStep(success=false){
  const id=current.id,k=levelKey(),s=saved.steps[id]??={easy:0,more:0};
  saved.last=id;s.level=k;
  if(classOn){
-  if(current.unit.id===9)s.version9=2;
+  if(isWorkshop(current.unit.id))s.version9=2;
   if(success)s.lesson=(s.lesson||0)|(1<<step);
-  if(success&&current.unit.id===9&&step===5)s.read9=roadTotal9(id);
+  if(success&&isWorkshop(current.unit.id)&&step===5)s.read9=roadTotal9(id);
   if(s.lesson===classFull(id)&&!done(id))saved.done.push(id);
   s.seat=success?classNext(step,s.lesson):step;save();return
  }
@@ -124,7 +124,7 @@ function rememberStep(success=false){
  save()
 }
 function resumeStep(){
- if(classOn&&current.unit.id===9)return roadResume9(current.id);
+ if(classOn&&isWorkshop(current.unit.id))return roadResume9(current.id);
  if(classOn)return classMask(current.id)===classFull(current.id)?0:saved.steps[current.id]?.seat||0;
  if(exploring)return saved.steps[current.id]?.mask===63?0:saved.steps[current.id]?.at||0;
  const n=stepsDone(current.id);
@@ -141,7 +141,7 @@ function resumePage(){
   ||order.find(id=>!done(id))||'1'
 }
 // Each page is worth one star. All levels lead to that same star.
-const classPortion=id=>(classCount(id)+(pages[id]?.unit.id===9?roadPartial9(id):0))/classLength(id);
+const classPortion=id=>(classCount(id)+(isWorkshop(pages[id]?.unit.id)?roadPartial9(id):0))/classLength(id);
 function pageShare(id){
  if(done(id))return 1;
  const p=pages[id];return Math.max(classPortion(id),exploreCount(id)/6,stepsDone(id,'easy')/p.easy.length,stepsDone(id,'more')/p.more.length)
@@ -324,6 +324,7 @@ function home(){
  </section>`;
 }
 function unitScreen(u){
+ if(u.id===10)return seaMenu10(u);
  if(u.id===9)return roadMenu9(u);
  nav('units');app.innerHTML=`<div class="wrap pagewrap" style="--unit:${u.colour}"><div class="toolbar"><a class="lite" href="#units">${icon('grid')}All units</a>${jump()}</div>
  <section class="unit-banner"><div class="about"><div class="eyebrow">${u.id===11?'Bonus':'Unit '+u.id} &nbsp; • &nbsp; ${span(u)}</div>
@@ -361,7 +362,7 @@ function soundBank(){
  const numbers=current.id==='3',items=numbers?'one two three four five six seven eight nine ten'.split(' '):[...('abcdefghijklmnopqrstuvwxyz')];
  dialog(numbers?'Count to ten':'A to Z',`<div class="soundbank"><p>Tap a card and say it back.</p><div class="soundgrid ${numbers?'numgrid':''}">${items.map((word,i)=>`<button class="tile" data-do="phon" data-key="${word}">${numbers?`<b>${i+1}</b><span>${word}</span>`:`<b>${word.toUpperCase()} ${word}</b>`}</button>`).join('')}</div></div>`,'wordbank')
 }
-function openBook(full=classOn&&[1,10,11,20,21,22,23,28,29,32,33,44,45,51,52,54,55,58,59,66,67,76,77,88,89].includes(+current?.id),zoom=false){
+function openBook(full=classOn&&[1,10,11,20,21,22,23,28,29,32,33,44,45,51,52,54,55,58,59,66,67,76,77,88,89,98,99].includes(+current?.id),zoom=false){
  const id=current.id;
  dialog(`${icon('book')} ${pgLabel(id)}`,`<div class="readerTools">${side(id)!=='single'?`<button class="lite" data-do="spread" data-i="${full?0:1}">${icon('book')}${full?'One page':'Both pages'}</button>`:''}<button class="lite" data-do="zoom" data-i="${full?1:0}" data-zoom="${zoom?0:1}">${icon('zoom')}${zoom?'Fit page':'Zoom in'}</button></div>
  <div class="reader ${zoom?'zoomed':''}">${bookImg(id,full)}</div>`,'bookmodal')
@@ -680,6 +681,9 @@ function help(){
  <h3>Unit 9 · Stay Safe, Stay Happy</h3>
  <p>Select <b>Textbook</b> first on pages 88–97. Use the other five tabs to revisit a skill. Trace the first four words and take two different speaking turns. Open the classroom companion for a script, an error to listen for and an independent check. Point to the school gate scene and practise the actions at your seats. Use the board indoors. Turn the rap into a picture match, then interview a partner about a journey. Page 93 uses a classroom reading of the six lines. If you use the publisher’s recording, follow its order. Read Rani’s story before asking about the five people on page 95. Finish with an emotion plate and four ideas for the Calm Down Corner. Pupils may always answer as a character.</p>
  <div class="row">${guidePDF(88)}${roadPDF9()}${roadSheetLink9()}${roadTeacherLink9()}${demoMode?'':'<a class="lite" href="?demo=1#page/88/class/6" target="_blank" rel="noopener">Class demo</a>'}</div>
+ <h3>Unit 10 · Love Our Beach</h3>
+ <p>Open <b>Class → Textbook</b> for pages 98–111. In <b>Class demo</b>, choose a section to start there without changing pupil progress. Model one round first. Invite pupils to point, choose, then say a word before they try a sentence. Choose a second activity for pair work or use the print packs to practise away from the screen. Assess speech by listening to pupils.</p>
+ <div class="row">${seaResources10(98)}${seaDemoLink10(98)}</div>
  <h3>Teaching with the textbook</h3>
  <p>Choose <b>My Units</b> or enter the printed page number in <b>Go to page</b>. The opening picture belongs to the unit that starts on the right. Look in <b>Book extras</b> for the opening pages and page 112.</p>
  <p>The skills for each activity appear at the top. Tap <b>Book</b> to open the textbook and <b>Both pages</b> to view a full spread. Select <b>BM</b> to show or hide Malay support for pupils. Use <b>Class demo</b> to practise in a separate tab without changing pupils’ progress.</p>
@@ -723,7 +727,7 @@ function act(b){
   classOn=b.dataset.level==='class';
   const nextEasy=b.dataset.level!=='more';exploring=b.dataset.level==='explore';
   easyMode=nextEasy;step=resumeStep();rememberStep();session={};
-  if(inOne(current.id)||location.hash.endsWith('/explore'))history.replaceState(null,'','#page/'+current.id+(classOn?'/class':exploring?'/explore':current.unit.id===9?'/'+b.dataset.level:''));
+  if(inOne(current.id)||location.hash.endsWith('/explore'))history.replaceState(null,'','#page/'+current.id+(classOn?'/class':exploring?'/explore':isWorkshop(current.unit.id)?'/'+b.dataset.level:''));
   shownBM=easyMode;document.title=pgLabel(current.id)+' · '+selection(current)+' | My English Buddy Year 1';exercise();return}
  case 'sayFilm':case 'sayAudio':openStudio(i,action==='sayAudio',true);return;
  case 'film':case 'audio':openStudio(i,action==='audio');return;
@@ -815,11 +819,11 @@ function route(){
  if(key==='unit'&&units[+id-1])unitScreen(units[+id-1]);
  else if(key==='page'&&idFor(id)){
   current=pages[id];
-  classOn=inOne(id)&&(mode==='class'||(!mode&&(current.unit.id===9||!saved.steps[id]||saved.steps[id].level==='class')));
-  exploring=!classOn&&((exploreOn(id)&&!(current.unit.id===9&&['easy','more'].includes(mode)))||mode==='explore');
-  easyMode=classOn||exploring||(current.unit.id===9&&mode==='easy')||(!(current.unit.id===9&&mode==='more')&&pageIsEasy(id));shownBM=easyMode;
+  classOn=inOne(id)&&(mode==='class'||(!mode&&(isWorkshop(current.unit.id)||!saved.steps[id]||saved.steps[id].level==='class')));
+  exploring=!classOn&&((exploreOn(id)&&!(isWorkshop(current.unit.id)&&['easy','more'].includes(mode)))||mode==='explore');
+  easyMode=classOn||exploring||(isWorkshop(current.unit.id)&&mode==='easy')||(!(isWorkshop(current.unit.id)&&mode==='more')&&pageIsEasy(id));shownBM=easyMode;
   step=classOn&&/^[1-6]$/.test(part)&&+part<=classLength(id)?+part-1:resumeStep();
-  if(demoMode&&classOn&&current.unit.id===9&&step===5&&part==='6'){
+  if(demoMode&&classOn&&isWorkshop(current.unit.id)&&step===5&&part==='6'){
    const round=Number(location.hash.split('/')[4]);
    if(Number.isInteger(round)&&round>0&&round<=roadTotal9(id))session.demoRound9=round-1
   }

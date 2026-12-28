@@ -1,0 +1,44 @@
+@media print{
+ .u10Paper .u1Body{gap:1.6mm}
+ .u10Paper .bookCrop{border-radius:2mm;filter:none}
+ .u10Paper .t10Gallery{align-items:end;gap:2mm;font-size:14pt}
+ .u10Paper .t10Gallery>div{flex:1 1 0;min-width:0;text-align:center}
+ .u10Paper .t10Gallery .bookCrop{margin:0 auto 1.5mm}
+ .u10Paper .numberBox{width:9mm;height:9mm;line-height:8mm}
+ .u10Paper .paperBank{font-size:14.5pt;margin:1mm 0 2mm;gap:2mm}
+ .u10Paper .paperBank>span{white-space:nowrap}
+ .u10Paper .t10Options{display:grid;gap:1.7mm 3mm;padding:0 4mm;font-size:15pt;align-items:center}
+ .u10Paper .t10Options b{display:inline-block;font-size:12pt;font-weight:550;color:#515151;min-width:7mm}
+ .u10Paper .t10Options .paperRow{gap:5mm}
+ .u10Paper .t10Options strong{font-weight:500;white-space:nowrap}
+ .u10Paper .t10Options .numberBox{margin-right:3mm}
+ .u10Paper .t10Labels{margin:0 auto 2mm;gap:1mm 3mm;font-size:14pt}
+ .u10Paper .t10Along{width:104mm}
+ .u10Paper .t10Along .t10Options{font-size:14pt;padding:0;gap:2mm}
+ .u10Paper .t10Middle{display:block;text-align:center;margin:1mm 0;font-size:15pt}
+ .u10Paper .paperTalk{padding:1.6mm 4mm;gap:1.1mm}
+ .u10Paper .t10Draw{width:33mm;height:27mm;border:1pt solid #777;border-radius:3mm}
+ .u10Paper .t10RoundFace{width:14mm;height:14mm;display:block;border:1pt solid #555;border-radius:50%;margin:1mm auto}
+ .u10Paper .t10Matching{display:grid;gap:2.4mm;font-size:14.5pt;margin:0 5mm}
+ .u10Paper .t10Matching span{display:flex;align-items:center;justify-content:space-between;width:39%}
+ .u10Paper .t10Matching span:first-child:after,.u10Paper .t10Matching span:last-child:before{content:'';border:1.25mm solid;border-radius:50%}
+ .u10Paper .t10Matching span:last-child{width:39%;justify-content:start;gap:4mm}
+ .u10Paper .t10Compact{font-size:13.5pt}
+ .u10Paper .t10Sounds{font-size:15.5pt;text-align:center;gap:2mm;padding:0 1mm}
+ .u10Paper[data-page="102"] .t10Along{width:78mm}
+ .u10Paper[data-page="103"] .t10Along{width:99mm}
+ .u10Paper[data-page="104"] .t10Matching span:last-child{width:43%}
+ .u10Paper[data-page="108"] .t10Along{width:100mm}
+ .u10Paper[data-page="109"] .t10Options{gap:1.5mm 4mm}
+
+ .u10Paper:is([data-page="100"],[data-page="102"],[data-page="109"]) .paperTalk{display:flex;gap:8mm;align-items:baseline;justify-content:center;font-size:14pt}
+ .u10Paper[data-page="102"] .t10Matching{gap:1mm}
+ .u10Paper .t10Options .handLine,.u10Paper .paperTalk .handLine{height:8mm}
+ .u10Paper .t10Sounds>div{white-space:nowrap}
+ .u10Paper[data-page="104"] section:nth-child(2) .t10Options{padding:0 25mm}
+ .u10Paper[data-page="107"] .paperTalk{padding:1mm 5mm;gap:.5mm}
+ .u10Paper[data-page="107"] .t10Options{gap:1mm}
+ .u10Paper[data-page="107"] .paperBank{margin:0 auto 1mm}
+ .u10Paper[data-page="107"] .t10Options .handLine{height:7mm}
+ .u10Paper[data-page="103"] .t10Along .t10Options{gap:1mm 2mm}
+}

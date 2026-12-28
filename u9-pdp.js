@@ -12,7 +12,8 @@ const roadUnits9=[
  [14,'Read and do','Make the book’s four-day plate. Show and tell.',[54,323,589,123,110]],
  [14,'Read and choose','Match actions, complete four sentences and help Sam.',[54,925,148,179,119]]
 ];
-const roadTotal9=id=>roadUnits9[id-88][0];
+// Units 9 and 10 share the same six-step progress format.
+const roadTotal9=id=>+id>=98?seaBook10[id].rounds.length:roadUnits9[id-88][0];
 const roadTeacherLink9=(n=88)=>'<a class="lite" href="handouts/Unit_9_Classroom_Companion.pdf#page='+(n-87)+'" target="_blank" rel="noopener">'+icon('book')+'Teaching scripts (PDF)</a>';
 const roadSheetLink9=(n=88)=>'<a class="lite" href="handouts/Unit_9_Extra_Practice.pdf#page='+(n-87)+'" target="_blank" rel="noopener">'+icon('write')+'Extra practice (PDF)</a>';
 function roadBanner9(u){

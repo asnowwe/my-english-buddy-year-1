@@ -9,7 +9,7 @@ Aplikasi latihan Bahasa Inggeris untuk murid Tahun 1, dengan panduan ringkas dal
 ## Untuk murid
 
 1. Pilih **Start learning** atau cari nombor halaman dalam **Go to page**.
-2. Untuk Unit 1 hingga 9, cuba **Class**. Pilih **Explore** untuk latihan bergambar. Gunakan **Easy** untuk latihan ringkas atau **More** untuk aktiviti lanjutan.
+2. Untuk Unit 1 hingga 10, cuba **Class**. Pilih **Explore** untuk latihan bergambar. Gunakan **Easy** untuk latihan ringkas atau **More** untuk aktiviti lanjutan.
 3. Selepas selesai satu halaman, semak bintang di **My Stars**. Tekan **Keep learning** untuk menyambung latihan.
 
 ## Unit 1 · Hello, Friends!
@@ -190,6 +190,33 @@ Setiap kad membuka **Class → Textbook**. Gunakan **Class demo** semasa mengaja
 | [97](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/97/class/6) | 14 | Kenal pasti empat tindakan. Pilih a atau b dan tunjuk gambar yang sepadan. Susun ayat. Bantu watak memilih dua cara untuk bertenang apabila marah. |
 
 Buka **Teacher guide → Classroom companion** untuk lima soalan berserta contoh jawapan, latihan berpasangan, cara membetulkan kesilapan dan semakan individu bagi halaman tersebut. Panduan guru dalam bahasa Inggeris. Pilih **Print 88–97** untuk set asas A4 dengan surihan. **Extra practice** mengandungi sepuluh lembaran tambahan dan tiga tugasan pada setiap lembaran. Simpan halaman PDF 11–12 untuk skrip dan jawapan guru.
+
+## Unit 10 · Love Our Beach
+
+[Buka Unit 10](https://asnowwe.github.io/my-english-buddy-year-1/#unit/10) · [Class demo](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/98/class/6) · [Classroom Companion](handouts/Unit_10_Classroom_Companion.pdf) · [Extra Practice](handouts/Unit_10_Extra_Practice.pdf) · [Activity Cards](handouts/Activity_Cards_Unit_10.pdf)
+
+Buka **Class → Textbook**. Ada 213 pusingan berpandukan halaman 98–111. Gunakan 53 pintasan dalam **Class demo** untuk memilih bahagian yang sesuai tanpa mengubah kemajuan murid. Setiap panduan guru dalam bahasa Inggeris menyediakan rancangan 20 minit, lima contoh soal jawab, bimbingan apabila murid tersilap dan semakan individu.
+
+| Halaman | Aktiviti untuk sesi PdP |
+| --- | --- |
+| 98 | Dengar dan tunjuk empat aktiviti dalam gambar pantai. Cari dua haiwan dan lakonkan aksi. |
+| 99 | Kenal pasti lima aksi, cari penyu tersembunyi dan bincangkan sebab penyu sedih. |
+| 100 | Baca lima petunjuk bergambar dan ajak rakan bermain. Cuba tiga cara memberikan respons. |
+| 101 | Gunakan *he* dan *she* untuk menyoal serta menjawab tentang empat aksi. |
+| 102 | Cari enam objek dan padankan kedudukan. [Berlatih menyebut in, on dan under](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/102/class/6). |
+| 103 | Kumpulkan sepuluh perkataan mengikut ejaan *ar, or, ur, ow* dan *oi*. |
+| 104 | Gunakan video *Sea Sounds Fun*. Dua kumpulan bergilir-gilir menyebut soalan dan jawapan. |
+| 105 | Lihat sepuluh gambar. Pilih wajah gembira atau sedih, kemudian lukis pada skrin atau kertas. |
+| 106 | Baca empat babak, tulis nama bahan dan nomborkan tong mengikut label. |
+| 107 | Lengkapkan tiga ayat sebelum bermain [Recycling Race](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/107/class/3). |
+| 108 | Cari masa, tarikh, tempat dan tujuan acara pada poster *Send Me Home!* |
+| 109 | [Susun lima bahagian e-mel Rani](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/109/class/6) dan salin jawapan. Tiada e-mel dihantar. |
+| 110 | Ulang kaji keselamatan jalan raya, emosi dan lampu isyarat. Cuba [Safe or Not Safe?](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/110/class/3) |
+| 111 | Lakon dan teka enam aksi dalam [Beach Charades](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/111/class/3). Ulang kaji pengasingan bahan dan penjagaan pantai. |
+
+Pilih **Trace** untuk menyurih empat perkataan utama dan enam perkataan tambahan bagi setiap halaman. Gunakan **Talk** untuk dua giliran dialog berpasangan. Guru menilai sebutan. Sesetengah ayat memerlukan suara bahasa Inggeris pada peranti. Jika suara tiada, bacakan skrip dalam panduan guru.
+
+Butang **Print** menyediakan empat aktiviti bagi setiap halaman. Dalam **Extra Practice**, cetak helaian 1–14 untuk murid dan simpan halaman 15–17 untuk guru. Gunakan sembilan helaian **Activity Cards** untuk kerja berpasangan.
 
 ## Latihan bergambar mengikut halaman
 

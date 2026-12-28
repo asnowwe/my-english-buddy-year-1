@@ -1,0 +1,28 @@
+.shorePair10{max-width:860px;margin-inline:auto;text-align:center;scroll-margin-top:80px;color:#16365c}
+.shorePair10 h3,.shorePair10 strong{font:550 clamp(23px,2.5vw,32px)/1.2 var(--display);margin:12px auto}
+.shorePair10 .shoreRow,.shorePair10 .shoreBack,.shorePair10 .shoreClock{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px}
+.shorePair10 .shoreRow{margin:15px auto}
+.shorePair10 .shoreClock{gap:4px;padding:6px 13px;border-radius:18px;color:#7a4403;background:#fff2c9;font:600 18px var(--display)}
+.shorePair10 .shoreDeck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:18px auto;gap:clamp(9px,1.6vw,16px);max-width:520px}
+.shorePair10 .shoreBack,.shorePair10 .shorePick{border:2px solid #97c8ee;box-shadow:0 4px #c8e5fb;background:white;border-radius:20px;line-height:1.2;color:#0e4077;min-height:55px;font:550 clamp(18px,2.1vw,24px)/1.2 var(--display);padding:10px 14px;min-width:0}
+.shorePair10 .shoreBack{min-height:98px;margin:0;padding:6px;font-size:clamp(25px,4vw,36px);color:white;background:linear-gradient(135deg,#0379ac,#064b9d);border:3px solid #c5eafa;box-shadow:0 4px #104f8a;gap:5px}
+.shorePair10 .shoreBack .icon{color:#ffda60;font-size:.8em}
+.shorePair10 .shoreBack:disabled{opacity:1;background:#dbf8ef;color:#196555;border-color:#99e5cb;box-shadow:0 3px #95d3be}
+.shorePair10 .shoreBack:disabled .icon{color:inherit}
+.shorePair10 .shorePick:enabled:hover{background:#edf7ff;border-color:#367fd5}
+.shorePair10 .shoreBack:enabled:hover{background:#065795}
+.shorePair10 button:focus-visible{outline:3px solid #773ed1;outline-offset:3px}
+.shorePair10 .shoreRule{color:#415c75;font-size:17px;margin:6px 0}
+.shorePair10 .shoreStage{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:22px}
+.shorePair10 .shoreStage>*{min-width:0;overflow-wrap:break-word}
+.shorePair10 .shoreImage{width:min(100%,calc(262px * var(--shape)));max-width:320px;background:white}
+.shorePair10 .shorePick .shoreImage{width:min(100%,calc(114px * var(--shape)));border-radius:12px;box-shadow:none}
+.shorePair10 .shoreDeck .shorePick{padding:6px 5px 9px;font-size:clamp(16px,1.65vw,20px)}
+.shorePair10 .shoreDeck span{display:block;margin-top:7px}
+.shorePair10 .shoreDone{max-width:588px}
+.shorePair10 .shoreCurtain{display:grid;place-items:center;width:min(70%,250px);height:138px;border:3px dashed #75cbd0;border-radius:26px;background:#edfafa;margin:12px auto;color:#007679}
+.shorePair10 .shoreCurtain .icon{font-size:32px;color:#f29b10;margin-top:9px}
+.shorePair10 .shoreCurtain strong{font-size:48px}
+.shorePair10 .shoreStatus:not(:empty){margin:15px auto;padding:12px 15px 2px;font-size:19px;line-height:1.35;border-radius:17px;background:#fff4d8;color:#7a4200}
+@media(max-width:690px){.shorePair10 .shoreStage{grid-template-columns:minmax(0,1fr);gap:12px}.shorePair10 .shoreImage{width:min(100%,calc(178px * var(--shape)))}.shorePair10 .shoreRow{gap:8px;margin-block:12px}.shorePair10 .shoreBack{min-height:78px;border-radius:15px}.shorePair10 .shorePick{font-size:19px;padding:9px 12px;border-radius:14px}.shorePair10 .shoreDone{grid-template-columns:repeat(2,minmax(0,1fr))}.shorePair10 .shoreDone .shoreImage{max-width:120px}.shorePair10 .shoreClock{font-size:16px}}
+@media(max-width:395px){.shorePair10 .shoreStage .shoreDeck{gap:5px}.shorePair10 .shoreStage .shoreDeck .shorePick{padding:5px 3px 7px;font-size:16px}.shorePair10 .shoreStage .shoreImage{max-width:226px}.shorePair10 .shoreDeck .shorePick .shoreImage{max-width:100%}}

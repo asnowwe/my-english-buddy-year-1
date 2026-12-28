@@ -2,6 +2,7 @@
 // Class is a fourth, page-specific route to the same page star. Personal details live
 // only in the open page's session and are never written to the progress record.
 let classOn=false;
+const isWorkshop=id=>id===9||id===10;
 const inOne=id=>Object.hasOwn(classBook,id);
 const classMask=id=>saved.steps[id]?.lesson||0;
 const classCount=id=>classMask(id).toString(2).split('1').length-1;
@@ -63,7 +64,7 @@ function renderClass(){
  const id=current.id,u=current.unit,b=cb(),skillsByStep=b.stepSkills||[b.skills,cp()===9?'PLR':'LR',cp()===8?'WS':cp()===9?'PR':'LS','W','LS'];
  choices={index:0,seen:new Set(),hits:new Set(),errors:0,round:0,group:0,selected:0,advancing:false};
  const c=choices;
- const order=u.id===9?[5,0,1,2,3,4]:b.names.map((_,i)=>i);
+ const order=isWorkshop(u.id)?[5,0,1,2,3,4]:b.names.map((_,i)=>i);
  if(cp()===29&&step===4&&session.toyPlan)c.group=session.toyPlan.index;
  let sideTools=cHelp()+classPrintMenu()+'<button data-do="bm" class="lite bm '+(shownBM?'selected':'')+'" aria-label="Panduan Bahasa Melayu" aria-pressed="'+shownBM+'">BM</button><button data-do="book" class="lite">'+icon('book')+'Book</button>';
  app.innerHTML=`<div class="wrap lesson pdpLesson classRoom unit${u.id} ${shownBM?'':'noBM'}" style="--unit:${u.colour}">
@@ -76,7 +77,8 @@ function renderClass(){
  ${cButton('redo',icon('undo')+'Restart',0,'textbtn')}
  ${cp()<u.last?cGo(cp()+1,'Page '+(cp()+1)+' →','textbtn'):'<a class="textbtn" href="#unit/'+u.id+'">Unit '+u.id+' →</a>'}</div></div>`;
  classMeter();
- if(u.id===9){
+ if(isWorkshop(u.id)){
+  if(u.id===10&&step!==3&&step!==4)return seaLesson10(cp());
   if(step===5)return roadLesson9(cp());
   if(step===3){c.words=b.trace;c.seen=new Set(saved.steps[id]?.trace9||[]);return cDraw(c.words.slice(0,4).find(w=>!c.seen.has(w))||c.words[0])}
   if(step===4){c.group=0;session.turns9=[]}
@@ -90,7 +92,7 @@ function renderClass(){
 function classWin(){
  if(!active)return;
  if(rec){toast('Stop recording first.');return}
- if(current.unit.id===9&&!roadComplete9())return;
+ if(isWorkshop(current.unit.id)&&!roadComplete9())return;
  if(step===4){
   interruptMic();$('.cSpoken').hidden=true;$('.record').hidden=true;
   if(!url)$('.recbox').hidden=true;else $('#recHint').textContent='Listen to your voice before moving on.'
@@ -421,7 +423,7 @@ function cDraw(word){
  cZone().innerHTML=`<div class="cQuiz"><h2>Trace and say</h2>${cm('Pilih satu contoh. Mula pada titik hijau. Surih dan tekan Check. Cuba contoh lain selepas berjaya.')}
  <div class="cControl cTrace">${c.words.map((w,i)=>cButton('trace',esc(w)+(last.has(w)?' ✓':''),i,'lite','aria-pressed="'+(w===word)+'"')).join('')}</div>
  <div class="cControl">${cButton('readTrace',icon('sound')+' '+esc(word),0,'lite')}</div>${pad}</div>`;
- drawPad(t);if(current.unit.id===9)roadTrace9()
+ drawPad(t);if(isWorkshop(current.unit.id))roadTrace9()
 }
 function cTalk(){
  const b=cb(),[h,bm,defaultLines]=b.talk,c=choices,n=cp();
@@ -443,7 +445,7 @@ function cTalk(){
   const row=roles[c.group];
   select=roles.length>1?cTalkPick(roles.map(r=>r[0])):'';
   visual=n===72&&session.action7&&!c.group?drawingForTalk7():cPhoto(row[1],row[0],'','cMini');
-  lines=row[2];role=row[3]||role;
+  lines=row[2];role=row[3]||(current.unit.id===10?lines.map((_,i)=>i%2?'B':'A'):role);
   if(n===79)script8=d8RoleText(row);
   if(n===29&&c.group===session.toyPlan?.index)lines=[...lines.slice(0,3),session.toyPlan.reason]
  }
@@ -453,7 +455,7 @@ function cTalk(){
  <div class="cExit"><b>Your turn</b> · ${b.exit}</div>
  <div class="recbox"><div class="row"><button class="lite record" data-do="record">${icon('mic')}Record me</button><button class="lite" data-do="playback" id="playback" hidden>${icon('play')}My voice</button></div><p id="recHint">Optional · Only on this device</p></div>
  ${cButton('spoken',icon('check')+' I said it!',0,'bigbtn green cSpoken')}</div>`;
- if(current.unit.id===9)roadTalk9()
+ if(isWorkshop(current.unit.id))roadTalk9()
 }
 function cTalkPick(items){
  return '<div class="cControl">'+items.map((name,k)=>cButton('swap',esc(name),k,'lite','aria-pressed="'+(k===choices.group)+'"')).join('')+'</div>'
@@ -461,6 +463,7 @@ function cTalkPick(items){
 
 
 function cGuide(){
+ if(current.unit.id===10)return seaGuide10(cp());
  const b=cb(),n=current.id,g=u1Guide[n];
  const timeline=[['3','Warm-up',g.warm],['5','Model',g.model],['8','Pair work',g.pair],['4','Check learning',g.check]];
  const cue=+n===6?'Listen and circle · 6B':+n===9?'Say one at a time':'Read aloud';
@@ -479,6 +482,7 @@ function cGuide(){
  </div>`,'guidebox')
 }
 function cPaperDialog(){
+ if(current.unit.id===10)return seaPaperDialog10(cp());
  dialog('Print worksheets · Page '+current.id,`<div class="helptext cNotes" lang="en"><h3>Class worksheets</h3>
  <p>Each page has four tasks. Choose A4 paper in portrait orientation and turn off browser headers and footers. To save a copy, choose <b>Save as PDF</b>.</p>
  <div class="row">${cButton('printOne',icon('printer')+'Print page '+current.id,0,'bigbtn blue')}${cButton('printAll','Print pages '+current.unit.first+'–'+current.unit.last,current.unit.id,'lite print')}${current.unit.id===8?d8PDF(+current.id===87?3:1):current.unit.id===9?roadPDF9(current.id)+roadSheetLink9(current.id):''}</div>
@@ -488,7 +492,7 @@ async function u1PrintNow(all,unitId=current?.unit.id||1){
  if($('#u1Print'))return;
  stopVoice();if(modal.open)modal.close();
  const ids=all?units[unitId-1].pages:[current.id],el=document.createElement('div'),original=document.title;
- el.id='u1Print';const sheet=[u1Sheet,u2Sheet,u3Sheet,u4Sheet,u5Sheet,u6Sheet,u7Sheet,u8Sheet,u9Sheet][unitId-1];el.innerHTML=ids.map(id=>sheet(id)).join('');document.body.append(el);
+ el.id='u1Print';const sheet=[u1Sheet,u2Sheet,u3Sheet,u4Sheet,u5Sheet,u6Sheet,u7Sheet,u8Sheet,u9Sheet,u10Sheet][unitId-1];el.innerHTML=ids.map(id=>sheet(id)).join('');document.body.append(el);
  const tidy=()=>{el.remove();if(document.title.startsWith('Unit_'+unitId+'_'))document.title=original;window.removeEventListener('afterprint',tidy)};
  try{
   await Promise.all($$('img',el).map(e=>e.decode()));await document.fonts.ready;
@@ -519,7 +523,7 @@ document.addEventListener('click',e=>{
  case 'dress8':dressAct8(b,i);break;
  case 'road9':roadAct9(b,i);break;
  case 'step':case 'next':cStage(i);break;
- case 'redo':if(current.unit.id===9&&step===5)roadRestart9();exercise();$('.cSteps').scrollIntoView({block:'start'});break;
+ case 'redo':if(isWorkshop(current.unit.id)&&step===5)roadRestart9();exercise();$('.cSteps').scrollIntoView({block:'start'});break;
  case 'paper':cPaperDialog();break;
  case 'printOne':u1PrintNow(false);break;
  case 'help':cGuide();break;
