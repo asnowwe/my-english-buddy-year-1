@@ -60,7 +60,7 @@ if(demoMode){
  note.innerHTML='Class demo · Progress is not saved. <a href="./">Exit demo</a>';
  document.body.prepend(note)
 }
-function emptyProgress(){return {done:[],last:null,steps:{}}}
+function emptyProgress(){return {done:[],last:null,steps:{},ph:{}}}
 const progressKey='my-buddy-1';
 const levelKey=()=>classOn?'class':exploring?'explore':easyMode?'easy':'more';
 const exploreCount=id=>((saved.steps[id]?.mask||0).toString(2).match(/1/g)||[]).length;
@@ -75,6 +75,7 @@ function readProgress(raw){
  if(!old||typeof old!=='object')return state;
  if(Array.isArray(old.done))state.done=[...new Set(old.done.map(String).filter(idFor))];
  state.last=idFor(old.last)?.id||null;
+ state.ph=PH.read(old.ph);
  for(const [id,s] of Object.entries(old.steps||{})){
   const p=idFor(id);
   if(!p||!s)continue;
@@ -148,7 +149,7 @@ function pageShare(id){
 }
 const unitShare=u=>u.pages.reduce((sum,id)=>sum+pageShare(id),0)/u.pages.length;
 const pct=f=>f>=1?100:f<=0?0:Math.min(99,Math.max(1,Math.round(f*100)));
-const unitName=u=>u.id===11?'Bonus':'Unit '+u.id;
+const unitName=u=>u.id===11?'Other pages':'Unit '+u.id;
 const bar=(count,max,label='Activities')=>{
  const fraction=Math.max(0,Math.min(count/max,1));
  return `<div class="bar" role="progressbar" aria-label="${esc(label)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct(fraction)}"><i style="width:${fraction*100}%"></i></div>`
@@ -164,7 +165,7 @@ function pageRow(p){
 }
 function liveUnit(u){
  const f=unitShare(u);
- return `<a class="liveUnit" href="#unit/${u.id}" aria-live="polite">${unitName(u)}<b>${pct(f)}%</b></a>`
+ return `<a class="liveUnit" href="${u.id===11?'#reference':'#unit/'+u.id}" aria-live="polite">${unitName(u)}<b>${pct(f)}%</b></a>`
 }
 function updateMeters(){
  if(!current)return;
@@ -218,6 +219,7 @@ function manageMusic(){
  else bg.pause();
 }
 function stopVoice(){
+ PH.silence();
  $('#readHint')?.remove();if($('#speechNote'))$('#speechNote').textContent='';
  ++voiceGen;player.onended=player.onerror=null;player.pause();
  window.speechSynthesis?.cancel();
@@ -262,8 +264,8 @@ function clearRec(keepPlayback=false){
 }
 function interruptMic(){
  if(rec?.state==='recording'){rec.stop();return}
- const b=$('[data-do=record]');
- if(!rec&&active&&b?.disabled){
+ const b=$('[data-do=record],[data-recorder]');
+ if(!rec&&(active||b?.hasAttribute("data-recorder"))&&b?.disabled){
   ++micRequest;b.disabled=false;
   $('#recHint').textContent='Tap Record me when you are ready.'
  }
@@ -297,7 +299,7 @@ async function record(button){
 function nav(active){
  header.innerHTML=`<div class="wrap top">
  <a class="brand" href="#home" aria-label="My English Buddy Year 1 home"><img src="art/logo.svg" alt=""><span>English <b>Buddy</b> <small>Year 1</small></span></a>
- <nav>${[['home','Home','home'],['units','My Units','units'],['stars','My Stars','star']].map(([id,t,ic])=>`<a href="#${id}" ${active===id?'aria-current="page"':''}>${icon(ic)}${t}</a>`).join('')}</nav>
+ <nav>${[['home','Home','home'],['units','My Units','units'],['phonics','Phonics','sound'],['stars','My Stars','star']].map(([id,t,ic])=>`<a href="#${id}" ${active===id?'aria-current="page"':''}>${icon(ic)}${t}</a>`).join('')}</nav>
  <div class="right"><button class="round music" id="musicButton" data-do="music">${icon('music')}</button><button class="round help" data-do="help" aria-label="Help and teacher guide" title="Help and teacher guide">${icon('help')}</button></div></div>`;
  musicUI()
 }
@@ -305,8 +307,9 @@ const jump=()=>`<form id="jump"><label for="pagenum">${icon('book')}<span>Go to 
 const rays=`<svg class="rays" aria-hidden="true" viewBox="0 0 37 42" fill="none" stroke="#ffad13" stroke-width="5.8" stroke-linecap="round"><path d="M5 32l10 2M8 13l12 10M26 4l3 12"/></svg>`;
 const wave=`<svg class="wave" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1440 40"><path fill="var(--sky)" d="M0 20Q112 -8 243 16T510 18T780 21T1060 16T1300 14Q1380 28 1440 13V40H0Z"/></svg>`;
 function card(u){
+ if(u.id===11)return PH.card();
  const count=total(u);
- return `<a class="unitcard" href="#unit/${u.id}" style="--unit:${u.colour}"><div class="cardart"><img src="art/u${u.id}.webp" alt="" ${u.id>4?'loading="lazy"':''}><span class="unitno">${u.id===11?'Bonus':'Unit '+u.id}</span></div><div class="cardtext"><h3>${u.name}</h3><div class="metarow"><span>${span(u)}</span><span class="count">${icon('star')} ${count}/${u.pages.length}</span></div>${unitRow(u)}</div></a>`;
+ return `<a class="unitcard" href="${u.id===11?'#reference':'#unit/'+u.id}" style="--unit:${u.colour}"><div class="cardart"><img src="art/u${u.id}.webp" alt="" ${u.id>4?'loading="lazy"':''}><span class="unitno">${u.id===11?'Bonus':'Unit '+u.id}</span></div><div class="cardtext"><h3>${u.name}</h3><div class="metarow"><span>${span(u)}</span><span class="count">${icon('star')} ${count}/${u.pages.length}</span></div>${unitRow(u)}</div></a>`;
 }
 function home(){
  nav('home');
@@ -335,7 +338,7 @@ function unitScreen(u){
 }
 function rewards(){
  nav('stars');app.innerHTML=`<div class="wrap pagewrap narrow"><div class="toolbar"><a class="lite" href="#units">${icon('grid')}All units</a></div><section class="unit-banner"><div class="about"><h1>My Stars</h1><p>Earn a star for every page you finish.</p><div class="meter">${icon('star')} ${saved.done.length} / 124 ${progressRow(saved.done.length/124,"Stars collected")}</div></div><img src="art/u12.webp" alt=""></section>
- <div class="rewards">${units.map(u=>`<section><a href="#unit/${u.id}"><b>${u.name}</b><span>${total(u)} / ${u.pages.length}</span></a>${unitRow(u)}<div class="starrow">${u.pages.map(id=>`<a href="#page/${id}" aria-label="${pgLabel(id)} ${done(id)?'complete':pct(pageShare(id))+'%'}" title="${pages[id].name}" class="${done(id)?'earned':pageShare(id)?'begun':''}">${icon('star')}<span>${labels[id]||id}</span></a>`).join('')}</div></section>`).join('')}</div>
+ ${PH.rewards()}<div class="rewards">${units.map(u=>`<section><a href="${u.id===11?'#reference':'#unit/'+u.id}"><b>${u.name}</b><span>${total(u)} / ${u.pages.length}</span></a>${unitRow(u)}<div class="starrow">${u.pages.map(id=>`<a href="#page/${id}" aria-label="${pgLabel(id)} ${done(id)?'complete':pct(pageShare(id))+'%'}" title="${pages[id].name}" class="${done(id)?'earned':pageShare(id)?'begun':''}">${icon('star')}<span>${labels[id]||id}</span></a>`).join('')}</div></section>`).join('')}</div>
  <p class="centre">${device?'Stars are saved in this browser on this device.':'Stars are available during this visit only.'}</p><div class="row"><button class="lite" data-do="reset">Reset stars</button></div></div>`
 }
 
@@ -441,7 +444,7 @@ function exercise(){
  const u=current.unit,t=stage;
  let bm=t.bm|| (t.audio?'Tekan “Listen” untuk mendengar. Pilih perkataan atau gambar yang betul.':(t.book?'Lihat halaman buku. Tekan gambar untuk membesarkannya. ':'')+guide[t.type]);
  app.innerHTML=`<div class="wrap lesson ${easyMode?'simple':''}" style="--unit:${u.colour}"><div class="toolbar">
- <a class="lite" href="#unit/${u.id}">${icon('grid')}${u.id===11?'Book extras':'Unit '+u.id} <span class="wideonly">· ${u.name}</span></a>
+ <a class="lite" href="${u.id===11?'#reference':'#unit/'+u.id}">${icon('grid')}${u.id===11?'Other pages':'Unit '+u.id} <span class="wideonly">· ${u.name}</span></a>
  <div class="row"><button data-do="bm" class="lite bm ${shownBM?'selected':''}" aria-label="Panduan Bahasa Melayu" aria-pressed="${shownBM}">BM</button><button data-do="book" class="lite">${icon('book')}Book</button></div></div>
  <div class="lesson-head"><div><span class="pageid">${pgLabel(current.id)}</span><h1>${exploring?esc(pictureLessons[current.id].title):easyMode?current.simpleName:current.name}</h1></div><div class="tags">${tags(easyMode?easySkills(t):current.skills)}</div></div>
  ${resourceRow(current.id)}
@@ -480,7 +483,7 @@ function celebrate(){
  stopVoice();clearRec();pageToken++;let u=current.unit;
  const next=u.id===11?u.pages[u.pages.indexOf(current.id)+1]:String(+current.id+1);
  app.innerHTML=`<div class="wrap victory"><div class="party"><img src="art/u12.webp" alt="A smiling star trophy"><div class="winbody"><div class="eyebrow">${pgLabel(current.id)} &nbsp; • &nbsp; ${exploring?esc(pictureLessons[current.id].title):easyMode?current.simpleName:current.name}</div><h1>Great work!</h1><div class="meter">${icon('star')} ${total(u)} / ${u.pages.length} ${unitRow(u)}</div>
- <div class="row">${next?`<a class="bigbtn green" href="#page/${next}">${icon('play')}${pgLabel(next)}</a>`:'<a href="#stars" class="bigbtn green">My Stars</a>'}<a class="lite" href="#unit/${u.id}">${icon('grid')}Pages</a>${sheetLink(current.id)}<button class="lite" data-do="redo">${icon('undo')}Play again</button></div></div></div></div>`;
+ <div class="row">${next?`<a class="bigbtn green" href="#page/${next}">${icon('play')}${pgLabel(next)}</a>`:'<a href="#stars" class="bigbtn green">My Stars</a>'}<a class="lite" href="${u.id===11?'#reference':'#unit/'+u.id}">${icon('grid')}Pages</a>${sheetLink(current.id)}<button class="lite" data-do="redo">${icon('undo')}Play again</button></div></div></div></div>`;
  speak('Well done!');window.scrollTo(0,0)
 }
 
@@ -654,6 +657,9 @@ function selectFood(b,i){
 }
 function help(){
  dialog('Teacher guide',`<div class="helptext cNotes appGuide" lang="en">
+ <h3>Phonics · Page vii</h3>
+ <p>Choose <a href="#phonics"><b>Phonics</b></a> for sound practice, picture cards and a word mapper. Open the Phonics teacher guide for teaching prompts, sound contrasts and print sheets. Phonics progress is shown separately from textbook stars.</p>
+ <div class="row"><a class="lite" href="#phonics/sounds">Sound map</a><a class="lite" href="#phonics/clip/0">Blend and clip</a><a class="lite" href="#phonics/map/holidays">Word mapper</a></div>
  <h3>Unit 1 · Hello, Friends!</h3>
  <p>Choose <b>Class</b> on pages 1–9. Each page has five activities. Model the language, practise together, play a game, trace and talk. Select <b>Teacher guide</b> beside <b>Print</b> for the lesson plan and answer key. Print one worksheet or all nine.</p>
  <div class="row">${guidePDF()}${demoMode?'':'<a class="lite" href="?demo=1#page/1/class" target="_blank" rel="noopener">Class demo</a>'}</div>
@@ -685,7 +691,7 @@ function help(){
  <p>Open <b>Class → Textbook</b> for pages 98–111. In <b>Class demo</b>, choose a section to start there without changing pupil progress. Model one round first. Invite pupils to point, choose, then say a word before they try a sentence. Choose a second activity for pair work or use the print packs to practise away from the screen. Assess speech by listening to pupils.</p>
  <div class="row">${seaResources10(98)}${seaDemoLink10(98)}</div>
  <h3>Teaching with the textbook</h3>
- <p>Choose <b>My Units</b> or enter the printed page number in <b>Go to page</b>. The opening picture belongs to the unit that starts on the right. Look in <b>Book extras</b> for the opening pages and page 112.</p>
+ <p>Choose <b>My Units</b> or enter the printed page number in <b>Go to page</b>. The opening picture belongs to the unit that starts on the right. Use <a href="#reference"><u>Other pages</u></a> for the opening pages and page 112.</p>
  <p>The skills for each activity appear at the top. Tap <b>Book</b> to open the textbook and <b>Both pages</b> to view a full spread. Select <b>BM</b> to show or hide Malay support for pupils. Use <b>Class demo</b> to practise in a separate tab without changing pupils’ progress.</p>
  <h3>Explore</h3>
  <p>Choose the activities in any order. A green tick marks each completed activity.</p>
@@ -715,6 +721,7 @@ function help(){
  <p>Each page contributes equally to the unit progress bar. The app uses the highest progress reached in Class, Explore, Easy or More. Finish any one mode to earn a star for that page. Repeating the page keeps the same star.</p>
  <p>Tap <b>Keep learning</b> to resume. Progress is shared by everyone using this browser profile. <b>Reset stars</b> in <b>My Stars</b> clears stars and unfinished work.</p>
  <h3>Credits</h3><p>These activities draw on <i>English Year 1 Bright Minds</i>, KP2027, Dewan Bahasa dan Pustaka, 2026. The page images and lyrics come from the teacher’s copy. The music and practice recordings were created for this app.</p>
+ <p>Phonics uses selected <a href="ph-licence.txt" target="_blank" rel="noopener">Noto Emoji graphics © Google Inc. (Apache 2.0)</a> with adaptations.</p>
  <p>Twemoji illustrations © Twitter and contributors, with some colours adapted, licensed under <a href="stickers/LICENSE.txt" target="_blank" rel="noopener">CC BY 4.0</a>. The app uses Fredoka and Nunito.</p></div>`,'guidebox')
 }
 function act(b){
@@ -741,7 +748,7 @@ function act(b){
  case 'spread':openBook(!!i);return;
  case 'zoom':openBook(!!i,b.dataset.zoom==='1');return;
  case 'bm':shownBM=!shownBM;if(classOn||exploring){$('.pdpLesson').classList.toggle('noBM',!shownBM)}else $('.work .guide').hidden=!shownBM;b.classList.toggle('selected',shownBM);b.ariaPressed=String(shownBM);return;
- case 'reset':dialog('Reset stars?',`<div class="helptext centre"><p>This clears all ${saved.done.length} stars and unfinished steps in this browser.</p><div class="row"><button class="lite" data-do="close">Keep my stars</button><button class="bigbtn blue" data-do="yesreset">Reset stars</button></div></div>`);return;
+ case 'reset':dialog('Reset stars?',`<div class="helptext centre"><p>This clears all ${saved.done.length} stars, unfinished steps and Phonics progress in this browser.</p><div class="row"><button class="lite" data-do="close">Keep my stars</button><button class="bigbtn blue" data-do="yesreset">Reset stars</button></div></div>`);return;
  case 'yesreset':classOn=false;saved=emptyProgress();exploring=true;easyMode=true;shownBM=true;save();modal.close();rewards();return;
  case 'redo':step=0;exercise();return;
  case 'again':exercise();return;
@@ -816,7 +823,9 @@ function route(){
  $('#status').className='';document.title='My English Buddy Year 1 by Mr.Asnawi Romly';
  classOn=false;document.body.classList.remove('projector');
  const [key,id,mode,part]=location.hash.slice(1).split('/');
- if(key==='unit'&&units[+id-1])unitScreen(units[+id-1]);
+ if(key==='phonics'||key==='unit'&&id==='11')PH.render(key==='unit'?'clip':id,mode,part);
+ else if(key==='reference')unitScreen(units[10]);
+ else if(key==='unit'&&units[+id-1])unitScreen(units[+id-1]);
  else if(key==='page'&&idFor(id)){
   current=pages[id];
   classOn=inOne(id)&&(mode==='class'||(!mode&&(isWorkshop(current.unit.id)||!saved.steps[id]||saved.steps[id].level==='class')));

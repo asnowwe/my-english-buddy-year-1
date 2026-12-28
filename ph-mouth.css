@@ -1,0 +1,11 @@
+svg.phMouth {
+ display:block;
+ width:100%;
+ height:auto;
+ aspect-ratio:2/1;
+ overflow:hidden;
+ border-radius:clamp(14px,2vw,24px);
+ background:#d5f7fb;
+ pointer-events:none;
+ user-select:none;
+}

@@ -12,6 +12,19 @@ Aplikasi latihan Bahasa Inggeris untuk murid Tahun 1, dengan panduan ringkas dal
 2. Untuk Unit 1 hingga 10, cuba **Class**. Pilih **Explore** untuk latihan bergambar. Gunakan **Easy** untuk latihan ringkas atau **More** untuk aktiviti lanjutan.
 3. Selepas selesai satu halaman, semak bintang di **My Stars**. Tekan **Keep learning** untuk menyambung latihan.
 
+## Phonics · Muka surat vii
+
+[Mulakan latihan](https://asnowwe.github.io/my-english-buddy-year-1/#phonics) · [Demonstrasi kelas](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#phonics/clip/0) · [Phonics_Blend_and_Clip.pdf](https://asnowwe.github.io/my-english-buddy-year-1/handouts/Phonics_Blend_and_Clip.pdf)
+
+Rujuk lajur **Phonics** pada muka surat vii melalui butang **Page vii** dalam [Sound map](https://asnowwe.github.io/my-english-buddy-year-1/#phonics/sounds/0). Pilih Unit 1 hingga 10 untuk mengajar mengikut urutan buku. Ada 46 fokus termasuk ulang kaji **ck** dalam Unit 3 dan 4. Contoh perkataan tambahan membantu murid berlatih.
+
+1. Dalam **Blend & clip**, pilih **Starter** dan tekan **Hide pictures**. Murid sentuh titik berwarna, cantum dua bahagian dan baca mengikut anak panah. Buka gambar dan seret penyepit atau tekan jawapan. Cuba *hat, cab, lab* dan *mat* dahulu.
+2. Dalam [Word mapper](https://asnowwe.github.io/my-english-buddy-year-1/#phonics/map/holidays), pilih satu daripada 347 perkataan melalui **Word bank**. Tekan jubin untuk mendengar bunyi dan melihat rajah animasi mulut. Pilih **Slow** untuk mendengar dengan lebih perlahan. Tekan **Record me** dan **My voice** untuk semakan kendiri. Rakaman sementara kekal pada peranti. Guru menilai sebutan dan boleh mencontohkan bunyi jika loghat pada audio sintetik berbeza.
+3. Dalam [Build a word](https://asnowwe.github.io/my-english-buddy-year-1/#phonics/build/ship), dengar perkataan dan susun jubin bunyi. Tekan **Check**. Bahagian awal yang betul dikekalkan supaya murid boleh membaiki bahagian seterusnya.
+4. Buka **Teacher guide** untuk panduan PdP 15 minit dalam bahasa Inggeris. Melalui **Print**, cetak satu set atau buka keseluruhan PDF. Halaman 1–24 mengandungi 96 kad yang boleh digunting. Cetak helaian 8 dalam warna. Halaman 25–26 ialah skema jawapan guru.
+
+Markah dalam **My Stars** merangkumi 96 padanan gambar dan 46 semakan bunyi. Markah fonik disimpan berasingan daripada bintang buku. Aktiviti pemetaan dan bina perkataan boleh diulang tanpa markah. Gunakan **Class demo** supaya rekod murid tidak berubah. Halaman pendahuluan dan halaman 112 masih boleh dicapai melalui [Other pages](https://asnowwe.github.io/my-english-buddy-year-1/#reference) di bahagian bantuan atau **My Stars**.
+
 ## Unit 1 · Hello, Friends!
 
 [Buka Unit 1](https://asnowwe.github.io/my-english-buddy-year-1/#unit/1) · [Demo kelas](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/1/class) · [Kira objek](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/3/class/3) · [Bina kad nama](https://asnowwe.github.io/my-english-buddy-year-1/?demo=1#page/8/class/3)

@@ -10,7 +10,7 @@ const units = [
  ['Dress Up Time!',76,87,'#cc4d8b','Talk about clothes and mix colours.'],
  ['Stay Safe, Stay Happy',88,97,'#6558ca','Choose safe actions and name feelings.'],
  ['Love Our Beach',98,111,'#078e97','Describe the beach and sort things for recycling.'],
- ['Book extras',null,null,'#4977be','Explore the covers, the book guide and the people behind the book.']
+ ['Other pages',null,null,'#4977be','Explore the covers, the book guide and the people behind the book.']
 ].map(([name,first,last,colour,goal],i)=>({id:i+1,name,first,last,colour,goal,pages:[]}));
 const skills={L:'Listening',S:'Speaking',R:'Reading',W:'Writing',P:'Phonics',A:'Language Arts'};
 const pages={};
